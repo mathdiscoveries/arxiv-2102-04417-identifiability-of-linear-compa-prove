@@ -1,0 +1,456 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "src1",
+              "type": "Fin 6"
+            },
+            {
+              "binder": "explicit",
+              "name": "src2",
+              "type": "Fin 6"
+            },
+            {
+              "binder": "explicit",
+              "name": "retIsV",
+              "type": "Bool"
+            }
+          ],
+          "name": "DividingEdgeCounterexample.Attachment.mk",
+          "type": "Fin 6 → Fin 6 → Bool → DividingEdgeCounterexample.Attachment"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "src1",
+          "projection": "DividingEdgeCounterexample.Attachment.src1",
+          "type": "Fin 6"
+        },
+        {
+          "binder": "explicit",
+          "name": "src2",
+          "projection": "DividingEdgeCounterexample.Attachment.src2",
+          "type": "Fin 6"
+        },
+        {
+          "binder": "explicit",
+          "name": "retIsV",
+          "projection": "DividingEdgeCounterexample.Attachment.retIsV",
+          "type": "Bool"
+        }
+      ],
+      "kind": "structure",
+      "name": "DividingEdgeCounterexample.Attachment",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.CoeffSlot",
+      "type": "ℕ → Type",
+      "value": "fun (k : ℕ) => Fin (6 + k) ⊕ Fin (4 + k) ⊕ Fin (4 + k)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.DeletedParam",
+      "type": "ℕ → Type",
+      "value": "fun (k : ℕ) => Fin 13 ⊕ Fin k × Fin 3"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.IsLocallyInjectiveAt",
+      "type": "{σ : Type u_1} → {τ : Type u_2} → ((σ → ℝ) → τ → ℝ) → (σ → ℝ) → Prop",
+      "value": "fun {σ : Type u_1} {τ : Type u_2} (f : (σ → ℝ) → τ → ℝ) (x : σ → ℝ) =>\n  ∃ (U : Set (σ → ℝ)), IsOpen U ∧ x ∈ U ∧ Set.InjOn f U"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.IsLooplessGraph",
+      "type": "{n : ℕ} → Finset (Fin n × Fin n) → Prop",
+      "value": "fun {n : ℕ} (E : Finset (Fin n × Fin n)) => ∀ e ∈ E, e.1 ≠ e.2"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.IsNonconstant",
+      "type": "{σ : Type u_1} → MvPolynomial σ ℚ → Prop",
+      "value": "fun {σ : Type u_1} (p : MvPolynomial σ ℚ) => ∀ (c : ℚ), p ≠ MvPolynomial.C c",
+      "value_typed": "fun {σ : Type u_1} (p : MvPolynomial σ ℚ) => ∀ (c : ℚ), p ≠ (MvPolynomial.C : ℚ → MvPolynomial σ ℚ) c"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.IsStronglyConnected",
+      "type": "{n : ℕ} → Finset (Fin n × Fin n) → Prop",
+      "value": "fun {n : ℕ} (E : Finset (Fin n × Fin n)) => ∀ (u v : Fin n), Relation.ReflTransGen (fun (a b : Fin n) => (a, b) ∈ E) u v"
+    },
+    {
+      "equations": [
+        {
+          "name": "DividingEdgeCounterexample.IsValidAttachment.eq_1",
+          "statement": "∀ (att : DividingEdgeCounterexample.Attachment), DividingEdgeCounterexample.IsValidAttachment att = (att.src1 ≠ att.src2 ∧ {att.src1, att.src2} ≠ {1, 2} ∧ {att.src1, att.src2} ≠ {3, 5})"
+        }
+      ],
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.IsValidAttachment",
+      "type": "DividingEdgeCounterexample.Attachment → Prop",
+      "value": "fun (att : DividingEdgeCounterexample.Attachment) =>\n  att.src1 ≠ att.src2 ∧ {att.src1, att.src2} ≠ {1, 2} ∧ {att.src1, att.src2} ≠ {3, 5}"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.ParentParam",
+      "type": "ℕ → Type",
+      "value": "fun (k : ℕ) => Fin 14 ⊕ Fin k × Fin 3"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.PosOrthant",
+      "type": "(σ : Type u_1) → Set (σ → ℝ)",
+      "value": "fun (σ : Type u_1) => {x : σ → ℝ | ∀ (i : σ), 0 < x i}"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.RatFuncField",
+      "type": "Type u_1 → (K : Type u_2) → [Field K] → Type (max u_2 u_1)",
+      "value": "fun (σ : Type u_1) (K : Type u_2) [Field K] => FractionRing (MvPolynomial σ K)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.baseDeletedMinorDet",
+      "type": "MvPolynomial (DividingEdgeCounterexample.DeletedParam 0) ℚ",
+      "value": "((DividingEdgeCounterexample.deletedJacobian Fin.elim0).submatrix\n    (fun (i : Fin 13) => (DividingEdgeCounterexample.slotEquivParam 0).symm (Sum.inl i.succ)) fun (j : Fin 13) =>\n    Sum.inl j).det",
+      "value_typed": "((DividingEdgeCounterexample.deletedJacobian Fin.elim0).submatrix\n    (fun (i : Fin 13) =>\n      ((DividingEdgeCounterexample.slotEquivParam 0).symm :\n          DividingEdgeCounterexample.ParentParam 0 → DividingEdgeCounterexample.CoeffSlot 0)\n        (Sum.inl i.succ))\n    fun (j : Fin 13) => Sum.inl j).det"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.baseDeletedPoint",
+      "type": "DividingEdgeCounterexample.DeletedParam 0 → ℚ",
+      "value": "fun (x : DividingEdgeCounterexample.DeletedParam 0) =>\n  match x with\n  | Sum.inl j => ↑(↑j + 1)\n  | Sum.inr x => x.1.elim0",
+      "value_typed": "fun (x : DividingEdgeCounterexample.DeletedParam 0) =>\n  match x with\n  | Sum.inl j => (↑((↑j : ℕ) + 1) : ℚ)\n  | Sum.inr x => x.1.elim0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.basePoint",
+      "type": "ℚ → DividingEdgeCounterexample.ParentParam 0 → ℚ",
+      "value": "fun (t : ℚ) (x : DividingEdgeCounterexample.ParentParam 0) =>\n  match x with\n  | Sum.inl j => if ↑j < 13 then ↑(↑j + 1) else t\n  | Sum.inr x => x.1.elim0",
+      "value_typed": "fun (t : ℚ) (x : DividingEdgeCounterexample.ParentParam 0) =>\n  match x with\n  | Sum.inl j => if (↑j : ℕ) < 13 then (↑((↑j : ℕ) + 1) : ℚ) else t\n  | Sum.inr x => x.1.elim0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.basePolyPoint",
+      "type": "DividingEdgeCounterexample.ParentParam 0 → Polynomial ℚ",
+      "value": "fun (x : DividingEdgeCounterexample.ParentParam 0) =>\n  match x with\n  | Sum.inl j => if ↑j < 13 then Polynomial.C ↑(↑j + 1) else Polynomial.X\n  | Sum.inr x => x.1.elim0",
+      "value_typed": "fun (x : DividingEdgeCounterexample.ParentParam 0) =>\n  match x with\n  | Sum.inl j => if (↑j : ℕ) < 13 then (Polynomial.C : ℚ → Polynomial ℚ) (↑((↑j : ℕ) + 1) : ℚ) else Polynomial.X\n  | Sum.inr x => x.1.elim0"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.baseSurvivingEdge",
+      "type": "Fin 12 → Fin 6 × Fin 6",
+      "value": "fun (e : Fin 12) =>\n  match ↑e with\n  | 0 => (0, 1)\n  | 1 => (1, 2)\n  | 2 => (2, 0)\n  | 3 => (2, 3)\n  | 4 => (3, 4)\n  | 5 => (4, 1)\n  | 6 => (3, 5)\n  | 7 => (5, 1)\n  | 8 => (4, 0)\n  | 9 => (2, 4)\n  | 10 => (2, 1)\n  | x => (0, 3)",
+      "value_typed": "fun (e : Fin 12) =>\n  match (↑e : ℕ) with\n  | 0 => (0, 1)\n  | 1 => (1, 2)\n  | 2 => (2, 0)\n  | 3 => (2, 3)\n  | 4 => (3, 4)\n  | 5 => (4, 1)\n  | 6 => (3, 5)\n  | 7 => (5, 1)\n  | 8 => (4, 0)\n  | 9 => (2, 4)\n  | 10 => (2, 1)\n  | x => (0, 3)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.charPolyMatrix",
+      "type": "{n : ℕ} → {R : Type u_1} → [inst : CommRing R] → Matrix (Fin n) (Fin n) R → Matrix (Fin n) (Fin n) (Polynomial R)",
+      "value": "fun {n : ℕ} {R : Type u_1} [CommRing R] (A : Matrix (Fin n) (Fin n) R) =>\n  (Matrix.diagonal fun (x : Fin n) => Polynomial.X) - A.map ⇑Polynomial.C",
+      "value_typed": "fun {n : ℕ} {R : Type u_1} [CommRing R] (A : Matrix (Fin n) (Fin n) R) =>\n  (Matrix.diagonal fun (x : Fin n) => Polynomial.X) - A.map (⇑Polynomial.C : R → Polynomial R)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.coeffMapAt",
+      "type": "{k : ℕ} →\n  {R : Type u_1} → [CommRing R] → Matrix (Fin (6 + k)) (Fin (6 + k)) R → DividingEdgeCounterexample.CoeffSlot k → R",
+      "value": "fun {k : ℕ} {R : Type u_1} [CommRing R] (A : Matrix (Fin (6 + k)) (Fin (6 + k)) R)\n    (x : DividingEdgeCounterexample.CoeffSlot k) =>\n  match x with\n  | Sum.inl d => (DividingEdgeCounterexample.denomPoly A).coeff ↑d\n  | Sum.inr (Sum.inl d) =>\n    (DividingEdgeCounterexample.numerPoly A (DividingEdgeCounterexample.liftBase k 2)\n          (DividingEdgeCounterexample.liftBase k 0)).coeff\n      ↑d\n  | Sum.inr (Sum.inr d) =>\n    (DividingEdgeCounterexample.numerPoly A (DividingEdgeCounterexample.liftBase k 2)\n          (DividingEdgeCounterexample.liftBase k 4)).coeff\n      ↑d",
+      "value_typed": "fun {k : ℕ} {R : Type u_1} [CommRing R] (A : Matrix (Fin (6 + k)) (Fin (6 + k)) R)\n    (x : DividingEdgeCounterexample.CoeffSlot k) =>\n  match x with\n  | Sum.inl d => ((DividingEdgeCounterexample.denomPoly A).coeff : ℕ → R) (↑d : ℕ)\n  | Sum.inr (Sum.inl d) =>\n    ((DividingEdgeCounterexample.numerPoly A (DividingEdgeCounterexample.liftBase k 2)\n            (DividingEdgeCounterexample.liftBase k 0)).coeff :\n        ℕ → R)\n      (↑d : ℕ)\n  | Sum.inr (Sum.inr d) =>\n    ((DividingEdgeCounterexample.numerPoly A (DividingEdgeCounterexample.liftBase k 2)\n            (DividingEdgeCounterexample.liftBase k 4)).coeff :\n        ℕ → R)\n      (↑d : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.compartmentMatrix",
+      "type": "{n : ℕ} → {R : Type u_1} → [CommRing R] → (Fin n → Fin n → R) → (Fin n → R) → Matrix (Fin n) (Fin n) R",
+      "value": "fun {n : ℕ} {R : Type u_1} [CommRing R] (edgeRate : Fin n → Fin n → R) (leakRate : Fin n → R) (i j : Fin n) =>\n  if i = j then -leakRate j - ∑ l ∈ Finset.univ.erase j, edgeRate j l else edgeRate j i"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.deletedCoeffMap",
+      "type": "{k : ℕ} →\n  (Fin k → DividingEdgeCounterexample.Attachment) →\n    DividingEdgeCounterexample.CoeffSlot k → MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ",
+      "value": "fun {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment) =>\n  DividingEdgeCounterexample.coeffMapAt (DividingEdgeCounterexample.deletedMatrix atts MvPolynomial.X)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.deletedEdges",
+      "type": "{k : ℕ} → (Fin k → DividingEdgeCounterexample.Attachment) → Finset (Fin (6 + k) × Fin (6 + k))",
+      "value": "fun {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment) =>\n  Finset.image\n          (fun (e : Fin 12) =>\n            (DividingEdgeCounterexample.liftBase k (DividingEdgeCounterexample.baseSurvivingEdge e).1,\n              DividingEdgeCounterexample.liftBase k (DividingEdgeCounterexample.baseSurvivingEdge e).2))\n          Finset.univ ∪\n        Finset.image\n          (fun (w : Fin k) =>\n            (DividingEdgeCounterexample.liftBase k (atts w).src1, DividingEdgeCounterexample.extraVertex k w))\n          Finset.univ ∪\n      Finset.image\n        (fun (w : Fin k) =>\n          (DividingEdgeCounterexample.liftBase k (atts w).src2, DividingEdgeCounterexample.extraVertex k w))\n        Finset.univ ∪\n    Finset.image\n      (fun (w : Fin k) =>\n        (DividingEdgeCounterexample.extraVertex k w,\n          DividingEdgeCounterexample.liftBase k (DividingEdgeCounterexample.retVertex (atts w).retIsV)))\n      Finset.univ"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.deletedJacobian",
+      "type": "{k : ℕ} →\n  (Fin k → DividingEdgeCounterexample.Attachment) →\n    Matrix (DividingEdgeCounterexample.CoeffSlot k) (DividingEdgeCounterexample.DeletedParam k)\n      (MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ)",
+      "value": "fun {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment) (s : DividingEdgeCounterexample.CoeffSlot k)\n    (p : DividingEdgeCounterexample.DeletedParam k) =>\n  (MvPolynomial.pderiv p) (DividingEdgeCounterexample.deletedCoeffMap atts s)",
+      "value_typed": "fun {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment) (s : DividingEdgeCounterexample.CoeffSlot k)\n    (p : DividingEdgeCounterexample.DeletedParam k) =>\n  (MvPolynomial.pderiv p :\n      MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ →\n        MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ)\n    (DividingEdgeCounterexample.deletedCoeffMap atts s)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.deletedMatrix",
+      "type": "{k : ℕ} →\n  {R : Type u_1} →\n    [CommRing R] →\n      (Fin k → DividingEdgeCounterexample.Attachment) →\n        (DividingEdgeCounterexample.DeletedParam k → R) → Matrix (Fin (6 + k)) (Fin (6 + k)) R",
+      "value": "fun {k : ℕ} {R : Type u_1} [CommRing R] (atts : Fin k → DividingEdgeCounterexample.Attachment)\n    (rates : DividingEdgeCounterexample.DeletedParam k → R) =>\n  DividingEdgeCounterexample.parentMatrix atts (DividingEdgeCounterexample.extendDeletedRates rates)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.deletedPolyJacobian",
+      "type": "{q : ℕ} →\n  {K : Type u_1} →\n    [inst : CommRing K] →\n      (Fin (q + 1) → MvPolynomial (Option (Fin q)) K) → Matrix (Fin (q + 1)) (Fin q) (MvPolynomial (Fin q) K)",
+      "value": "fun {q : ℕ} {K : Type u_1} [CommRing K] (F : Fin (q + 1) → MvPolynomial (Option (Fin q)) K) (i : Fin (q + 1))\n    (j : Fin q) =>\n  (MvPolynomial.pderiv j) (DividingEdgeCounterexample.specializeZero (F i))",
+      "value_typed": "fun {q : ℕ} {K : Type u_1} [CommRing K] (F : Fin (q + 1) → MvPolynomial (Option (Fin q)) K) (i : Fin (q + 1))\n    (j : Fin q) =>\n  (MvPolynomial.pderiv j : MvPolynomial (Fin q) K → MvPolynomial (Fin q) K)\n    (DividingEdgeCounterexample.specializeZero (F i))"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.denomPoly",
+      "type": "{n : ℕ} → {R : Type u_1} → [inst : CommRing R] → Matrix (Fin n) (Fin n) R → Polynomial R",
+      "value": "fun {n : ℕ} {R : Type u_1} [CommRing R] (A : Matrix (Fin n) (Fin n) R) =>\n  (DividingEdgeCounterexample.charPolyMatrix A).det"
+    },
+    {
+      "equations": [
+        {
+          "name": "DividingEdgeCounterexample.evalPolyMap.eq_1",
+          "statement": "∀ {σ : Type u_1} {τ : Type u_2} (F : τ → MvPolynomial σ ℚ) (x : σ → ℝ) (i : τ), DividingEdgeCounterexample.evalPolyMap F x i = (MvPolynomial.aeval x : MvPolynomial σ ℚ → ℝ) (F i)"
+        }
+      ],
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.evalPolyMap",
+      "type": "{σ : Type u_1} → {τ : Type u_2} → (τ → MvPolynomial σ ℚ) → (σ → ℝ) → τ → ℝ",
+      "value": "fun {σ : Type u_1} {τ : Type u_2} (F : τ → MvPolynomial σ ℚ) (x : σ → ℝ) (i : τ) => (MvPolynomial.aeval x) (F i)",
+      "value_typed": "fun {σ : Type u_1} {τ : Type u_2} (F : τ → MvPolynomial σ ℚ) (x : σ → ℝ) (i : τ) =>\n  (MvPolynomial.aeval x : MvPolynomial σ ℚ → ℝ) (F i)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.extendDeletedRates",
+      "type": "{k : ℕ} →\n  {R : Type u_1} →\n    [Zero R] → (DividingEdgeCounterexample.DeletedParam k → R) → DividingEdgeCounterexample.ParentParam k → R",
+      "value": "fun {k : ℕ} {R : Type u_1} [Zero R] (rates : DividingEdgeCounterexample.DeletedParam k → R)\n    (x : DividingEdgeCounterexample.ParentParam k) =>\n  match x with\n  | Sum.inl j => if h : ↑j < 13 then rates (Sum.inl ⟨↑j, h⟩) else 0\n  | Sum.inr x => rates (Sum.inr x)",
+      "value_typed": "fun {k : ℕ} {R : Type u_1} [Zero R] (rates : DividingEdgeCounterexample.DeletedParam k → R)\n    (x : DividingEdgeCounterexample.ParentParam k) =>\n  match x with\n  | Sum.inl j => if h : (↑j : ℕ) < 13 then rates (Sum.inl ⟨(↑j : ℕ), h⟩) else 0\n  | Sum.inr x => rates (Sum.inr x)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.extraVertex",
+      "type": "(k : ℕ) → Fin k → Fin (6 + k)",
+      "value": "fun (k : ℕ) (w : Fin k) => Fin.natAdd 6 w"
+    },
+    {
+      "equations": [
+        {
+          "name": "DividingEdgeCounterexample.finOptionEquiv.eq_1",
+          "statement": "∀ (q : ℕ), DividingEdgeCounterexample.finOptionEquiv q = { toFun := Option.elim' (Fin.last q) Fin.castSucc, invFun := fun (i : Fin (q + 1)) => Fin.lastCases none some i, left_inv := ⋯, right_inv := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.finOptionEquiv",
+      "type": "(q : ℕ) → Option (Fin q) ≃ Fin (q + 1)",
+      "value": "fun (q : ℕ) =>\n  { toFun := Option.elim' (Fin.last q) Fin.castSucc, invFun := fun (i : Fin (q + 1)) => Fin.lastCases none some i,\n    left_inv := ⋯, right_inv := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.genRank",
+      "type": "{ι : Type u_1} →\n  {κ : Type u_2} →\n    {σ : Type u_3} → {K : Type u_4} → [Fintype ι] → [Fintype κ] → [inst : Field K] → Matrix ι κ (MvPolynomial σ K) → ℕ",
+      "value": "fun {ι : Type u_1} {κ : Type u_2} {σ : Type u_3} {K : Type u_4} [Fintype ι] [Fintype κ] [Field K]\n    (M : Matrix ι κ (MvPolynomial σ K)) =>\n  (M.map ⇑(algebraMap (MvPolynomial σ K) (FractionRing (MvPolynomial σ K)))).rank",
+      "value_typed": "fun {ι : Type u_1} {κ : Type u_2} {σ : Type u_3} {K : Type u_4} [Fintype ι] [Fintype κ] [Field K]\n    (M : Matrix ι κ (MvPolynomial σ K)) =>\n  (M.map\n      (⇑(algebraMap (MvPolynomial σ K) (FractionRing (MvPolynomial σ K))) :\n        MvPolynomial σ K → FractionRing (MvPolynomial σ K))).rank"
+    },
+    {
+      "equations": [
+        {
+          "name": "DividingEdgeCounterexample.generatedSubfield.eq_1",
+          "statement": "∀ {ι : Type u_1} {σ : Type u_2} {K : Type u_3} [inst : Field K] (F : ι → MvPolynomial σ K), DividingEdgeCounterexample.generatedSubfield F = IntermediateField.adjoin K (Set.range fun (i : ι) => (algebraMap (MvPolynomial σ K) (DividingEdgeCounterexample.RatFuncField σ K) : MvPolynomial σ K → DividingEdgeCounterexample.RatFuncField σ K) (F i))"
+        }
+      ],
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.generatedSubfield",
+      "type": "{ι : Type u_1} →\n  {σ : Type u_2} →\n    {K : Type u_3} →\n      [inst : Field K] → (ι → MvPolynomial σ K) → IntermediateField K (DividingEdgeCounterexample.RatFuncField σ K)",
+      "value": "fun {ι : Type u_1} {σ : Type u_2} {K : Type u_3} [Field K] (F : ι → MvPolynomial σ K) =>\n  IntermediateField.adjoin K\n    (Set.range fun (i : ι) => (algebraMap (MvPolynomial σ K) (DividingEdgeCounterexample.RatFuncField σ K)) (F i))",
+      "value_typed": "fun {ι : Type u_1} {σ : Type u_2} {K : Type u_3} [Field K] (F : ι → MvPolynomial σ K) =>\n  IntermediateField.adjoin K\n    (Set.range fun (i : ι) =>\n      (algebraMap (MvPolynomial σ K) (DividingEdgeCounterexample.RatFuncField σ K) :\n          MvPolynomial σ K → DividingEdgeCounterexample.RatFuncField σ K)\n        (F i))"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.liftBase",
+      "type": "(k : ℕ) → Fin 6 → Fin (6 + k)",
+      "value": "fun (k : ℕ) (v : Fin 6) => Fin.castAdd k v"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.numerPoly",
+      "type": "{n : ℕ} → {R : Type u_1} → [inst : CommRing R] → Matrix (Fin n) (Fin n) R → Fin n → Fin n → Polynomial R",
+      "value": "fun {n : ℕ} {R : Type u_1} [CommRing R] (A : Matrix (Fin n) (Fin n) R) (outV inV : Fin n) =>\n  (DividingEdgeCounterexample.charPolyMatrix A).adjugate outV inV"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.parentCoeffMap",
+      "type": "{k : ℕ} →\n  (Fin k → DividingEdgeCounterexample.Attachment) →\n    DividingEdgeCounterexample.CoeffSlot k → MvPolynomial (DividingEdgeCounterexample.ParentParam k) ℚ",
+      "value": "fun {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment) =>\n  DividingEdgeCounterexample.coeffMapAt (DividingEdgeCounterexample.parentMatrix atts MvPolynomial.X)"
+    },
+    {
+      "equations": [
+        {
+          "name": "DividingEdgeCounterexample.parentEdgeRate.eq_1",
+          "statement": "∀ {k : ℕ} {R : Type u_1} [inst : CommRing R] (atts : Fin k → DividingEdgeCounterexample.Attachment) (rates : DividingEdgeCounterexample.ParentParam k → R) (u v : Fin (6 + k)), DividingEdgeCounterexample.parentEdgeRate atts rates u v = ((∑ e : Fin 12, if u = DividingEdgeCounterexample.liftBase k (DividingEdgeCounterexample.baseSurvivingEdge e).1 ∧ v = DividingEdgeCounterexample.liftBase k (DividingEdgeCounterexample.baseSurvivingEdge e).2 then rates (Sum.inl e.castSucc.castSucc) else 0) + if u = DividingEdgeCounterexample.liftBase k 0 ∧ v = DividingEdgeCounterexample.liftBase k 5 then rates (Sum.inl 13) else 0) + ∑ w : Fin k, (((if u = DividingEdgeCounterexample.liftBase k (atts w).src1 ∧ v = DividingEdgeCounterexample.extraVertex k w then rates (Sum.inr (w, 0)) else 0) + if u = DividingEdgeCounterexample.liftBase k (atts w).src2 ∧ v = DividingEdgeCounterexample.extraVertex k w then rates (Sum.inr (w, 1)) else 0) + if u = DividingEdgeCounterexample.extraVertex k w ∧ v = DividingEdgeCounterexample.liftBase k (DividingEdgeCounterexample.retVertex (atts w).retIsV) then rates (Sum.inr (w, 2)) else 0)"
+        }
+      ],
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.parentEdgeRate",
+      "type": "{k : ℕ} →\n  {R : Type u_1} →\n    [CommRing R] →\n      (Fin k → DividingEdgeCounterexample.Attachment) →\n        (DividingEdgeCounterexample.ParentParam k → R) → Fin (6 + k) → Fin (6 + k) → R",
+      "value": "fun {k : ℕ} {R : Type u_1} [CommRing R] (atts : Fin k → DividingEdgeCounterexample.Attachment)\n    (rates : DividingEdgeCounterexample.ParentParam k → R) (u v : Fin (6 + k)) =>\n  ((∑ e : Fin 12,\n        if\n            u = DividingEdgeCounterexample.liftBase k (DividingEdgeCounterexample.baseSurvivingEdge e).1 ∧\n              v = DividingEdgeCounterexample.liftBase k (DividingEdgeCounterexample.baseSurvivingEdge e).2 then\n          rates (Sum.inl e.castSucc.castSucc)\n        else 0) +\n      if u = DividingEdgeCounterexample.liftBase k 0 ∧ v = DividingEdgeCounterexample.liftBase k 5 then\n        rates (Sum.inl 13)\n      else 0) +\n    ∑ w : Fin k,\n      (((if\n              u = DividingEdgeCounterexample.liftBase k (atts w).src1 ∧\n                v = DividingEdgeCounterexample.extraVertex k w then\n            rates (Sum.inr (w, 0))\n          else 0) +\n          if\n              u = DividingEdgeCounterexample.liftBase k (atts w).src2 ∧\n                v = DividingEdgeCounterexample.extraVertex k w then\n            rates (Sum.inr (w, 1))\n          else 0) +\n        if\n            u = DividingEdgeCounterexample.extraVertex k w ∧\n              v = DividingEdgeCounterexample.liftBase k (DividingEdgeCounterexample.retVertex (atts w).retIsV) then\n          rates (Sum.inr (w, 2))\n        else 0)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.parentEdges",
+      "type": "{k : ℕ} → (Fin k → DividingEdgeCounterexample.Attachment) → Finset (Fin (6 + k) × Fin (6 + k))",
+      "value": "fun {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment) =>\n  insert (DividingEdgeCounterexample.liftBase k 0, DividingEdgeCounterexample.liftBase k 5)\n    (DividingEdgeCounterexample.deletedEdges atts)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.parentJacobian",
+      "type": "{k : ℕ} →\n  (Fin k → DividingEdgeCounterexample.Attachment) →\n    Matrix (DividingEdgeCounterexample.CoeffSlot k) (DividingEdgeCounterexample.ParentParam k)\n      (MvPolynomial (DividingEdgeCounterexample.ParentParam k) ℚ)",
+      "value": "fun {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment) (s : DividingEdgeCounterexample.CoeffSlot k)\n    (p : DividingEdgeCounterexample.ParentParam k) =>\n  (MvPolynomial.pderiv p) (DividingEdgeCounterexample.parentCoeffMap atts s)",
+      "value_typed": "fun {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment) (s : DividingEdgeCounterexample.CoeffSlot k)\n    (p : DividingEdgeCounterexample.ParentParam k) =>\n  (MvPolynomial.pderiv p :\n      MvPolynomial (DividingEdgeCounterexample.ParentParam k) ℚ →\n        MvPolynomial (DividingEdgeCounterexample.ParentParam k) ℚ)\n    (DividingEdgeCounterexample.parentCoeffMap atts s)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.parentJacobianDet",
+      "type": "{k : ℕ} → (Fin k → DividingEdgeCounterexample.Attachment) → MvPolynomial (DividingEdgeCounterexample.ParentParam k) ℚ",
+      "value": "fun {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment) =>\n  ((DividingEdgeCounterexample.parentJacobian atts).submatrix (⇑(DividingEdgeCounterexample.slotEquivParam k).symm)\n      id).det",
+      "value_typed": "fun {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment) =>\n  ((DividingEdgeCounterexample.parentJacobian atts).submatrix\n      (⇑(DividingEdgeCounterexample.slotEquivParam k).symm :\n        DividingEdgeCounterexample.ParentParam k → DividingEdgeCounterexample.CoeffSlot k)\n      id).det"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.parentLeakRate",
+      "type": "{k : ℕ} → {R : Type u_1} → [CommRing R] → (DividingEdgeCounterexample.ParentParam k → R) → Fin (6 + k) → R",
+      "value": "fun {k : ℕ} {R : Type u_1} [CommRing R] (rates : DividingEdgeCounterexample.ParentParam k → R) (v : Fin (6 + k)) =>\n  if v = DividingEdgeCounterexample.liftBase k 5 then rates (Sum.inl 12) else 0"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.parentMatrix",
+      "type": "{k : ℕ} →\n  {R : Type u_1} →\n    [CommRing R] →\n      (Fin k → DividingEdgeCounterexample.Attachment) →\n        (DividingEdgeCounterexample.ParentParam k → R) → Matrix (Fin (6 + k)) (Fin (6 + k)) R",
+      "value": "fun {k : ℕ} {R : Type u_1} [CommRing R] (atts : Fin k → DividingEdgeCounterexample.Attachment)\n    (rates : DividingEdgeCounterexample.ParentParam k → R) =>\n  DividingEdgeCounterexample.compartmentMatrix (DividingEdgeCounterexample.parentEdgeRate atts rates)\n    (DividingEdgeCounterexample.parentLeakRate rates)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.polyJacobian",
+      "type": "{q : ℕ} →\n  {K : Type u_1} →\n    [inst : CommRing K] →\n      (Fin (q + 1) → MvPolynomial (Option (Fin q)) K) →\n        Matrix (Fin (q + 1)) (Option (Fin q)) (MvPolynomial (Option (Fin q)) K)",
+      "value": "fun {q : ℕ} {K : Type u_1} [CommRing K] (F : Fin (q + 1) → MvPolynomial (Option (Fin q)) K) (i : Fin (q + 1))\n    (v : Option (Fin q)) =>\n  (MvPolynomial.pderiv v) (F i)",
+      "value_typed": "fun {q : ℕ} {K : Type u_1} [CommRing K] (F : Fin (q + 1) → MvPolynomial (Option (Fin q)) K) (i : Fin (q + 1))\n    (v : Option (Fin q)) =>\n  (MvPolynomial.pderiv v : MvPolynomial (Option (Fin q)) K → MvPolynomial (Option (Fin q)) K) (F i)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.polyJacobianDet",
+      "type": "{q : ℕ} →\n  {K : Type u_1} →\n    [inst : CommRing K] → (Fin (q + 1) → MvPolynomial (Option (Fin q)) K) → MvPolynomial (Option (Fin q)) K",
+      "value": "fun {q : ℕ} {K : Type u_1} [CommRing K] (F : Fin (q + 1) → MvPolynomial (Option (Fin q)) K) =>\n  ((DividingEdgeCounterexample.polyJacobian F).submatrix id ⇑(DividingEdgeCounterexample.finOptionEquiv q).symm).det",
+      "value_typed": "fun {q : ℕ} {K : Type u_1} [CommRing K] (F : Fin (q + 1) → MvPolynomial (Option (Fin q)) K) =>\n  ((DividingEdgeCounterexample.polyJacobian F).submatrix id\n      (⇑(DividingEdgeCounterexample.finOptionEquiv q).symm : Fin (q + 1) → Option (Fin q))).det"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.realPolyJacobian",
+      "type": "{q m : ℕ} → (Fin m → MvPolynomial (Fin q) ℝ) → Matrix (Fin m) (Fin q) (MvPolynomial (Fin q) ℝ)",
+      "value": "fun {q m : ℕ} (G : Fin m → MvPolynomial (Fin q) ℝ) (i : Fin m) (j : Fin q) => (MvPolynomial.pderiv j) (G i)",
+      "value_typed": "fun {q m : ℕ} (G : Fin m → MvPolynomial (Fin q) ℝ) (i : Fin m) (j : Fin q) =>\n  (MvPolynomial.pderiv j : MvPolynomial (Fin q) ℝ → MvPolynomial (Fin q) ℝ) (G i)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.realPolyMap",
+      "type": "{q m : ℕ} → (Fin m → MvPolynomial (Fin q) ℝ) → (Fin q → ℝ) → Fin m → ℝ",
+      "value": "fun {q m : ℕ} (G : Fin m → MvPolynomial (Fin q) ℝ) (x : Fin q → ℝ) (i : Fin m) => (MvPolynomial.eval x) (G i)",
+      "value_typed": "fun {q m : ℕ} (G : Fin m → MvPolynomial (Fin q) ℝ) (x : Fin q → ℝ) (i : Fin m) =>\n  (MvPolynomial.eval x : MvPolynomial (Fin q) ℝ → ℝ) (G i)"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.retVertex",
+      "type": "Bool → Fin 6",
+      "value": "fun (b : Bool) => if b = true then 4 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.slotEquivParam",
+      "type": "(k : ℕ) → DividingEdgeCounterexample.CoeffSlot k ≃ DividingEdgeCounterexample.ParentParam k",
+      "value": "fun (k : ℕ) =>\n  have e1 := finSumFinEquiv.symm.sumCongr (finSumFinEquiv.symm.sumCongr finSumFinEquiv.symm);\n  have e2 :=\n    (((Equiv.sumAssoc (Fin 4) (Fin k) (Fin 4 ⊕ Fin k)).trans\n              ((Equiv.refl (Fin 4)).sumCongr\n                ((Equiv.sumAssoc (Fin k) (Fin 4) (Fin k)).symm.trans\n                  ((Equiv.sumComm (Fin k) (Fin 4)).sumCongr (Equiv.refl (Fin k)))))).trans\n          ((Equiv.refl (Fin 4)).sumCongr (Equiv.sumAssoc (Fin 4) (Fin k) (Fin k)))).trans\n      (Equiv.sumAssoc (Fin 4) (Fin 4) (Fin k ⊕ Fin k)).symm;\n  have e3 :=\n    (((Equiv.sumAssoc (Fin 6) (Fin k) ((Fin 4 ⊕ Fin 4) ⊕ Fin k ⊕ Fin k)).trans\n              ((Equiv.refl (Fin 6)).sumCongr\n                ((Equiv.sumAssoc (Fin k) (Fin 4 ⊕ Fin 4) (Fin k ⊕ Fin k)).symm.trans\n                  ((Equiv.sumComm (Fin k) (Fin 4 ⊕ Fin 4)).sumCongr (Equiv.refl (Fin k ⊕ Fin k)))))).trans\n          ((Equiv.refl (Fin 6)).sumCongr (Equiv.sumAssoc (Fin 4 ⊕ Fin 4) (Fin k) (Fin k ⊕ Fin k)))).trans\n      (Equiv.sumAssoc (Fin 6) (Fin 4 ⊕ Fin 4) (Fin k ⊕ Fin k ⊕ Fin k)).symm;\n  have e4 :=\n    (((Equiv.refl (Fin 6)).sumCongr finSumFinEquiv).trans finSumFinEquiv).sumCongr\n      (DividingEdgeCounterexample.sumTripleEquiv k);\n  ((e1.trans ((Equiv.refl (Fin 6 ⊕ Fin k)).sumCongr e2)).trans e3).trans e4"
+    },
+    {
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.specializeZero",
+      "type": "{q : ℕ} → {K : Type u_1} → [inst : CommRing K] → MvPolynomial (Option (Fin q)) K → MvPolynomial (Fin q) K",
+      "value": "fun {q : ℕ} {K : Type u_1} [CommRing K] (f : MvPolynomial (Option (Fin q)) K) =>\n  MvPolynomial.eval₂ MvPolynomial.C (Option.elim' 0 MvPolynomial.X) f"
+    },
+    {
+      "equations": [
+        {
+          "name": "DividingEdgeCounterexample.sumTripleEquiv.eq_1",
+          "statement": "∀ (k : ℕ),\n  DividingEdgeCounterexample.sumTripleEquiv k =\n    {\n      toFun := fun (x : Fin k ⊕ Fin k ⊕ Fin k) =>\n        match x with\n        | Sum.inl w => (w, 0)\n        | Sum.inr (Sum.inl w) => (w, 1)\n        | Sum.inr (Sum.inr w) => (w, 2),\n      invFun := fun (p : Fin k × Fin 3) =>\n        match p.2 with\n        | ⟨0, isLt⟩ => Sum.inl p.1\n        | ⟨1, isLt⟩ => Sum.inr (Sum.inl p.1)\n        | ⟨2, isLt⟩ => Sum.inr (Sum.inr p.1),\n      left_inv := ⋯, right_inv := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "DividingEdgeCounterexample.sumTripleEquiv",
+      "type": "(k : ℕ) → Fin k ⊕ Fin k ⊕ Fin k ≃ Fin k × Fin 3",
+      "value": "fun (k : ℕ) =>\n  {\n    toFun := fun (x : Fin k ⊕ Fin k ⊕ Fin k) =>\n      match x with\n      | Sum.inl w => (w, 0)\n      | Sum.inr (Sum.inl w) => (w, 1)\n      | Sum.inr (Sum.inr w) => (w, 2),\n    invFun := fun (p : Fin k × Fin 3) =>\n      match p.2 with\n      | ⟨0, isLt⟩ => Sum.inl p.1\n      | ⟨1, isLt⟩ => Sum.inr (Sum.inl p.1)\n      | ⟨2, isLt⟩ => Sum.inr (Sum.inr p.1),\n    left_inv := ⋯, right_inv := ⋯ }"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "DividingEdgeCounterexample.counterexample_family_all_n_ge_6",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "DividingEdgeCounterexample.strong_connectivity_and_polynomial_degrees",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "DividingEdgeCounterexample.strong_connectivity_and_polynomial_degrees",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "DividingEdgeCounterexample.base_n6_exact_certificates",
+      "statement": "(MvPolynomial.eval (DividingEdgeCounterexample.basePoint 1)) (DividingEdgeCounterexample.parentJacobianDet Fin.elim0) = 3294539184163110864814080 ∧ (MvPolynomial.eval (DividingEdgeCounterexample.basePoint 0)) (DividingEdgeCounterexample.parentJacobianDet Fin.elim0) = 0 ∧ ((MvPolynomial.aeval DividingEdgeCounterexample.basePolyPoint) (DividingEdgeCounterexample.parentJacobianDet Fin.elim0)).coeff 1 = 1049771711452209337073664 ∧ (MvPolynomial.eval DividingEdgeCounterexample.baseDeletedPoint) DividingEdgeCounterexample.baseDeletedMinorDet = 68174022364970876928",
+      "statement_sha256": "a931f7c207ea825d7027b04a5453c950d2dba5e3040693d2b3f0d51f9644c77d",
+      "statement_typed": "(MvPolynomial.eval (DividingEdgeCounterexample.basePoint 1) : MvPolynomial (DividingEdgeCounterexample.ParentParam 0) ℚ → ℚ) (DividingEdgeCounterexample.parentJacobianDet Fin.elim0) = 3294539184163110864814080 ∧ (MvPolynomial.eval (DividingEdgeCounterexample.basePoint 0) : MvPolynomial (DividingEdgeCounterexample.ParentParam 0) ℚ → ℚ) (DividingEdgeCounterexample.parentJacobianDet Fin.elim0) = 0 ∧ (((MvPolynomial.aeval DividingEdgeCounterexample.basePolyPoint : MvPolynomial (DividingEdgeCounterexample.ParentParam 0) ℚ → Polynomial ℚ) (DividingEdgeCounterexample.parentJacobianDet Fin.elim0)).coeff : ℕ → ℚ) 1 = 1049771711452209337073664 ∧ (MvPolynomial.eval DividingEdgeCounterexample.baseDeletedPoint : MvPolynomial (DividingEdgeCounterexample.DeletedParam 0) ℚ → ℚ) DividingEdgeCounterexample.baseDeletedMinorDet = 68174022364970876928"
+    },
+    {
+      "name": "DividingEdgeCounterexample.counterexample_family_all_n_ge_6",
+      "statement": "∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment),\n  (∀ (w : Fin k), DividingEdgeCounterexample.IsValidAttachment (atts w)) →\n    have n := 6 + k;\n    have tVar := MvPolynomial.X (Sum.inl 13);\n    DividingEdgeCounterexample.parentJacobianDet atts ≠ 0 ∧ (∀ (s : DividingEdgeCounterexample.CoeffSlot k), DividingEdgeCounterexample.IsNonconstant (DividingEdgeCounterexample.parentCoeffMap atts s)) ∧ DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.parentJacobian atts) = 3 * n - 4 ∧ tVar ∣ DividingEdgeCounterexample.parentJacobianDet atts ∧ ¬tVar ^ 2 ∣ DividingEdgeCounterexample.parentJacobianDet atts ∧ DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.deletedJacobian atts) = 3 * n - 5 ∧ (∀ (S : Finset (DividingEdgeCounterexample.CoeffSlot k)), (∀ (s : DividingEdgeCounterexample.CoeffSlot k), DividingEdgeCounterexample.IsNonconstant (DividingEdgeCounterexample.deletedCoeffMap atts s) → s ∈ S) → DividingEdgeCounterexample.genRank ((DividingEdgeCounterexample.deletedJacobian atts).submatrix (fun (i : ↥S) => ↑i) id) = 3 * n - 5) ∧ (∃ (Z_par : Set (DividingEdgeCounterexample.ParentParam k → ℝ)), IsClosed Z_par ∧ MeasureTheory.volume Z_par = 0 ∧ Dense Z_parᶜ ∧ DividingEdgeCounterexample.PosOrthant (DividingEdgeCounterexample.ParentParam k) ⊆ closure (DividingEdgeCounterexample.PosOrthant (DividingEdgeCounterexample.ParentParam k) ∩ Z_parᶜ) ∧ ∀ x ∈ Z_parᶜ, DividingEdgeCounterexample.IsLocallyInjectiveAt (DividingEdgeCounterexample.evalPolyMap (DividingEdgeCounterexample.parentCoeffMap atts)) x) ∧ ∃ (Z_del : Set (DividingEdgeCounterexample.DeletedParam k → ℝ)), IsClosed Z_del ∧ MeasureTheory.volume Z_del = 0 ∧ Dense Z_delᶜ ∧ DividingEdgeCounterexample.PosOrthant (DividingEdgeCounterexample.DeletedParam k) ⊆ closure (DividingEdgeCounterexample.PosOrthant (DividingEdgeCounterexample.DeletedParam k) ∩ Z_delᶜ) ∧ ∀ x ∈ Z_delᶜ, DividingEdgeCounterexample.IsLocallyInjectiveAt (DividingEdgeCounterexample.evalPolyMap (DividingEdgeCounterexample.deletedCoeffMap atts)) x",
+      "statement_sha256": "8cf0092b75394e0c5fcb5403fb6fbc765207828bae029ddd821e23883e93174f",
+      "statement_typed": "∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment),\n  (∀ (w : Fin k), DividingEdgeCounterexample.IsValidAttachment (atts w)) →\n    have n := 6 + k;\n    have tVar := MvPolynomial.X (Sum.inl 13);\n    DividingEdgeCounterexample.parentJacobianDet atts ≠ 0 ∧ (∀ (s : DividingEdgeCounterexample.CoeffSlot k), DividingEdgeCounterexample.IsNonconstant (DividingEdgeCounterexample.parentCoeffMap atts s)) ∧ DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.parentJacobian atts) = 3 * n - 4 ∧ tVar ∣ DividingEdgeCounterexample.parentJacobianDet atts ∧ ¬tVar ^ 2 ∣ DividingEdgeCounterexample.parentJacobianDet atts ∧ DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.deletedJacobian atts) = 3 * n - 5 ∧ (∀ (S : Finset (DividingEdgeCounterexample.CoeffSlot k)), (∀ (s : DividingEdgeCounterexample.CoeffSlot k), DividingEdgeCounterexample.IsNonconstant (DividingEdgeCounterexample.deletedCoeffMap atts s) → s ∈ S) → DividingEdgeCounterexample.genRank ((DividingEdgeCounterexample.deletedJacobian atts).submatrix (fun (i : ↥S) => (↑i : DividingEdgeCounterexample.CoeffSlot k)) id) = 3 * n - 5) ∧ (∃ (Z_par : Set (DividingEdgeCounterexample.ParentParam k → ℝ)), IsClosed Z_par ∧ (MeasureTheory.volume : Set (DividingEdgeCounterexample.ParentParam k → ℝ) → ENNReal) Z_par = 0 ∧ Dense Z_parᶜ ∧ DividingEdgeCounterexample.PosOrthant (DividingEdgeCounterexample.ParentParam k) ⊆ closure (DividingEdgeCounterexample.PosOrthant (DividingEdgeCounterexample.ParentParam k) ∩ Z_parᶜ) ∧ ∀ x ∈ Z_parᶜ, DividingEdgeCounterexample.IsLocallyInjectiveAt (DividingEdgeCounterexample.evalPolyMap (DividingEdgeCounterexample.parentCoeffMap atts)) x) ∧ ∃ (Z_del : Set (DividingEdgeCounterexample.DeletedParam k → ℝ)), IsClosed Z_del ∧ (MeasureTheory.volume : Set (DividingEdgeCounterexample.DeletedParam k → ℝ) → ENNReal) Z_del = 0 ∧ Dense Z_delᶜ ∧ DividingEdgeCounterexample.PosOrthant (DividingEdgeCounterexample.DeletedParam k) ⊆ closure (DividingEdgeCounterexample.PosOrthant (DividingEdgeCounterexample.DeletedParam k) ∩ Z_delᶜ) ∧ ∀ x ∈ Z_delᶜ, DividingEdgeCounterexample.IsLocallyInjectiveAt (DividingEdgeCounterexample.evalPolyMap (DividingEdgeCounterexample.deletedCoeffMap atts)) x"
+    },
+    {
+      "name": "DividingEdgeCounterexample.dividing_edge_field_degree_bound",
+      "statement": "(∀ {q : ℕ} (F : Fin (q + 1) → MvPolynomial (Option (Fin q)) ℂ) (r : ℕ),\n    DividingEdgeCounterexample.polyJacobianDet F ≠ 0 →\n      MvPolynomial.X none ^ r ∣ DividingEdgeCounterexample.polyJacobianDet F →\n        DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.deletedPolyJacobian F) = q →\n          have KF := DividingEdgeCounterexample.generatedSubfield F;\n          have KG := DividingEdgeCounterexample.generatedSubfield fun (i : Fin (q + 1)) => DividingEdgeCounterexample.specializeZero (F i);\n          Module.Finite (↥KF) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ) ∧ Module.Finite (↥KG) (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ) ∧ (r + 1) * Module.finrank (↥KG) (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ) ≤ Module.finrank (↥KF) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ)) ∧\n  (∀ {q : ℕ} (F : Fin (q + 1) → MvPolynomial (Option (Fin q)) ℂ), DividingEdgeCounterexample.polyJacobianDet F ≠ 0 → MvPolynomial.X none ∣ DividingEdgeCounterexample.polyJacobianDet F → DividingEdgeCounterexample.generatedSubfield F = ⊤ → DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.deletedPolyJacobian F) < q) ∧ ∀ {q m : ℕ} (G : Fin m → MvPolynomial (Fin q) ℝ), DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.realPolyJacobian G) < q → ∃ (Z : Set (Fin q → ℝ)), IsClosed Z ∧ MeasureTheory.volume Z = 0 ∧ Dense Zᶜ ∧ DividingEdgeCounterexample.PosOrthant (Fin q) ⊆ closure (DividingEdgeCounterexample.PosOrthant (Fin q) ∩ Zᶜ) ∧ ∀ x ∈ Zᶜ, {y : Fin q → ℝ | DividingEdgeCounterexample.realPolyMap G y = DividingEdgeCounterexample.realPolyMap G x}.Infinite ∧ ¬DividingEdgeCounterexample.IsLocallyInjectiveAt (DividingEdgeCounterexample.realPolyMap G) x",
+      "statement_sha256": "4a70c617812e0ded330073e12f5ea4e5b90dc8460e8d04b5daae16d3edbefcfc",
+      "statement_typed": "(∀ {q : ℕ} (F : Fin (q + 1) → MvPolynomial (Option (Fin q)) ℂ) (r : ℕ),\n    DividingEdgeCounterexample.polyJacobianDet F ≠ 0 →\n      MvPolynomial.X none ^ r ∣ DividingEdgeCounterexample.polyJacobianDet F →\n        DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.deletedPolyJacobian F) = q →\n          have KF := DividingEdgeCounterexample.generatedSubfield F;\n          have KG := DividingEdgeCounterexample.generatedSubfield fun (i : Fin (q + 1)) => DividingEdgeCounterexample.specializeZero (F i);\n          Module.Finite (↥KF) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ) ∧ Module.Finite (↥KG) (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ) ∧ (r + 1) * Module.finrank (↥KG) (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ) ≤ Module.finrank (↥KF) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ)) ∧\n  (∀ {q : ℕ} (F : Fin (q + 1) → MvPolynomial (Option (Fin q)) ℂ), DividingEdgeCounterexample.polyJacobianDet F ≠ 0 → MvPolynomial.X none ∣ DividingEdgeCounterexample.polyJacobianDet F → DividingEdgeCounterexample.generatedSubfield F = ⊤ → DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.deletedPolyJacobian F) < q) ∧ ∀ {q m : ℕ} (G : Fin m → MvPolynomial (Fin q) ℝ), DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.realPolyJacobian G) < q → ∃ (Z : Set (Fin q → ℝ)), IsClosed Z ∧ (MeasureTheory.volume : Set (Fin q → ℝ) → ENNReal) Z = 0 ∧ Dense Zᶜ ∧ DividingEdgeCounterexample.PosOrthant (Fin q) ⊆ closure (DividingEdgeCounterexample.PosOrthant (Fin q) ∩ Zᶜ) ∧ ∀ x ∈ Zᶜ, {y : Fin q → ℝ | DividingEdgeCounterexample.realPolyMap G y = DividingEdgeCounterexample.realPolyMap G x}.Infinite ∧ ¬DividingEdgeCounterexample.IsLocallyInjectiveAt (DividingEdgeCounterexample.realPolyMap G) x"
+    },
+    {
+      "name": "DividingEdgeCounterexample.strong_connectivity_and_polynomial_degrees",
+      "statement": "∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment),\n  (∀ (w : Fin k), DividingEdgeCounterexample.IsValidAttachment (atts w)) →\n    have n := 6 + k;\n    have A := DividingEdgeCounterexample.parentMatrix atts MvPolynomial.X;\n    DividingEdgeCounterexample.IsLooplessGraph (DividingEdgeCounterexample.parentEdges atts) ∧ DividingEdgeCounterexample.IsLooplessGraph (DividingEdgeCounterexample.deletedEdges atts) ∧ DividingEdgeCounterexample.IsStronglyConnected (DividingEdgeCounterexample.parentEdges atts) ∧ DividingEdgeCounterexample.IsStronglyConnected (DividingEdgeCounterexample.deletedEdges atts) ∧ Fintype.card (DividingEdgeCounterexample.ParentParam k) = 3 * n - 4 ∧ Fintype.card (DividingEdgeCounterexample.CoeffSlot k) = 3 * n - 4 ∧ Fintype.card (DividingEdgeCounterexample.DeletedParam k) = 3 * n - 5 ∧ (DividingEdgeCounterexample.denomPoly A).Monic ∧ (DividingEdgeCounterexample.denomPoly A).natDegree = n ∧ (∀ (d : ℕ), n - 2 ≤ d → (DividingEdgeCounterexample.numerPoly A (DividingEdgeCounterexample.liftBase k 2) (DividingEdgeCounterexample.liftBase k 0)).coeff d = 0) ∧ ∀ (d : ℕ), n - 2 ≤ d → (DividingEdgeCounterexample.numerPoly A (DividingEdgeCounterexample.liftBase k 2) (DividingEdgeCounterexample.liftBase k 4)).coeff d = 0",
+      "statement_sha256": "61e3b5823a79171d15bd2c9ef7f68d2b7d259a3477069f42c30002e7907577cb",
+      "statement_typed": "∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment),\n  (∀ (w : Fin k), DividingEdgeCounterexample.IsValidAttachment (atts w)) →\n    have n := 6 + k;\n    have A := DividingEdgeCounterexample.parentMatrix atts MvPolynomial.X;\n    DividingEdgeCounterexample.IsLooplessGraph (DividingEdgeCounterexample.parentEdges atts) ∧ DividingEdgeCounterexample.IsLooplessGraph (DividingEdgeCounterexample.deletedEdges atts) ∧ DividingEdgeCounterexample.IsStronglyConnected (DividingEdgeCounterexample.parentEdges atts) ∧ DividingEdgeCounterexample.IsStronglyConnected (DividingEdgeCounterexample.deletedEdges atts) ∧ Fintype.card (DividingEdgeCounterexample.ParentParam k) = 3 * n - 4 ∧ Fintype.card (DividingEdgeCounterexample.CoeffSlot k) = 3 * n - 4 ∧ Fintype.card (DividingEdgeCounterexample.DeletedParam k) = 3 * n - 5 ∧ (DividingEdgeCounterexample.denomPoly A).Monic ∧ (DividingEdgeCounterexample.denomPoly A).natDegree = n ∧ (∀ (d : ℕ), n - 2 ≤ d → ((DividingEdgeCounterexample.numerPoly A (DividingEdgeCounterexample.liftBase k 2) (DividingEdgeCounterexample.liftBase k 0)).coeff : ℕ → MvPolynomial (DividingEdgeCounterexample.ParentParam k) ℚ) d = 0) ∧ ∀ (d : ℕ), n - 2 ≤ d → ((DividingEdgeCounterexample.numerPoly A (DividingEdgeCounterexample.liftBase k 2) (DividingEdgeCounterexample.liftBase k 4)).coeff : ℕ → MvPolynomial (DividingEdgeCounterexample.ParentParam k) ℚ) d = 0"
+    },
+    {
+      "name": "DividingEdgeCounterexample.t_divides_parent_jacobian_det",
+      "statement": "∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment), (∀ (w : Fin k), DividingEdgeCounterexample.IsValidAttachment (atts w)) → MvPolynomial.X (Sum.inl 13) ∣ DividingEdgeCounterexample.parentJacobianDet atts",
+      "statement_sha256": "6d2f98b2aba6137ea9f5f699c26cc1bbd2b2759e7a2518a5db3cfec10c029ce8"
+    }
+  ]
+}

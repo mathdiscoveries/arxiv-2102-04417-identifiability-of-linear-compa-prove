@@ -1,0 +1,525 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "c77c4fa7f4abc470d73e8adcd1d75cf80369b008ca534fb7ab63ed88e62a562b",
+  "discipline": "math-bio",
+  "scope": {
+    "axiom_reports": 207,
+    "specification_definitions": 48,
+    "compared_theorems": 5,
+    "supporting": 202,
+    "note": "axiom_reports counts standalone #print axioms queries in DividingEdgeCounterexample/Verify.lean (5 compared theorems plus 202 supporting theorems and lemmas), not all public non-theorem definitions across the library."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "For every `k : ℕ` (`n = 6 + k ≥ 6`) and every valid sequence of attachments `atts : Fin k → Attachment` (each selecting an unordered pair `{p, q}` of distinct base vertices other than `{B, O}` and `{S, T}`, and a return vertex `v ∈ {U, V}`), both the parent graph (`parentEdges atts`) and the `U → T`-deleted graph (`deletedEdges atts`) are loopless and strongly connected; there are exactly `3n - 4` parent parameters, `3n - 4` coefficient slots, and `3n - 5` deleted parameters; and over `MvPolynomial (ParentParam k) ℚ`, `D(s) = det(sI - A)` is monic of degree `n` while both input numerators `N_U(s)` and `N_V(s)` have degree at most `n - 3`, so `parentCoeffMap atts` captures all potentially nonconstant coefficients of `D, N_U, N_V`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "DividingEdgeCounterexample.strong_connectivity_and_polynomial_degrees",
+      "lean_statement_sha256": "61e3b5823a79171d15bd2c9ef7f68d2b7d259a3477069f42c30002e7907577cb",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DividingEdgeCounterexample.Sanity.strong_connectivity_and_polynomial_degrees_nonvacuous"
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "For every `k : ℕ` (`n = 6 + k ≥ 6`) and every valid attachment sequence `atts : Fin k → Attachment`, the rate `t = X (Sum.inl 13)` of the edge `U → T` divides the parent coefficient-map Jacobian determinant `parentJacobianDet atts` in `MvPolynomial (ParentParam k) ℚ` (so `U → T` is a dividing edge of the parent model).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "DividingEdgeCounterexample.t_divides_parent_jacobian_det",
+      "lean_statement_sha256": "6d2f98b2aba6137ea9f5f699c26cc1bbd2b2759e7a2518a5db3cfec10c029ce8",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DividingEdgeCounterexample.Sanity.t_divides_parent_jacobian_det_nonvacuous"
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "For the `n = 6` base model (`k = 0`) with the first thirteen surviving rates specialized to `(a, b, c, d, e, f₁, g, h, i, j, k, l, m) = (1, 2, ..., 13)`: the parent Jacobian determinant satisfies `det J(1) = 3294539184163110864814080`, `det J(0) = 0`, linear coefficient `[t] det J(t) = 1049771711452209337073664`, and the `13 × 13` deleted Jacobian minor obtained by removing the constant-term row of `D` and the last column `t` equals `68174022364970876928`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "DividingEdgeCounterexample.base_n6_exact_certificates",
+      "lean_statement_sha256": "a931f7c207ea825d7027b04a5453c950d2dba5e3040693d2b3f0d51f9644c77d",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "For every `k : ℕ` (`n = 6 + k ≥ 6`) and every valid attachment sequence `atts : Fin k → Attachment`: the parent model has a square coefficient Jacobian of size `3n - 4` with nonzero determinant divisible by `t` with exact multiplicity `1` (generic rank `3n - 4`, with every one of the `3n - 4` slots nonconstant in the parent rates), and the `U → T`-deleted model has full generic rank `3n - 5` (including when restricted to slots nonconstant in the deleted rates). Moreover, both the parent and deleted real coefficient maps are locally injective outside zero-measure closed subsets, and on open dense full-measure subsets of both rate space and the strictly positive orthants (`ℝ_{>0}^{3n-4}` and `ℝ_{>0}^{3n-5}`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "DividingEdgeCounterexample.counterexample_family_all_n_ge_6",
+      "lean_statement_sha256": "8cf0092b75394e0c5fcb5403fb6fbc765207828bae029ddd821e23883e93174f",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DividingEdgeCounterexample.Sanity.counterexample_family_all_n_ge_6_nonvacuous"
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "For every `q : ℕ` (`p = q + 1 ≥ 1`), every square polynomial map `F : Fin (q + 1) → MvPolynomial (Option (Fin q)) ℂ` in rates `(x, t)` with `G(x) = F(x, 0)`, and every `r : ℕ`: if `det J_F ≠ 0`, `t^r ∣ det J_F`, and `G` has generic rank `q = p - 1`, then both `ℂ(x, t) / ℂ(F)` and `ℂ(x) / ℂ(G)` are finite field extensions satisfying `[ℂ(x, t) : ℂ(F)] ≥ (r + 1) [ℂ(x) : ℂ(G)]`. In particular, if `det J_F ≠ 0`, `t ∣ det J_F`, and `F` has a rational inverse (`ℂ(F) = ℂ(x, t)`), then `G` has generic rank strictly less than `p - 1`. Furthermore, any real polynomial map `G` in `q` rates with generic rank strictly less than `q` has infinite fibers in `ℝ^q` and fails local injectivity at every point of an open dense full-measure subset of `ℝ^q` (which is also open, dense, and full-measure in `ℝ_{>0}^q`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "DividingEdgeCounterexample.dividing_edge_field_degree_bound",
+      "lean_statement_sha256": "4a70c617812e0ded330073e12f5ea4e5b90dc8460e8d04b5daae16d3edbefcfc",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "DividingEdgeCounterexample.charPolyMatrix",
+      "kind": "nat_truncating_sub",
+      "justification": "Both operands are matrices over Polynomial R. Subtraction is entrywise ring subtraction in sI−A."
+    },
+    {
+      "declaration": "DividingEdgeCounterexample.counterexample_family_all_n_ge_6",
+      "kind": "nat_truncating_sub",
+      "justification": "With n = 6 + k ≥ 6, 3 * n - 4 = 14 + 3k and 3 * n - 5 = 13 + 3k. Neither rank subtraction can underflow."
+    },
+    {
+      "declaration": "DividingEdgeCounterexample.strong_connectivity_and_polynomial_degrees",
+      "kind": "junk_value_api",
+      "justification": "The denominator is monic over the rational polynomial domain and has natDegree 6 + k ≥ 6, excluding zero. Vanishing of numerator coefficients from n−2 onward gives the bound ≤ 6 + k − 3 for zero and nonzero numerators alike."
+    },
+    {
+      "declaration": "DividingEdgeCounterexample.strong_connectivity_and_polynomial_degrees",
+      "kind": "nat_truncating_sub",
+      "justification": "For n = 6 + k ≥ 6 the counts 3 * n - 4 and 3 * n - 5 are 14 + 3k and 13 + 3k. The cutoff n - 2 = 4 + k and the bound n - 3 = 3 + k also avoid truncation."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "DividingEdgeCounterexample.Attachment",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2 and sources/target.md, Counterexample theorem",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Two base labels distinguish the incoming rates. Exchanging both labels and their rates preserves the unordered choice. A Boolean selects the return."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.CoeffSlot",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross, Harrington, Meshkat and Shiu, SIAM J. Appl. Math. (2019), doi:10.1137/18M1204826",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The three blocks index D below degree n and each input numerator through degree n−3. C1 excludes higher variable coefficients."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.DeletedParam",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2 and sources/target.md, Counterexample theorem",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Thirteen base indices retain the leak and omit only t. Every added vertex retains three independent indices."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.IsLocallyInjectiveAt",
+      "discipline": "math-bio",
+      "canonical_reference": "Rudin, Principles of Mathematical Analysis, 3rd ed., Ch. 9 (functions of several variables)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "An open set must contain the point and the map must be injective on that entire set."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.IsLooplessGraph",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each ordered edge has unequal endpoints. The finite set representation prevents repeated edges."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.IsNonconstant",
+      "discipline": "math-bio",
+      "canonical_reference": "Dummit and Foote, Abstract Algebra, 3rd ed., Ch. 9 (polynomial rings)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Excluding equality to every rational constant also excludes zero. A nonconstant rational polynomial stays nonconstant over the reals."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.IsStronglyConnected",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Reflexive transitive closure follows directed edges for every ordered pair. A zero-step path only joins a vertex to itself."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.IsValidAttachment",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2 and sources/target.md, Counterexample theorem",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The sources differ and the unordered set excludes exactly {1,2} and {3,5}. Both return flags are available."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.ParentParam",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2 and sources/target.md, Counterexample theorem",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The fourteen base labels distinguish twelve surviving flows, leak m and edge t. Each new vertex contributes three fresh variables."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.PosOrthant",
+      "discipline": "math-bio",
+      "canonical_reference": "Rudin, Principles of Mathematical Analysis, 3rd ed., Ch. 9 (functions of several variables)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Every coordinate is strictly positive. For these finite nonempty rate sets the orthant is open and contains the all-ones vector."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.RatFuncField",
+      "discipline": "math-bio",
+      "canonical_reference": "Dummit and Foote, Abstract Algebra, 3rd ed., Ch. 13 (field extensions)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The fraction field of the polynomial domain gives K(σ) with independent variables indexed by σ."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.baseDeletedMinorDet",
+      "discipline": "math-bio",
+      "canonical_reference": "Hoffman and Kunze, Linear Algebra, 2nd ed., Ch. 5 (determinants) and the informal claim ledger, C3",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Successor indices keep rows 1 through 13, removing D₀. The deleted columns already omit t and retain their order."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.baseDeletedPoint",
+      "discipline": "math-bio",
+      "canonical_reference": "Hoffman and Kunze, Linear Algebra, 2nd ed., Ch. 5 (determinants) and the informal claim ledger, C3",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The surviving base labels 0 through 12 receive the rational values 1 through 13 in order."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.basePoint",
+      "discipline": "math-bio",
+      "canonical_reference": "Hoffman and Kunze, Linear Algebra, 2nd ed., Ch. 5 (determinants) and the informal claim ledger, C3",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Only index 13 takes the argument t. Earlier indices receive their natural value plus one, cast to ℚ."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.basePolyPoint",
+      "discipline": "math-bio",
+      "canonical_reference": "Hoffman and Kunze, Linear Algebra, 2nd ed., Ch. 5 (determinants) and the informal claim ledger, C3",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The first thirteen values are constant polynomials and the last is X, so coefficient one extracts the linear term in t."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.baseSurvivingEdge",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2 and sources/target.md, Counterexample theorem",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Indices 0 through 11 reproduce the twelve directed flows a through l in table order. Only index 11 reaches the final branch U→S."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.charPolyMatrix",
+      "discipline": "math-bio",
+      "canonical_reference": "Hoffman and Kunze, Linear Algebra, 2nd ed., Ch. 5 (determinants)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "A diagonal of X minus entrywise constant polynomials gives sI−A with the original row and column order."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.coeffMapAt",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross, Harrington, Meshkat and Shiu, SIAM J. Appl. Math. (2019), doi:10.1137/18M1204826",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The selector takes D and the two separate numerator blocks in ascending degrees with O=2 and inputs U=0 and V=4."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.compartmentMatrix",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross, Harrington, Meshkat and Shiu, SIAM J. Appl. Math. (2019), doi:10.1137/18M1204826",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Flow j→i enters row i of column j. Subtracting the leak and all outgoing rates on the diagonal makes the column sum minus the leak."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.deletedCoeffMap",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross, Harrington, Meshkat and Shiu, SIAM J. Appl. Math. (2019), doi:10.1137/18M1204826",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Independent surviving indeterminates evaluate the same coefficient slots after deletion. A constant slot carries no information."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.deletedEdges",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2 and sources/target.md, Counterexample theorem",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The twelve surviving arcs are joined by precisely two incoming arcs and one return per fresh vertex. Validity prevents collisions."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.deletedJacobian",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross, Meshkat and Shiu, Identifiability of linear compartmental models: the singular locus, Adv. Appl. Math. (2022)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Rows differentiate the specialized coefficients with respect to all and only the surviving parameters."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.deletedMatrix",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross, Harrington, Meshkat and Shiu, SIAM J. Appl. Math. (2019), doi:10.1137/18M1204826",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Recomputing at t=0 removes both the inflow at T and the corresponding loss at U while preserving the leak."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.deletedPolyJacobian",
+      "discipline": "math-bio",
+      "canonical_reference": "Rudin, Principles of Mathematical Analysis, 3rd ed., Ch. 9 (functions of several variables) and Dummit and Foote, Abstract Algebra, 3rd ed., Ch. 9 (polynomial rings)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "All q+1 outputs undergo specialization before differentiation in the q surviving variables."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.denomPoly",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross, Harrington, Meshkat and Shiu, SIAM J. Appl. Math. (2019), doi:10.1137/18M1204826",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Taking the full determinant of the pencil gives the unreduced input-output denominator."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.evalPolyMap",
+      "discipline": "math-bio",
+      "canonical_reference": "Dummit and Foote, Abstract Algebra, 3rd ed., Ch. 9 (polynomial rings)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Coordinatewise algebra evaluation embeds rational coefficients into ℝ and assigns each variable its real rate."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.extendDeletedRates",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2 and sources/target.md, Counterexample theorem",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Index 13 alone receives zero. Indices 0 through 12 and all attachment labels copy their surviving rates."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.extraVertex",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2 and sources/target.md, Counterexample theorem",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Adding six to w labels the fresh vertices consecutively without overlap with the base or wraparound."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.finOptionEquiv",
+      "discipline": "math-bio",
+      "canonical_reference": "Rosen, Discrete Mathematics and Its Applications, 8th ed., §2.3 (functions and bijections)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each surviving variable keeps its index and none occupies the last column, including the one-column case q=0."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.genRank",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross, Meshkat and Shiu, Identifiability of linear compartmental models: the singular locus, Adv. Appl. Math. (2022)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Embedding polynomial entries in their fraction field before taking matrix rank tests generic rank by nonvanishing minors."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.generatedSubfield",
+      "discipline": "math-bio",
+      "canonical_reference": "Dummit and Foote, Abstract Algebra, 3rd ed., Ch. 13 (field extensions)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Adjoining the full range of embedded coordinates over K produces the smallest intermediate field containing them all."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.liftBase",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2 and sources/target.md, Counterexample theorem",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Increasing the finite bound leaves the six base labels unchanged."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.numerPoly",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross, Harrington, Meshkat and Shiu, SIAM J. Appl. Math. (2019), doi:10.1137/18M1204826",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Adjugate row outV and column inV selects the signed cofactor deleting row inV and column outV, as required for input-to-output transfer."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.parentCoeffMap",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross, Harrington, Meshkat and Shiu, SIAM J. Appl. Math. (2019), doi:10.1137/18M1204826",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each parent rate has its own rational polynomial indeterminate. Both input channels use the same symbolic matrix."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.parentEdgeRate",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2 and sources/target.md, Counterexample theorem",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The directed endpoint tests assign base rates 0–11, rate 13 to U→T and tags 0,1,2 to the two arrivals and return. Absent arcs give zero."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.parentEdges",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2 and sources/target.md, Counterexample theorem",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Inserting U→T adds exactly one new directed edge to the surviving set."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.parentJacobian",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross, Meshkat and Shiu, Identifiability of linear compartmental models: the singular locus, Adv. Appl. Math. (2022)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each row is the formal gradient of its coefficient with one column per independent parent rate."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.parentJacobianDet",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross, Meshkat and Shiu, Identifiability of linear compartmental models: the singular locus, Adv. Appl. Math. (2022)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The inverse slot bijection uses every row once and keeps columns fixed. This determinant defines the square full-rank singular locus."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.parentLeakRate",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2 and sources/target.md, Counterexample theorem",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Only T=5 receives leak m at index 12. Every other leak rate is zero."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.parentMatrix",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross, Harrington, Meshkat and Shiu, SIAM J. Appl. Math. (2019), doi:10.1137/18M1204826",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Combining the directed rate function and the sole leak fixes every entry, including the source loss at each vertex."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.polyJacobian",
+      "discipline": "math-bio",
+      "canonical_reference": "Rudin, Principles of Mathematical Analysis, 3rd ed., Ch. 9 (functions of several variables) and Dummit and Foote, Abstract Algebra, 3rd ed., Ch. 9 (polynomial rings)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each output is differentiated formally in all variables, including the distinguished variable none."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.polyJacobianDet",
+      "discipline": "math-bio",
+      "canonical_reference": "Hoffman and Kunze, Linear Algebra, 2nd ed., Ch. 5 (determinants)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Column reindexing puts t last after the q surviving variables and keeps all output rows in order."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.realPolyJacobian",
+      "discipline": "math-bio",
+      "canonical_reference": "Rudin, Principles of Mathematical Analysis, 3rd ed., Ch. 9 (functions of several variables)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Formal derivatives of all m real coordinates in the q variables give the rectangular polynomial Jacobian."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.realPolyMap",
+      "discipline": "math-bio",
+      "canonical_reference": "Rudin, Principles of Mathematical Analysis, 3rd ed., Ch. 9 (functions of several variables)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each real polynomial is evaluated at the same real input vector and all m outputs are retained."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.retVertex",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan, Johnston, Shiu, Sobieska and Spinner, arXiv:2102.04417v2, §2 and sources/target.md, Counterexample theorem",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "False selects U=0 and true selects V=4, exhausting the two allowed destinations."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.slotEquivParam",
+      "discipline": "math-bio",
+      "canonical_reference": "Rosen, Discrete Mathematics and Its Applications, 8th ed., §2.3 (functions and bijections)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The first 6, 4 and 4 slots go to the fourteen base indices in D, U, V order. Each remaining triple goes bijectively to its vertex and tags."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.specializeZero",
+      "discipline": "math-bio",
+      "canonical_reference": "Dummit and Foote, Abstract Algebra, 3rd ed., Ch. 9 (polynomial rings)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Polynomial substitution fixes constants, sends X none to zero and sends X (some j) to X j."
+    },
+    {
+      "decl": "DividingEdgeCounterexample.sumTripleEquiv",
+      "discipline": "math-bio",
+      "canonical_reference": "Rosen, Discrete Mathematics and Its Applications, 8th ed., §2.3 (functions and bijections)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The three copies of Fin k map to tags 0, 1 and 2 with the same vertex index. The inverse recovers each copy."
+    }
+  ]
+}

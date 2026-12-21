@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DividingEdgeCounterexample.strong_connectivity_and_polynomial_degrees",
+    "DividingEdgeCounterexample.t_divides_parent_jacobian_det",
+    "DividingEdgeCounterexample.base_n6_exact_certificates",
+    "DividingEdgeCounterexample.counterexample_family_all_n_ge_6",
+    "DividingEdgeCounterexample.dividing_edge_field_degree_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

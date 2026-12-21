@@ -1,0 +1,15 @@
+{
+  "schema": "comparator-roles/1",
+  "comparator": "comparator.json",
+  "roles_doc": {
+    "core": "Main results C4 (counterexample family) and C5 (degree bound and real rank deficiency).",
+    "supporting": "C1 (coordinates), C2 (divisibility) and C3 (base certificates) support C4."
+  },
+  "roles": {
+    "DividingEdgeCounterexample.strong_connectivity_and_polynomial_degrees": "supporting",
+    "DividingEdgeCounterexample.t_divides_parent_jacobian_det": "supporting",
+    "DividingEdgeCounterexample.base_n6_exact_certificates": "supporting",
+    "DividingEdgeCounterexample.counterexample_family_all_n_ge_6": "core",
+    "DividingEdgeCounterexample.dividing_edge_field_degree_bound": "core"
+  }
+}

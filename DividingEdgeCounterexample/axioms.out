@@ -1,0 +1,1372 @@
+@DividingEdgeCounterexample.continuous_mvPoly_eval : ∀ {σ : Type u_1} [Fintype σ] (p : MvPolynomial σ ℝ),
+  Continuous fun x => (MvPolynomial.eval x) p
+'DividingEdgeCounterexample.continuous_mvPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.isClosed_mvPoly_zeroSet : ∀ {σ : Type u_1} [Fintype σ] (p : MvPolynomial σ ℝ),
+  IsClosed {x | (MvPolynomial.eval x) p = 0}
+'DividingEdgeCounterexample.isClosed_mvPoly_zeroSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.volume_mvPoly_zeroSet_fin : ∀ {n : ℕ} (p : MvPolynomial (Fin n) ℝ),
+  p ≠ 0 → MeasureTheory.volume {x | (MvPolynomial.eval x) p = 0} = 0
+'DividingEdgeCounterexample.volume_mvPoly_zeroSet_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.volume_mvPoly_zeroSet : ∀ {σ : Type u_1} [inst : Fintype σ] (p : MvPolynomial σ ℝ),
+  p ≠ 0 → MeasureTheory.volume {x | (MvPolynomial.eval x) p = 0} = 0
+'DividingEdgeCounterexample.volume_mvPoly_zeroSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.subset_closure_inter_compl_of_volume_zero : ∀ {σ : Type u_1} [inst : Fintype σ]
+  {U Z : Set (σ → ℝ)}, IsOpen U → MeasureTheory.volume Z = 0 → U ⊆ closure (U ∩ Zᶜ)
+'DividingEdgeCounterexample.subset_closure_inter_compl_of_volume_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DividingEdgeCounterexample.isOpen_posOrthant : ∀ (σ : Type u_1) [Fintype σ],
+  IsOpen (DividingEdgeCounterexample.PosOrthant σ)
+'DividingEdgeCounterexample.isOpen_posOrthant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.mvPoly_zeroSet_properties : ∀ {σ : Type u_1} [inst : Fintype σ] (p : MvPolynomial σ ℝ),
+  p ≠ 0 →
+    have Z := {x | (MvPolynomial.eval x) p = 0};
+    IsClosed Z ∧
+      MeasureTheory.volume Z = 0 ∧
+        Dense Zᶜ ∧ DividingEdgeCounterexample.PosOrthant σ ⊆ closure (DividingEdgeCounterexample.PosOrthant σ ∩ Zᶜ)
+'DividingEdgeCounterexample.mvPoly_zeroSet_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.hasStrictFDerivAt_mvPoly_eval : ∀ {σ : Type u_1} [inst : Fintype σ] [DecidableEq σ]
+  (p : MvPolynomial σ ℝ) (x : σ → ℝ),
+  HasStrictFDerivAt (fun y => (MvPolynomial.eval y) p)
+    (∑ i, (MvPolynomial.eval x) ((MvPolynomial.pderiv i) p) • ContinuousLinearMap.proj i) x
+'DividingEdgeCounterexample.hasStrictFDerivAt_mvPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.matrixToCLM_apply : ∀ {σ : Type u_1} [inst : Fintype σ] [inst_1 : DecidableEq σ]
+  (M : Matrix σ σ ℝ) (v : σ → ℝ) (i : σ), (DividingEdgeCounterexample.matrixToCLM M) v i = ∑ j, M i j * v j
+'DividingEdgeCounterexample.matrixToCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.hasStrictFDerivAt_squarePolyMap : ∀ {σ : Type u_1} [inst : Fintype σ]
+  [inst_1 : DecidableEq σ] (F : σ → MvPolynomial σ ℝ) (x : σ → ℝ),
+  HasStrictFDerivAt (fun y i => (MvPolynomial.eval y) (F i))
+    (DividingEdgeCounterexample.matrixToCLM
+      (Matrix.of fun i j => (MvPolynomial.eval x) ((MvPolynomial.pderiv j) (F i))))
+    x
+'DividingEdgeCounterexample.hasStrictFDerivAt_squarePolyMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.matrixToCLE_toCLM : ∀ {σ : Type u_1} [inst : Fintype σ] [inst_1 : DecidableEq σ]
+  (M : Matrix σ σ ℝ) (hdet : M.det ≠ 0),
+  ↑(DividingEdgeCounterexample.matrixToCLE M hdet) = DividingEdgeCounterexample.matrixToCLM M
+'DividingEdgeCounterexample.matrixToCLE_toCLM' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.isLocallyInjectiveAt_of_square_minor_ne_zero : ∀ {σ : Type u_1} {τ : Type u_2}
+  [inst : Fintype σ] [inst_1 : DecidableEq σ] (F : τ → MvPolynomial σ ℚ) (rowIdx : σ → τ) (x : σ → ℝ),
+  (Matrix.of fun i j => (MvPolynomial.aeval x) ((MvPolynomial.pderiv j) (F (rowIdx i)))).det ≠ 0 →
+    DividingEdgeCounterexample.IsLocallyInjectiveAt (DividingEdgeCounterexample.evalPolyMap F) x
+'DividingEdgeCounterexample.isLocallyInjectiveAt_of_square_minor_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DividingEdgeCounterexample.exists_max_nonsingular_minor : ∀ {m q : ℕ} {K : Type u_1} [inst : Field K]
+  (M : Matrix (Fin m) (Fin q) K),
+  have r := M.rank;
+  ∃ rowIdx colIdx,
+    (M.submatrix ⇑rowIdx ⇑colIdx).det ≠ 0 ∧
+      ∀ (i : Fin m) (j : Fin q), (M.submatrix (Fin.snoc (fun a => rowIdx a) i) (Fin.snoc (fun b => colIdx b) j)).det = 0
+'DividingEdgeCounterexample.exists_max_nonsingular_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.realPolyMap_rank_deficient_unidentifiable : ∀ {q m : ℕ}
+  (G : Fin m → MvPolynomial (Fin q) ℝ),
+  DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.realPolyJacobian G) < q →
+    ∃ Z,
+      IsClosed Z ∧
+        MeasureTheory.volume Z = 0 ∧
+          Dense Zᶜ ∧
+            DividingEdgeCounterexample.PosOrthant (Fin q) ⊆
+                closure (DividingEdgeCounterexample.PosOrthant (Fin q) ∩ Zᶜ) ∧
+              ∀ x ∈ Zᶜ,
+                {y | DividingEdgeCounterexample.realPolyMap G y = DividingEdgeCounterexample.realPolyMap G x}.Infinite ∧
+                  ¬DividingEdgeCounterexample.IsLocallyInjectiveAt (DividingEdgeCounterexample.realPolyMap G) x
+'DividingEdgeCounterexample.realPolyMap_rank_deficient_unidentifiable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DividingEdgeCounterexample.baseSparseMat_det : ∀ {S : Type u_1} [inst : CommRing S]
+  (d0 d1 d2 d3 d4 d5 a b c d e f1 g h i j k l t : S),
+  (DividingEdgeCounterexample.baseSparseMat d0 d1 d2 d3 d4 d5 a b c d e f1 g h i j k l t).det =
+    d5 *
+        (d1 * d2 * (d0 * d3 * d4 - i * e * l) +
+          b *
+            (d3 * (d4 * (-k * d0 - a * c) + j * (-f1 * d0 - a * i)) +
+              e * (-l * (c * f1 - i * k) + d * (-f1 * d0 - a * i)))) +
+      h * b * (t * (-c * (d3 * d4) - i * (d * e + j * d3)) + g * (d4 * (-d * d0 - c * l) - j * i * l))
+'DividingEdgeCounterexample.baseSparseMat_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.baseSparseMat_adj_2_0 : ∀ {S : Type u_1} [inst : CommRing S]
+  (d0 d1 d2 d3 d4 d5 a b c d e f1 g h i j k l t : S),
+  (DividingEdgeCounterexample.baseSparseMat d0 d1 d2 d3 d4 d5 a b c d e f1 g h i j k l t).adjugate 2 0 =
+    b * (a * d3 * d4 * d5 + f1 * e * l * d5 + h * (t * d3 + g * l) * d4)
+'DividingEdgeCounterexample.baseSparseMat_adj_2_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.baseSparseMat_adj_2_4 : ∀ {S : Type u_1} [inst : CommRing S]
+  (d0 d1 d2 d3 d4 d5 a b c d e f1 g h i j k l t : S),
+  (DividingEdgeCounterexample.baseSparseMat d0 d1 d2 d3 d4 d5 a b c d e f1 g h i j k l t).adjugate 2 4 =
+    b * (f1 * d0 * d3 * d5 + i * (a * d3 * d5 + h * (t * d3 + g * l)))
+'DividingEdgeCounterexample.baseSparseMat_adj_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.parentEdgeRate_base_table : ∀ {R : Type u_1} [inst : CommRing R]
+  (rates : DividingEdgeCounterexample.ParentParam 0 → R) (u v : Fin 6),
+  DividingEdgeCounterexample.parentEdgeRate Fin.elim0 rates u v =
+    match ↑u, ↑v with
+    | 0, 1 => rates (Sum.inl 0)
+    | 1, 2 => rates (Sum.inl 1)
+    | 2, 0 => rates (Sum.inl 2)
+    | 2, 3 => rates (Sum.inl 3)
+    | 3, 4 => rates (Sum.inl 4)
+    | 4, 1 => rates (Sum.inl 5)
+    | 3, 5 => rates (Sum.inl 6)
+    | 5, 1 => rates (Sum.inl 7)
+    | 4, 0 => rates (Sum.inl 8)
+    | 2, 4 => rates (Sum.inl 9)
+    | 2, 1 => rates (Sum.inl 10)
+    | 0, 3 => rates (Sum.inl 11)
+    | 0, 5 => rates (Sum.inl 13)
+    | x, x_1 => 0
+'DividingEdgeCounterexample.parentEdgeRate_base_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.charPolyMatrix_base_eq : ∀ {R : Type u_1} [inst : CommRing R]
+  (rates : DividingEdgeCounterexample.ParentParam 0 → R),
+  DividingEdgeCounterexample.charPolyMatrix (DividingEdgeCounterexample.parentMatrix Fin.elim0 rates) =
+    have a := Polynomial.C (rates (Sum.inl 0));
+    have b := Polynomial.C (rates (Sum.inl 1));
+    have c := Polynomial.C (rates (Sum.inl 2));
+    have d := Polynomial.C (rates (Sum.inl 3));
+    have e := Polynomial.C (rates (Sum.inl 4));
+    have f1 := Polynomial.C (rates (Sum.inl 5));
+    have g := Polynomial.C (rates (Sum.inl 6));
+    have h := Polynomial.C (rates (Sum.inl 7));
+    have i := Polynomial.C (rates (Sum.inl 8));
+    have j := Polynomial.C (rates (Sum.inl 9));
+    have k := Polynomial.C (rates (Sum.inl 10));
+    have l := Polynomial.C (rates (Sum.inl 11));
+    have m := Polynomial.C (rates (Sum.inl 12));
+    have t := Polynomial.C (rates (Sum.inl 13));
+    DividingEdgeCounterexample.baseSparseMat (Polynomial.X + a + l + t) (Polynomial.X + b)
+      (Polynomial.X + c + d + j + k) (Polynomial.X + e + g) (Polynomial.X + f1 + i) (Polynomial.X + h + m) a b c d e f1
+      g h i j k l t
+'DividingEdgeCounterexample.charPolyMatrix_base_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.denomPoly_base_eq : ∀ {R : Type u_1} [inst : CommRing R]
+  (rates : DividingEdgeCounterexample.ParentParam 0 → R),
+  DividingEdgeCounterexample.denomPoly (DividingEdgeCounterexample.parentMatrix Fin.elim0 rates) =
+    DividingEdgeCounterexample.closedBaseD fun j => rates (Sum.inl j)
+'DividingEdgeCounterexample.denomPoly_base_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.numerPoly_U_base_eq : ∀ {R : Type u_1} [inst : CommRing R]
+  (rates : DividingEdgeCounterexample.ParentParam 0 → R),
+  DividingEdgeCounterexample.numerPoly (DividingEdgeCounterexample.parentMatrix Fin.elim0 rates)
+      (DividingEdgeCounterexample.liftBase 0 2) (DividingEdgeCounterexample.liftBase 0 0) =
+    DividingEdgeCounterexample.closedBaseNU fun j => rates (Sum.inl j)
+'DividingEdgeCounterexample.numerPoly_U_base_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.numerPoly_V_base_eq : ∀ {R : Type u_1} [inst : CommRing R]
+  (rates : DividingEdgeCounterexample.ParentParam 0 → R),
+  DividingEdgeCounterexample.numerPoly (DividingEdgeCounterexample.parentMatrix Fin.elim0 rates)
+      (DividingEdgeCounterexample.liftBase 0 2) (DividingEdgeCounterexample.liftBase 0 4) =
+    DividingEdgeCounterexample.closedBaseNV fun j => rates (Sum.inl j)
+'DividingEdgeCounterexample.numerPoly_V_base_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.dualEvalHom_fst_snd : ∀ {σ : Type u_1} {R : Type u_2} [inst : DecidableEq σ]
+  [inst_1 : CommRing R] [inst_2 : Algebra ℚ R] (x : σ → R) (p : σ) (f : MvPolynomial σ ℚ),
+  TrivSqZeroExt.fst ((DividingEdgeCounterexample.dualEvalHom x p) f) = (MvPolynomial.aeval x) f ∧
+    TrivSqZeroExt.snd ((DividingEdgeCounterexample.dualEvalHom x p) f) =
+      (MvPolynomial.aeval x) ((MvPolynomial.pderiv p) f)
+'DividingEdgeCounterexample.dualEvalHom_fst_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.DualInt.toDualQ_zero : DividingEdgeCounterexample.DualInt.toDualQ 0 = 0
+'DividingEdgeCounterexample.DualInt.toDualQ_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.DualInt.toDualQ_add : ∀ (x y : DividingEdgeCounterexample.DualInt),
+  (x + y).toDualQ = x.toDualQ + y.toDualQ
+'DividingEdgeCounterexample.DualInt.toDualQ_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.DualInt.toDualQ_neg : ∀ (x : DividingEdgeCounterexample.DualInt), (-x).toDualQ = -x.toDualQ
+'DividingEdgeCounterexample.DualInt.toDualQ_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.DualInt.toDualQ_sub : ∀ (x y : DividingEdgeCounterexample.DualInt),
+  (x - y).toDualQ = x.toDualQ - y.toDualQ
+'DividingEdgeCounterexample.DualInt.toDualQ_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.DualInt.toDualQ_mul : ∀ (x y : DividingEdgeCounterexample.DualInt),
+  (x * y).toDualQ = x.toDualQ * y.toDualQ
+'DividingEdgeCounterexample.DualInt.toDualQ_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.Poly7.coeff_toPoly : ∀ (p : DividingEdgeCounterexample.Poly7) (i : Fin 7),
+  p.toPoly.coeff ↑i = (p i).toDualQ
+'DividingEdgeCounterexample.Poly7.coeff_toPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.Poly7.toPoly_const : ∀ (c : DividingEdgeCounterexample.DualInt),
+  (DividingEdgeCounterexample.Poly7.const c).toPoly = Polynomial.C c.toDualQ
+'DividingEdgeCounterexample.Poly7.toPoly_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.Poly7.toPoly_add : ∀ (p q : DividingEdgeCounterexample.Poly7),
+  (p.add q).toPoly = p.toPoly + q.toPoly
+'DividingEdgeCounterexample.Poly7.toPoly_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.Poly7.toPoly_sub : ∀ (p q : DividingEdgeCounterexample.Poly7),
+  (p.sub q).toPoly = p.toPoly - q.toPoly
+'DividingEdgeCounterexample.Poly7.toPoly_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.Poly7.toPoly_scale : ∀ (c : DividingEdgeCounterexample.DualInt)
+  (p : DividingEdgeCounterexample.Poly7),
+  (DividingEdgeCounterexample.Poly7.scale c p).toPoly = Polynomial.C c.toDualQ * p.toPoly
+'DividingEdgeCounterexample.Poly7.toPoly_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.Poly7.toPoly_mulLin : ∀ (c : DividingEdgeCounterexample.DualInt)
+  (p : DividingEdgeCounterexample.Poly7),
+  p 6 = 0 → (DividingEdgeCounterexample.Poly7.mulLin c p).toPoly = (Polynomial.X + Polynomial.C c.toDualQ) * p.toPoly
+'DividingEdgeCounterexample.Poly7.toPoly_mulLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.Poly7.degLe_const : ∀ (c : DividingEdgeCounterexample.DualInt),
+  (DividingEdgeCounterexample.Poly7.const c).DegLe 0
+'DividingEdgeCounterexample.Poly7.degLe_const' depends on axioms: [propext]
+@DividingEdgeCounterexample.Poly7.degLe_mono : ∀ {p : DividingEdgeCounterexample.Poly7} {m n : ℕ},
+  p.DegLe m → m ≤ n → p.DegLe n
+'DividingEdgeCounterexample.Poly7.degLe_mono' depends on axioms: [propext, Quot.sound]
+@DividingEdgeCounterexample.Poly7.degLe_add : ∀ {p q : DividingEdgeCounterexample.Poly7} {n : ℕ},
+  p.DegLe n → q.DegLe n → (p.add q).DegLe n
+'DividingEdgeCounterexample.Poly7.degLe_add' does not depend on any axioms
+@DividingEdgeCounterexample.Poly7.degLe_sub : ∀ {p q : DividingEdgeCounterexample.Poly7} {n : ℕ},
+  p.DegLe n → q.DegLe n → (p.sub q).DegLe n
+'DividingEdgeCounterexample.Poly7.degLe_sub' does not depend on any axioms
+DividingEdgeCounterexample.Poly7.degLe_scale : ∀ (c : DividingEdgeCounterexample.DualInt)
+  {p : DividingEdgeCounterexample.Poly7} {n : ℕ}, p.DegLe n → (DividingEdgeCounterexample.Poly7.scale c p).DegLe n
+'DividingEdgeCounterexample.Poly7.degLe_scale' depends on axioms: [propext]
+DividingEdgeCounterexample.Poly7.degLe_mulLin : ∀ (c : DividingEdgeCounterexample.DualInt)
+  {p : DividingEdgeCounterexample.Poly7} {n : ℕ},
+  p.DegLe n → (DividingEdgeCounterexample.Poly7.mulLin c p).DegLe (n + 1)
+'DividingEdgeCounterexample.Poly7.degLe_mulLin' depends on axioms: [propext, Quot.sound]
+DividingEdgeCounterexample.closedBaseDComp_toPoly : ∀ (r : Fin 14 → DividingEdgeCounterexample.DualInt),
+  (DividingEdgeCounterexample.closedBaseDComp r).toPoly = DividingEdgeCounterexample.closedBaseD fun j => (r j).toDualQ
+'DividingEdgeCounterexample.closedBaseDComp_toPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.closedBaseNUComp_toPoly : ∀ (r : Fin 14 → DividingEdgeCounterexample.DualInt),
+  (DividingEdgeCounterexample.closedBaseNUComp r).toPoly =
+    DividingEdgeCounterexample.closedBaseNU fun j => (r j).toDualQ
+'DividingEdgeCounterexample.closedBaseNUComp_toPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.closedBaseNVComp_toPoly : ∀ (r : Fin 14 → DividingEdgeCounterexample.DualInt),
+  (DividingEdgeCounterexample.closedBaseNVComp r).toPoly =
+    DividingEdgeCounterexample.closedBaseNV fun j => (r j).toDualQ
+'DividingEdgeCounterexample.closedBaseNVComp_toPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.slotEquivParam_zero_symm : ∀ (i : Fin 14),
+  (DividingEdgeCounterexample.slotEquivParam 0).symm (Sum.inl i) =
+    if h1 : ↑i < 6 then Sum.inl ⟨↑i, h1⟩
+    else if h2 : ↑i < 10 then Sum.inr (Sum.inl ⟨↑i - 6, ⋯⟩) else Sum.inr (Sum.inr ⟨↑i - 10, ⋯⟩)
+'DividingEdgeCounterexample.slotEquivParam_zero_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.eval_parentJacobian_basePoint : ∀ (t : ℤ) (i j : Fin 14),
+  (MvPolynomial.eval (DividingEdgeCounterexample.basePoint ↑t))
+      (DividingEdgeCounterexample.parentJacobian Fin.elim0
+        ((DividingEdgeCounterexample.slotEquivParam 0).symm (Sum.inl i)) (Sum.inl j)) =
+    ↑(DividingEdgeCounterexample.baseJComp t i j)
+'DividingEdgeCounterexample.eval_parentJacobian_basePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.dualDegLe_zero_const : ∀ (c : DualNumber (Polynomial ℚ)),
+  DividingEdgeCounterexample.dualDegLe 0 c → DividingEdgeCounterexample.polyDualDegLe 0 (Polynomial.C c)
+'DividingEdgeCounterexample.dualDegLe_zero_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.dualDegLe_one_const : ∀ (c : DualNumber (Polynomial ℚ)),
+  DividingEdgeCounterexample.dualDegLe 1 c → DividingEdgeCounterexample.polyDualDegLe 1 (Polynomial.C c)
+'DividingEdgeCounterexample.dualDegLe_one_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.polyDualDegLe_X : DividingEdgeCounterexample.polyDualDegLe 0 Polynomial.X
+'DividingEdgeCounterexample.polyDualDegLe_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.polyDualDegLe_mono : ∀ {p : Polynomial (DualNumber (Polynomial ℚ))},
+  DividingEdgeCounterexample.polyDualDegLe 0 p → DividingEdgeCounterexample.polyDualDegLe 1 p
+'DividingEdgeCounterexample.polyDualDegLe_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.polyDualDegLe_add : ∀ {k : ℕ} {p q : Polynomial (DualNumber (Polynomial ℚ))},
+  DividingEdgeCounterexample.polyDualDegLe k p →
+    DividingEdgeCounterexample.polyDualDegLe k q → DividingEdgeCounterexample.polyDualDegLe k (p + q)
+'DividingEdgeCounterexample.polyDualDegLe_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.polyDualDegLe_neg : ∀ {k : ℕ} {p : Polynomial (DualNumber (Polynomial ℚ))},
+  DividingEdgeCounterexample.polyDualDegLe k p → DividingEdgeCounterexample.polyDualDegLe k (-p)
+'DividingEdgeCounterexample.polyDualDegLe_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.polyDualDegLe_sub : ∀ {k : ℕ} {p q : Polynomial (DualNumber (Polynomial ℚ))},
+  DividingEdgeCounterexample.polyDualDegLe k p →
+    DividingEdgeCounterexample.polyDualDegLe k q → DividingEdgeCounterexample.polyDualDegLe k (p - q)
+'DividingEdgeCounterexample.polyDualDegLe_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.dualDegLe_mul : ∀ {a b : ℕ} {x y : DualNumber (Polynomial ℚ)},
+  DividingEdgeCounterexample.dualDegLe a x →
+    DividingEdgeCounterexample.dualDegLe b y → DividingEdgeCounterexample.dualDegLe (a + b) (x * y)
+'DividingEdgeCounterexample.dualDegLe_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.polyDualDegLe_mul : ∀ {a b : ℕ} {p q : Polynomial (DualNumber (Polynomial ℚ))},
+  DividingEdgeCounterexample.polyDualDegLe a p →
+    DividingEdgeCounterexample.polyDualDegLe b q → DividingEdgeCounterexample.polyDualDegLe (a + b) (p * q)
+'DividingEdgeCounterexample.polyDualDegLe_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.aeval_basePolyPoint_pderiv_natDegree_le_one : ∀ (i j : Fin 14),
+  ((MvPolynomial.aeval DividingEdgeCounterexample.basePolyPoint)
+        (DividingEdgeCounterexample.parentJacobian Fin.elim0
+          ((DividingEdgeCounterexample.slotEquivParam 0).symm (Sum.inl i)) (Sum.inl j))).natDegree ≤
+    1
+'DividingEdgeCounterexample.aeval_basePolyPoint_pderiv_natDegree_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DividingEdgeCounterexample.poly_eq_linear_of_natDegree_le_one : ∀ (p : Polynomial ℚ),
+  p.natDegree ≤ 1 →
+    p = Polynomial.C (Polynomial.eval 0 p) + Polynomial.X * Polynomial.C (Polynomial.eval 1 p - Polynomial.eval 0 p)
+'DividingEdgeCounterexample.poly_eq_linear_of_natDegree_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DividingEdgeCounterexample.eval_aeval_basePolyPoint : ∀ (t : ℚ)
+  (f : MvPolynomial (DividingEdgeCounterexample.ParentParam 0) ℚ),
+  Polynomial.eval t ((MvPolynomial.aeval DividingEdgeCounterexample.basePolyPoint) f) =
+    (MvPolynomial.eval (DividingEdgeCounterexample.basePoint t)) f
+'DividingEdgeCounterexample.eval_aeval_basePolyPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.det_coeff_one_of_zero_row_col : ∀ {m : ℕ}
+  (M : Matrix (Fin (m + 1)) (Fin (m + 1)) (Polynomial ℚ)),
+  (∀ (j : Fin (m + 1)), (M 0 j).coeff 0 = 0) →
+    (∀ (i : Fin (m + 1)), (M i (Fin.last m)).coeff 0 = 0) →
+      M.det.coeff 1 = (-1) ^ m * (M 0 (Fin.last m)).coeff 1 * (Matrix.of fun i j => (M i.succ j.castSucc).coeff 0).det
+'DividingEdgeCounterexample.det_coeff_one_of_zero_row_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.forall_fin2_of_all : ∀ {n : ℕ} (P : Fin n → Fin n → Bool),
+  ((List.finRange n).all fun i => (List.finRange n).all fun j => P i j) = true → ∀ (i j : Fin n), P i j = true
+'DividingEdgeCounterexample.forall_fin2_of_all' depends on axioms: [propext, Quot.sound]
+DividingEdgeCounterexample.baseJComp_zero_eq : ∀ (i j : Fin 14),
+  DividingEdgeCounterexample.baseJComp 0 i j = DividingEdgeCounterexample.j0Mat i j
+'DividingEdgeCounterexample.baseJComp_zero_eq' depends on axioms: [propext, Quot.sound]
+DividingEdgeCounterexample.baseJComp_one_eq : ∀ (i j : Fin 14),
+  DividingEdgeCounterexample.baseJComp 1 i j = DividingEdgeCounterexample.j1Mat i j
+'DividingEdgeCounterexample.baseJComp_one_eq' depends on axioms: [propext, Quot.sound]
+DividingEdgeCounterexample.l1_trans_upperTri : DividingEdgeCounterexample.l1Mat.transpose.IsUpperTriangular
+'DividingEdgeCounterexample.l1_trans_upperTri' depends on axioms: [propext, Quot.sound]
+DividingEdgeCounterexample.u1_upperTri : DividingEdgeCounterexample.u1Mat.IsUpperTriangular
+'DividingEdgeCounterexample.u1_upperTri' depends on axioms: [propext, Quot.sound]
+DividingEdgeCounterexample.l1_mul_j1_eq_u1 : ∀ (i j : Fin 14),
+  ∑ k, DividingEdgeCounterexample.l1Mat i k * DividingEdgeCounterexample.j1Mat k j =
+    DividingEdgeCounterexample.u1Mat i j
+'DividingEdgeCounterexample.l1_mul_j1_eq_u1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.ld_trans_upperTri : DividingEdgeCounterexample.ldMat.transpose.IsUpperTriangular
+'DividingEdgeCounterexample.ld_trans_upperTri' depends on axioms: [propext, Quot.sound]
+DividingEdgeCounterexample.ud_upperTri : DividingEdgeCounterexample.udMat.IsUpperTriangular
+'DividingEdgeCounterexample.ud_upperTri' depends on axioms: [propext, Quot.sound]
+DividingEdgeCounterexample.ld_mul_jd_eq_ud : ∀ (i j : Fin 13),
+  ∑ k, DividingEdgeCounterexample.ldMat i k * DividingEdgeCounterexample.j0Mat k.succ j.castSucc =
+    DividingEdgeCounterexample.udMat i j
+'DividingEdgeCounterexample.ld_mul_jd_eq_ud' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.j0_mul_vRight : ∀ (i : Fin 14),
+  ∑ j, DividingEdgeCounterexample.j0Mat i j * DividingEdgeCounterexample.vRight j = 0
+'DividingEdgeCounterexample.j0_mul_vRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.wLeft_mul_j0 : ∀ (j : Fin 14),
+  ∑ i, DividingEdgeCounterexample.wLeft i * DividingEdgeCounterexample.j0Mat i j = 0
+'DividingEdgeCounterexample.wLeft_mul_j0' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.bilin_cert_eq : ∑ i,
+    ∑ j,
+      DividingEdgeCounterexample.wLeft i *
+          (DividingEdgeCounterexample.j1Mat i j - DividingEdgeCounterexample.j0Mat i j) *
+        DividingEdgeCounterexample.vRight j =
+  -672639838281216
+'DividingEdgeCounterexample.bilin_cert_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.det_j1Mat : DividingEdgeCounterexample.j1Mat.det = 3294539184163110864814080
+'DividingEdgeCounterexample.det_j1Mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.det_jdMat : (Matrix.of fun i j => DividingEdgeCounterexample.j0Mat i.succ j.castSucc).det =
+  68174022364970876928
+'DividingEdgeCounterexample.det_jdMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.det_j0Mat : DividingEdgeCounterexample.j0Mat.det = 0
+'DividingEdgeCounterexample.det_j0Mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.eval_deletedJacobian_base : ∀ (i j : Fin 13),
+  (MvPolynomial.eval DividingEdgeCounterexample.baseDeletedPoint)
+      (DividingEdgeCounterexample.deletedJacobian Fin.elim0
+        ((DividingEdgeCounterexample.slotEquivParam 0).symm (Sum.inl i.succ)) (Sum.inl j)) =
+    ↑(DividingEdgeCounterexample.j0Mat i.succ j.castSucc)
+'DividingEdgeCounterexample.eval_deletedJacobian_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.map_parentJacobianDet_base : ∀ {R : Type u_1} [inst : CommRing R]
+  (φ : MvPolynomial (DividingEdgeCounterexample.ParentParam 0) ℚ →+* R),
+  φ (DividingEdgeCounterexample.parentJacobianDet Fin.elim0) =
+    (Matrix.of fun i j =>
+        φ
+          (DividingEdgeCounterexample.parentJacobian Fin.elim0
+            ((DividingEdgeCounterexample.slotEquivParam 0).symm (Sum.inl i)) (Sum.inl j))).det
+'DividingEdgeCounterexample.map_parentJacobianDet_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.base_det_cast : ∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (B : Matrix (Fin n) (Fin n) ℤ),
+  (∀ (i j : Fin n), A i j = ↑(B i j)) → A.det = ↑B.det
+'DividingEdgeCounterexample.base_det_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.base_eval_integer : ∀ (t : ℤ) (B : Matrix (Fin 14) (Fin 14) ℤ),
+  (∀ (i j : Fin 14), DividingEdgeCounterexample.baseJComp t i j = B i j) →
+    (MvPolynomial.eval (DividingEdgeCounterexample.basePoint ↑t))
+        (DividingEdgeCounterexample.parentJacobianDet Fin.elim0) =
+      ↑B.det
+'DividingEdgeCounterexample.base_eval_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.base_interpolate : ∀ (p : MvPolynomial (DividingEdgeCounterexample.ParentParam 0) ℚ)
+  (a b : ℤ),
+  ((MvPolynomial.aeval DividingEdgeCounterexample.basePolyPoint) p).natDegree ≤ 1 →
+    (MvPolynomial.eval (DividingEdgeCounterexample.basePoint ↑0)) p = ↑a →
+      (MvPolynomial.eval (DividingEdgeCounterexample.basePoint ↑1)) p = ↑b →
+        (MvPolynomial.aeval DividingEdgeCounterexample.basePolyPoint) p =
+          Polynomial.C ↑a + Polynomial.X * Polynomial.C ↑(b - a)
+'DividingEdgeCounterexample.base_interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.base_map_poly : ∀
+  (φ : MvPolynomial (DividingEdgeCounterexample.ParentParam 0) ℚ →ₐ[ℚ] Polynomial ℚ),
+  φ (DividingEdgeCounterexample.parentJacobianDet Fin.elim0) =
+    (Matrix.of fun i j =>
+        φ
+          (DividingEdgeCounterexample.parentJacobian Fin.elim0
+            ((DividingEdgeCounterexample.slotEquivParam 0).symm (Sum.inl i)) (Sum.inl j))).det
+'DividingEdgeCounterexample.base_map_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.base_deleted_eval : ∀
+  (A : Matrix (Fin 13) (Fin 13) (MvPolynomial (DividingEdgeCounterexample.DeletedParam 0) ℚ)),
+  (∀ (i j : Fin 13),
+      (MvPolynomial.eval DividingEdgeCounterexample.baseDeletedPoint) (A i j) =
+        ↑(DividingEdgeCounterexample.j0Mat i.succ j.castSucc)) →
+    (MvPolynomial.eval DividingEdgeCounterexample.baseDeletedPoint) A.det = 68174022364970876928
+'DividingEdgeCounterexample.base_deleted_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.base_slope_identity : ∀ {n m : ℕ} (hn : n = m + 1) (j0Mat j1Mat : Matrix (Fin n) (Fin n) ℤ)
+  (wLeft vRight : Fin n → ℤ) (u v : ℤ),
+  Odd m →
+    ↑(wLeft (Fin.cast ⋯ 0)) ≠ 0 →
+      ↑(vRight (Fin.cast ⋯ (Fin.last m))) ≠ 0 →
+        (∀ (j : Fin n), ∑ i, wLeft i * j0Mat i j = 0) →
+          (∀ (i : Fin n), ∑ j, j0Mat i j * vRight j = 0) →
+            ∑ i, ∑ j, wLeft i * (j1Mat i j - j0Mat i j) * vRight j = u →
+              (Matrix.of fun i j => j0Mat (Fin.cast ⋯ i.succ) (Fin.cast ⋯ j.castSucc)).det = v →
+                (Matrix.of fun i j =>
+                          Polynomial.C ↑(j0Mat i j) + Polynomial.X * Polynomial.C ↑(j1Mat i j - j0Mat i j)).det.coeff
+                    1 =
+                  -1 * (↑u / (↑(wLeft (Fin.cast ⋯ 0)) * ↑(vRight (Fin.cast ⋯ (Fin.last m))))) * ↑v
+'DividingEdgeCounterexample.base_slope_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.base_parent_at_one : (MvPolynomial.eval (DividingEdgeCounterexample.basePoint 1))
+    (DividingEdgeCounterexample.parentJacobianDet Fin.elim0) =
+  3294539184163110864814080
+'DividingEdgeCounterexample.base_parent_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.base_parent_at_zero : (MvPolynomial.eval (DividingEdgeCounterexample.basePoint 0))
+    (DividingEdgeCounterexample.parentJacobianDet Fin.elim0) =
+  0
+'DividingEdgeCounterexample.base_parent_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.base_affine_slope : (Matrix.of fun i j =>
+          Polynomial.C ↑(DividingEdgeCounterexample.j0Mat i j) +
+            Polynomial.X *
+              Polynomial.C ↑(DividingEdgeCounterexample.j1Mat i j - DividingEdgeCounterexample.j0Mat i j)).det.coeff
+    1 =
+  1049771711452209337073664
+'DividingEdgeCounterexample.base_affine_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.base_parent_slope : ((MvPolynomial.aeval DividingEdgeCounterexample.basePolyPoint)
+        (DividingEdgeCounterexample.parentJacobianDet Fin.elim0)).coeff
+    1 =
+  1049771711452209337073664
+'DividingEdgeCounterexample.base_parent_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.base_minor_at_zero : (MvPolynomial.eval DividingEdgeCounterexample.baseDeletedPoint)
+    DividingEdgeCounterexample.baseDeletedMinorDet =
+  68174022364970876928
+'DividingEdgeCounterexample.base_minor_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.base_n6_exact_certificates : (MvPolynomial.eval (DividingEdgeCounterexample.basePoint 1))
+      (DividingEdgeCounterexample.parentJacobianDet Fin.elim0) =
+    3294539184163110864814080 ∧
+  (MvPolynomial.eval (DividingEdgeCounterexample.basePoint 0))
+        (DividingEdgeCounterexample.parentJacobianDet Fin.elim0) =
+      0 ∧
+    ((MvPolynomial.aeval DividingEdgeCounterexample.basePolyPoint)
+              (DividingEdgeCounterexample.parentJacobianDet Fin.elim0)).coeff
+          1 =
+        1049771711452209337073664 ∧
+      (MvPolynomial.eval DividingEdgeCounterexample.baseDeletedPoint) DividingEdgeCounterexample.baseDeletedMinorDet =
+        68174022364970876928
+'DividingEdgeCounterexample.base_n6_exact_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.liftBase_ne_extraVertex : ∀ {k : ℕ} (v : Fin 6) (w : Fin k),
+  DividingEdgeCounterexample.liftBase k v ≠ DividingEdgeCounterexample.extraVertex k w
+'DividingEdgeCounterexample.liftBase_ne_extraVertex' depends on axioms: [propext, Quot.sound]
+DividingEdgeCounterexample.liftBase_injective : ∀ (k : ℕ), Function.Injective (DividingEdgeCounterexample.liftBase k)
+'DividingEdgeCounterexample.liftBase_injective' does not depend on any axioms
+DividingEdgeCounterexample.extraVertex_injective : ∀ (k : ℕ),
+  Function.Injective (DividingEdgeCounterexample.extraVertex k)
+'DividingEdgeCounterexample.extraVertex_injective' depends on axioms: [propext, Quot.sound]
+DividingEdgeCounterexample.retVertex_ne_1 : ∀ (b : Bool), DividingEdgeCounterexample.retVertex b ≠ 1
+'DividingEdgeCounterexample.retVertex_ne_1' depends on axioms: [propext]
+DividingEdgeCounterexample.retVertex_ne_2 : ∀ (b : Bool), DividingEdgeCounterexample.retVertex b ≠ 2
+'DividingEdgeCounterexample.retVertex_ne_2' depends on axioms: [propext]
+DividingEdgeCounterexample.retVertex_ne_5 : ∀ (b : Bool), DividingEdgeCounterexample.retVertex b ≠ 5
+'DividingEdgeCounterexample.retVertex_ne_5' depends on axioms: [propext]
+DividingEdgeCounterexample.baseSurvivingEdge_ne : ∀ (e : Fin 12),
+  (DividingEdgeCounterexample.baseSurvivingEdge e).1 ≠ (DividingEdgeCounterexample.baseSurvivingEdge e).2
+'DividingEdgeCounterexample.baseSurvivingEdge_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.baseSurvivingEdge_injective : Function.Injective DividingEdgeCounterexample.baseSurvivingEdge
+'DividingEdgeCounterexample.baseSurvivingEdge_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.baseSurvivingEdge_ne_0_5 : ∀ (e : Fin 12),
+  DividingEdgeCounterexample.baseSurvivingEdge e ≠ (0, 5)
+'DividingEdgeCounterexample.baseSurvivingEdge_ne_0_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.map_parentEdgeRate : ∀ {k : ℕ} {R : Type u_1} {S : Type u_2} [inst : CommRing R]
+  [inst_1 : CommRing S] (f : R →+* S) (atts : Fin k → DividingEdgeCounterexample.Attachment)
+  (rates : DividingEdgeCounterexample.ParentParam k → R) (u v : Fin (6 + k)),
+  f (DividingEdgeCounterexample.parentEdgeRate atts rates u v) =
+    DividingEdgeCounterexample.parentEdgeRate atts (⇑f ∘ rates) u v
+'DividingEdgeCounterexample.map_parentEdgeRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.map_parentLeakRate : ∀ {k : ℕ} {R : Type u_1} {S : Type u_2} [inst : CommRing R]
+  [inst_1 : CommRing S] (f : R →+* S) (rates : DividingEdgeCounterexample.ParentParam k → R) (v : Fin (6 + k)),
+  f (DividingEdgeCounterexample.parentLeakRate rates v) = DividingEdgeCounterexample.parentLeakRate (⇑f ∘ rates) v
+'DividingEdgeCounterexample.map_parentLeakRate' depends on axioms: [propext]
+@DividingEdgeCounterexample.map_parentMatrix : ∀ {k : ℕ} {R : Type u_1} {S : Type u_2} [inst : CommRing R]
+  [inst_1 : CommRing S] (f : R →+* S) (atts : Fin k → DividingEdgeCounterexample.Attachment)
+  (rates : DividingEdgeCounterexample.ParentParam k → R),
+  (DividingEdgeCounterexample.parentMatrix atts rates).map ⇑f =
+    DividingEdgeCounterexample.parentMatrix atts (⇑f ∘ rates)
+'DividingEdgeCounterexample.map_parentMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.map_extendDeletedRates : ∀ {k : ℕ} {R : Type u_1} {S : Type u_2} [inst : CommRing R]
+  [inst_1 : CommRing S] (f : R →+* S) (rates : DividingEdgeCounterexample.DeletedParam k → R),
+  ⇑f ∘ DividingEdgeCounterexample.extendDeletedRates rates = DividingEdgeCounterexample.extendDeletedRates (⇑f ∘ rates)
+'DividingEdgeCounterexample.map_extendDeletedRates' depends on axioms: [propext, Quot.sound]
+@DividingEdgeCounterexample.map_deletedMatrix : ∀ {k : ℕ} {R : Type u_1} {S : Type u_2} [inst : CommRing R]
+  [inst_1 : CommRing S] (f : R →+* S) (atts : Fin k → DividingEdgeCounterexample.Attachment)
+  (rates : DividingEdgeCounterexample.DeletedParam k → R),
+  (DividingEdgeCounterexample.deletedMatrix atts rates).map ⇑f =
+    DividingEdgeCounterexample.deletedMatrix atts (⇑f ∘ rates)
+'DividingEdgeCounterexample.map_deletedMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.deletedEdges_subset_parentEdges : ∀ {k : ℕ}
+  (atts : Fin k → DividingEdgeCounterexample.Attachment),
+  DividingEdgeCounterexample.deletedEdges atts ⊆ DividingEdgeCounterexample.parentEdges atts
+'DividingEdgeCounterexample.deletedEdges_subset_parentEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.mem_deletedEdges_base : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment)
+  (e : Fin 12),
+  (DividingEdgeCounterexample.liftBase k (DividingEdgeCounterexample.baseSurvivingEdge e).1,
+      DividingEdgeCounterexample.liftBase k (DividingEdgeCounterexample.baseSurvivingEdge e).2) ∈
+    DividingEdgeCounterexample.deletedEdges atts
+'DividingEdgeCounterexample.mem_deletedEdges_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.mem_deletedEdges_src1 : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment)
+  (w : Fin k),
+  (DividingEdgeCounterexample.liftBase k (atts w).src1, DividingEdgeCounterexample.extraVertex k w) ∈
+    DividingEdgeCounterexample.deletedEdges atts
+'DividingEdgeCounterexample.mem_deletedEdges_src1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.mem_deletedEdges_src2 : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment)
+  (w : Fin k),
+  (DividingEdgeCounterexample.liftBase k (atts w).src2, DividingEdgeCounterexample.extraVertex k w) ∈
+    DividingEdgeCounterexample.deletedEdges atts
+'DividingEdgeCounterexample.mem_deletedEdges_src2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.mem_deletedEdges_ret : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment)
+  (w : Fin k),
+  (DividingEdgeCounterexample.extraVertex k w,
+      DividingEdgeCounterexample.liftBase k (DividingEdgeCounterexample.retVertex (atts w).retIsV)) ∈
+    DividingEdgeCounterexample.deletedEdges atts
+'DividingEdgeCounterexample.mem_deletedEdges_ret' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.isLoopless_deletedEdges : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment),
+  DividingEdgeCounterexample.IsLooplessGraph (DividingEdgeCounterexample.deletedEdges atts)
+'DividingEdgeCounterexample.isLoopless_deletedEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.isLoopless_parentEdges : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment),
+  DividingEdgeCounterexample.IsLooplessGraph (DividingEdgeCounterexample.parentEdges atts)
+'DividingEdgeCounterexample.isLoopless_parentEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.reach_O_deleted : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment)
+  (u : Fin (6 + k)),
+  Relation.ReflTransGen (fun a b => (a, b) ∈ DividingEdgeCounterexample.deletedEdges atts) u
+    (DividingEdgeCounterexample.liftBase k 2)
+'DividingEdgeCounterexample.reach_O_deleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.O_reach_deleted : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment)
+  (v : Fin (6 + k)),
+  Relation.ReflTransGen (fun a b => (a, b) ∈ DividingEdgeCounterexample.deletedEdges atts)
+    (DividingEdgeCounterexample.liftBase k 2) v
+'DividingEdgeCounterexample.O_reach_deleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.isStronglyConnected_deletedEdges : ∀ {k : ℕ}
+  (atts : Fin k → DividingEdgeCounterexample.Attachment),
+  DividingEdgeCounterexample.IsStronglyConnected (DividingEdgeCounterexample.deletedEdges atts)
+'DividingEdgeCounterexample.isStronglyConnected_deletedEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.isStronglyConnected_parentEdges : ∀ {k : ℕ}
+  (atts : Fin k → DividingEdgeCounterexample.Attachment),
+  DividingEdgeCounterexample.IsStronglyConnected (DividingEdgeCounterexample.parentEdges atts)
+'DividingEdgeCounterexample.isStronglyConnected_parentEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.charPolyMatrix_eq_charmatrix : ∀ {n : ℕ} {R : Type u_1} [inst : CommRing R]
+  (A : Matrix (Fin n) (Fin n) R), DividingEdgeCounterexample.charPolyMatrix A = A.charmatrix
+'DividingEdgeCounterexample.charPolyMatrix_eq_charmatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.denomPoly_monic : ∀ {n : ℕ} {R : Type u_1} [inst : CommRing R]
+  (A : Matrix (Fin n) (Fin n) R), (DividingEdgeCounterexample.denomPoly A).Monic
+'DividingEdgeCounterexample.denomPoly_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.denomPoly_natDegree : ∀ {n : ℕ} {R : Type u_1} [inst : CommRing R] [Nontrivial R]
+  (A : Matrix (Fin n) (Fin n) R), (DividingEdgeCounterexample.denomPoly A).natDegree = n
+'DividingEdgeCounterexample.denomPoly_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.numerPoly_coeff_eq_zero_of_row_only : ∀ {n : ℕ} {R : Type u_1} [inst : CommRing R]
+  (A : Matrix (Fin n) (Fin n) R) (O B inV : Fin n),
+  O ≠ B →
+    O ≠ inV →
+      B ≠ inV →
+        (∀ (j : Fin n), j ≠ O → j ≠ B → A O j = 0) →
+          ∀ (d : ℕ), n - 2 ≤ d → (DividingEdgeCounterexample.numerPoly A O inV).coeff d = 0
+'DividingEdgeCounterexample.numerPoly_coeff_eq_zero_of_row_only' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DividingEdgeCounterexample.parentMatrix_row_O_only_B : ∀ {k : ℕ} {R : Type u_1} [inst : CommRing R]
+  (atts : Fin k → DividingEdgeCounterexample.Attachment) (rates : DividingEdgeCounterexample.ParentParam k → R)
+  (j : Fin (6 + k)),
+  j ≠ DividingEdgeCounterexample.liftBase k 2 →
+    j ≠ DividingEdgeCounterexample.liftBase k 1 →
+      DividingEdgeCounterexample.parentMatrix atts rates (DividingEdgeCounterexample.liftBase k 2) j = 0
+'DividingEdgeCounterexample.parentMatrix_row_O_only_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.strong_connectivity_and_polynomial_degrees : ∀ {k : ℕ}
+  (atts : Fin k → DividingEdgeCounterexample.Attachment),
+  (∀ (w : Fin k), DividingEdgeCounterexample.IsValidAttachment (atts w)) →
+    have n := 6 + k;
+    have A := DividingEdgeCounterexample.parentMatrix atts MvPolynomial.X;
+    DividingEdgeCounterexample.IsLooplessGraph (DividingEdgeCounterexample.parentEdges atts) ∧
+      DividingEdgeCounterexample.IsLooplessGraph (DividingEdgeCounterexample.deletedEdges atts) ∧
+        DividingEdgeCounterexample.IsStronglyConnected (DividingEdgeCounterexample.parentEdges atts) ∧
+          DividingEdgeCounterexample.IsStronglyConnected (DividingEdgeCounterexample.deletedEdges atts) ∧
+            Fintype.card (DividingEdgeCounterexample.ParentParam k) = 3 * n - 4 ∧
+              Fintype.card (DividingEdgeCounterexample.CoeffSlot k) = 3 * n - 4 ∧
+                Fintype.card (DividingEdgeCounterexample.DeletedParam k) = 3 * n - 5 ∧
+                  (DividingEdgeCounterexample.denomPoly A).Monic ∧
+                    (DividingEdgeCounterexample.denomPoly A).natDegree = n ∧
+                      (∀ (d : ℕ),
+                          n - 2 ≤ d →
+                            (DividingEdgeCounterexample.numerPoly A (DividingEdgeCounterexample.liftBase k 2)
+                                    (DividingEdgeCounterexample.liftBase k 0)).coeff
+                                d =
+                              0) ∧
+                        ∀ (d : ℕ),
+                          n - 2 ≤ d →
+                            (DividingEdgeCounterexample.numerPoly A (DividingEdgeCounterexample.liftBase k 2)
+                                    (DividingEdgeCounterexample.liftBase k 4)).coeff
+                                d =
+                              0
+'DividingEdgeCounterexample.strong_connectivity_and_polynomial_degrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DividingEdgeCounterexample.X_t_dvd_iff_evalZeroT_eq_zero : ∀ {k : ℕ}
+  (p : MvPolynomial (DividingEdgeCounterexample.ParentParam k) ℚ),
+  MvPolynomial.X (Sum.inl 13) ∣ p ↔ (DividingEdgeCounterexample.evalZeroT k) p = 0
+'DividingEdgeCounterexample.X_t_dvd_iff_evalZeroT_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.dualDirHom_fst_snd : ∀ {k : ℕ}
+  (v :
+    DividingEdgeCounterexample.ParentParam k →
+      DividingEdgeCounterexample.RatFuncField (DividingEdgeCounterexample.DeletedParam k) ℚ)
+  (f : MvPolynomial (DividingEdgeCounterexample.ParentParam k) ℚ),
+  have φ :=
+    (algebraMap (MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ)
+          (DividingEdgeCounterexample.RatFuncField (DividingEdgeCounterexample.DeletedParam k) ℚ)).comp
+      (DividingEdgeCounterexample.evalZeroT k);
+  TrivSqZeroExt.fst ((DividingEdgeCounterexample.dualDirHom v) f) = φ f ∧
+    TrivSqZeroExt.snd ((DividingEdgeCounterexample.dualDirHom v) f) = ∑ p, φ ((MvPolynomial.pderiv p) f) * v p
+'DividingEdgeCounterexample.dualDirHom_fst_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.commutator_dual_stationary : ∀ {k : ℕ} {K : Type u_1} [inst : CommRing K]
+  (A₀ X : Matrix (Fin (6 + k)) (Fin (6 + k)) K),
+  (∀ (j : Fin (6 + k)), X (DividingEdgeCounterexample.liftBase k 2) j = 0) →
+    (∀ (i : Fin (6 + k)), X i (DividingEdgeCounterexample.liftBase k 0) = 0) →
+      (∀ (i : Fin (6 + k)), X i (DividingEdgeCounterexample.liftBase k 4) = 0) →
+        have C := X * A₀ - A₀ * X;
+        have Aε := fun i j => TrivSqZeroExt.inl (A₀ i j) + TrivSqZeroExt.inr (C i j);
+        ∀ (s : DividingEdgeCounterexample.CoeffSlot k),
+          TrivSqZeroExt.snd (DividingEdgeCounterexample.coeffMapAt Aε s) = 0
+'DividingEdgeCounterexample.commutator_dual_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.treeLambda_injective : ∀ (k : ℕ),
+  Function.Injective (DividingEdgeCounterexample.treeLambda k)
+'DividingEdgeCounterexample.treeLambda_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.treeEigMat_O_ne_zero : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment)
+  (z : Fin (6 + k)), DividingEdgeCounterexample.treeEigMat atts (DividingEdgeCounterexample.liftBase k 2) z ≠ 0
+'DividingEdgeCounterexample.treeEigMat_O_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.treeSpec_edgeRate : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment)
+  (u v : Fin (6 + k)),
+  DividingEdgeCounterexample.parentEdgeRate atts
+      (DividingEdgeCounterexample.extendDeletedRates (DividingEdgeCounterexample.treeSpecRates k)) u v =
+    if ↑u = 0 ∧ ↑v = 1 then 2
+    else
+      if ↑u = 1 ∧ ↑v = 2 then 1
+      else
+        if ↑u = 3 ∧ ↑v = 4 then 5
+        else
+          if ↑u = 4 ∧ ↑v = 1 then 3
+          else
+            if ↑u = 5 ∧ ↑v = 1 then 4
+            else
+              if hu : 6 ≤ ↑u then
+                have w := ⟨↑u - 6, ⋯⟩;
+                if ↑v = if (atts w).retIsV = true then 4 else 0 then ↑↑u else 0
+              else 0
+'DividingEdgeCounterexample.treeSpec_edgeRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.deletedMatrix_treeSpec : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment)
+  (i j : Fin (6 + k)),
+  DividingEdgeCounterexample.deletedMatrix atts (DividingEdgeCounterexample.treeSpecRates k) i j =
+    if ↑j = 2 then 0
+    else
+      if ↑j = 1 then if ↑i = 1 then -1 else if ↑i = 2 then 1 else 0
+      else
+        if ↑j = 0 then if ↑i = 0 then -2 else if ↑i = 1 then 2 else 0
+        else
+          if ↑j = 4 then if ↑i = 4 then -3 else if ↑i = 1 then 3 else 0
+          else
+            if ↑j = 5 then if ↑i = 5 then -4 else if ↑i = 1 then 4 else 0
+            else
+              if ↑j = 3 then if ↑i = 3 then -5 else if ↑i = 4 then 5 else 0
+              else
+                if hj : 6 ≤ ↑j then
+                  have w := ⟨↑j - 6, ⋯⟩;
+                  have vIdx := if (atts w).retIsV = true then 4 else 0;
+                  if i = j then -↑↑j else if ↑i = vIdx then ↑↑j else 0
+                else 0
+'DividingEdgeCounterexample.deletedMatrix_treeSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.treeEigMat_mul_eq : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment),
+  DividingEdgeCounterexample.deletedMatrix atts (DividingEdgeCounterexample.treeSpecRates k) *
+      DividingEdgeCounterexample.treeEigMat atts =
+    DividingEdgeCounterexample.treeEigMat atts * Matrix.diagonal fun z => -DividingEdgeCounterexample.treeLambda k z
+'DividingEdgeCounterexample.treeEigMat_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.map_obsMatrix : ∀ {k : ℕ} {R : Type u_1} {S : Type u_2} [inst : CommRing R]
+  [inst_1 : CommRing S] (f : R →+* S) (A : Matrix (Fin (6 + k)) (Fin (6 + k)) R),
+  f.mapMatrix (DividingEdgeCounterexample.obsMatrix A) = DividingEdgeCounterexample.obsMatrix (A.map ⇑f)
+'DividingEdgeCounterexample.map_obsMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.obsMatrix_det_ne_zero : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment),
+  (DividingEdgeCounterexample.obsMatrix
+        (DividingEdgeCounterexample.deletedMatrix atts fun p =>
+          (algebraMap (MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ)
+              (DividingEdgeCounterexample.RatFuncField (DividingEdgeCounterexample.DeletedParam k) ℚ))
+            (MvPolynomial.X p))).det ≠
+    0
+'DividingEdgeCounterexample.obsMatrix_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.commutator_eq_zero_imp_zero : ∀ {k : ℕ}
+  (atts : Fin k → DividingEdgeCounterexample.Attachment)
+  (X :
+    Matrix (Fin (6 + k)) (Fin (6 + k))
+      (DividingEdgeCounterexample.RatFuncField (DividingEdgeCounterexample.DeletedParam k) ℚ)),
+  (∀ (j : Fin (6 + k)), X (DividingEdgeCounterexample.liftBase k 2) j = 0) →
+    (X *
+          DividingEdgeCounterexample.deletedMatrix atts fun p =>
+            (algebraMap (MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ)
+                (DividingEdgeCounterexample.RatFuncField (DividingEdgeCounterexample.DeletedParam k) ℚ))
+              (MvPolynomial.X p)) =
+        (DividingEdgeCounterexample.deletedMatrix atts fun p =>
+            (algebraMap (MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ)
+                (DividingEdgeCounterexample.RatFuncField (DividingEdgeCounterexample.DeletedParam k) ℚ))
+              (MvPolynomial.X p)) *
+          X →
+      X = 0
+'DividingEdgeCounterexample.commutator_eq_zero_imp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.bullet1_submatrix_det_ne_zero : ∀ {k : ℕ}
+  (atts : Fin k → DividingEdgeCounterexample.Attachment) (w : Fin k),
+  let K := DividingEdgeCounterexample.RatFuncField (DividingEdgeCounterexample.DeletedParam k) ℚ;
+  have A₀ :=
+    DividingEdgeCounterexample.deletedMatrix atts fun p =>
+      (algebraMap (MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ) K) (MvPolynomial.X p);
+  have ρ :=
+    (algebraMap (MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ) K) (MvPolynomial.X (Sum.inr (w, 2)));
+  ((ρ • 1 + A₀).submatrix (fun i => ↑i) fun j => ↑((DividingEdgeCounterexample.bullet1Equiv atts w) j)).det ≠ 0
+'DividingEdgeCounterexample.bullet1_submatrix_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.deletedMatrix_col_sum : ∀ {k : ℕ} {R : Type u_1} [inst : CommRing R]
+  (atts : Fin k → DividingEdgeCounterexample.Attachment) (rates : DividingEdgeCounterexample.DeletedParam k → R)
+  (j : Fin (6 + k)),
+  ∑ i, DividingEdgeCounterexample.deletedMatrix atts rates i j =
+    if j = DividingEdgeCounterexample.liftBase k 5 then -rates (Sum.inl 12) else 0
+'DividingEdgeCounterexample.deletedMatrix_col_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.parentEdgeRate_base_to_base : ∀ {k : ℕ} {R : Type u_1} [inst : CommRing R]
+  (atts : Fin k → DividingEdgeCounterexample.Attachment) (rates : DividingEdgeCounterexample.DeletedParam k → R)
+  (u v : Fin 6),
+  DividingEdgeCounterexample.parentEdgeRate atts (DividingEdgeCounterexample.extendDeletedRates rates)
+      (DividingEdgeCounterexample.liftBase k u) (DividingEdgeCounterexample.liftBase k v) =
+    ∑ e,
+      if
+          u = (DividingEdgeCounterexample.baseSurvivingEdge e).1 ∧
+            v = (DividingEdgeCounterexample.baseSurvivingEdge e).2 then
+        rates (Sum.inl ⟨↑e, ⋯⟩)
+      else 0
+'DividingEdgeCounterexample.parentEdgeRate_base_to_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.col_sum_O_follows : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment)
+  (X :
+    Matrix (Fin (6 + k)) (Fin (6 + k))
+      (DividingEdgeCounterexample.RatFuncField (DividingEdgeCounterexample.DeletedParam k) ℚ)),
+  (∀ (j : Fin (6 + k)), X (DividingEdgeCounterexample.liftBase k 2) j = 0) →
+    (∀ (i : Fin (6 + k)), X i (DividingEdgeCounterexample.liftBase k 0) = 0) →
+      (∀ (i : Fin (6 + k)), X i (DividingEdgeCounterexample.liftBase k 4) = 0) →
+        (∀ (i j : Fin (6 + k)),
+            i ≠ j →
+              (j, i) ∉ DividingEdgeCounterexample.parentEdges atts →
+                (i, j) ≠ (DividingEdgeCounterexample.liftBase k 2, DividingEdgeCounterexample.liftBase k 0) →
+                  (i, j) ≠ (DividingEdgeCounterexample.liftBase k 2, DividingEdgeCounterexample.liftBase k 4) →
+                    ((X *
+                            DividingEdgeCounterexample.deletedMatrix atts fun p =>
+                              (algebraMap (MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ)
+                                  (DividingEdgeCounterexample.RatFuncField (DividingEdgeCounterexample.DeletedParam k)
+                                    ℚ))
+                                (MvPolynomial.X p)) -
+                          (DividingEdgeCounterexample.deletedMatrix atts fun p =>
+                              (algebraMap (MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ)
+                                  (DividingEdgeCounterexample.RatFuncField (DividingEdgeCounterexample.DeletedParam k)
+                                    ℚ))
+                                (MvPolynomial.X p)) *
+                            X)
+                        i j =
+                      0) →
+          (∀ (j : Fin (6 + k)),
+              j ≠ DividingEdgeCounterexample.liftBase k 5 →
+                j ≠ DividingEdgeCounterexample.liftBase k 2 →
+                  ∑ i,
+                      ((X *
+                            DividingEdgeCounterexample.deletedMatrix atts fun p =>
+                              (algebraMap (MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ)
+                                  (DividingEdgeCounterexample.RatFuncField (DividingEdgeCounterexample.DeletedParam k)
+                                    ℚ))
+                                (MvPolynomial.X p)) -
+                          (DividingEdgeCounterexample.deletedMatrix atts fun p =>
+                              (algebraMap (MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ)
+                                  (DividingEdgeCounterexample.RatFuncField (DividingEdgeCounterexample.DeletedParam k)
+                                    ℚ))
+                                (MvPolynomial.X p)) *
+                            X)
+                        i j =
+                    0) →
+            ∑ i,
+                ((X *
+                      DividingEdgeCounterexample.deletedMatrix atts fun p =>
+                        (algebraMap (MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ)
+                            (DividingEdgeCounterexample.RatFuncField (DividingEdgeCounterexample.DeletedParam k) ℚ))
+                          (MvPolynomial.X p)) -
+                    (DividingEdgeCounterexample.deletedMatrix atts fun p =>
+                        (algebraMap (MvPolynomial (DividingEdgeCounterexample.DeletedParam k) ℚ)
+                            (DividingEdgeCounterexample.RatFuncField (DividingEdgeCounterexample.DeletedParam k) ℚ))
+                          (MvPolynomial.X p)) *
+                      X)
+                  i (DividingEdgeCounterexample.liftBase k 2) =
+              0
+'DividingEdgeCounterexample.col_sum_O_follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.card_parentEdges : ∀ {k : ℕ} (atts : Fin k → DividingEdgeCounterexample.Attachment),
+  (∀ (w : Fin k), DividingEdgeCounterexample.IsValidAttachment (atts w)) →
+    (DividingEdgeCounterexample.parentEdges atts).card = 13 + 3 * k
+'DividingEdgeCounterexample.card_parentEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.parentMatrix_recoverParentRates : ∀ {k : ℕ} {K : Type u_1} [inst : CommRing K]
+  (atts : Fin k → DividingEdgeCounterexample.Attachment),
+  (∀ (w : Fin k), DividingEdgeCounterexample.IsValidAttachment (atts w)) →
+    ∀ (C : Matrix (Fin (6 + k)) (Fin (6 + k)) K),
+      (∀ (i j : Fin (6 + k)), i ≠ j → (j, i) ∉ DividingEdgeCounterexample.parentEdges atts → C i j = 0) →
+        (∀ (j : Fin (6 + k)), j ≠ DividingEdgeCounterexample.liftBase k 5 → ∑ i, C i j = 0) →
+          DividingEdgeCounterexample.parentMatrix atts (DividingEdgeCounterexample.recoverParentRates atts C) = C
+'DividingEdgeCounterexample.parentMatrix_recoverParentRates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.t_divides_parent_jacobian_det : ∀ {k : ℕ}
+  (atts : Fin k → DividingEdgeCounterexample.Attachment),
+  (∀ (w : Fin k), DividingEdgeCounterexample.IsValidAttachment (atts w)) →
+    MvPolynomial.X (Sum.inl 13) ∣ DividingEdgeCounterexample.parentJacobianDet atts
+'DividingEdgeCounterexample.t_divides_parent_jacobian_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.baseDeletedM1_det : DividingEdgeCounterexample.baseDeletedM1.det = -604752
+'DividingEdgeCounterexample.baseDeletedM1_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.baseDeletedM1_mul_adj : DividingEdgeCounterexample.baseDeletedM1 *
+    DividingEdgeCounterexample.baseDeletedM1Adj =
+  -604752 • 1
+'DividingEdgeCounterexample.baseDeletedM1_mul_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.baseDeletedM1_adjugate_eq : DividingEdgeCounterexample.baseDeletedM1.adjugate =
+  DividingEdgeCounterexample.baseDeletedM1Adj
+'DividingEdgeCounterexample.baseDeletedM1_adjugate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.baseDeletedM1Adj_O_ret_ne_zero : ∀ (b : Bool),
+  DividingEdgeCounterexample.baseDeletedM1Adj 2 (DividingEdgeCounterexample.retVertex b) ≠ 0
+'DividingEdgeCounterexample.baseDeletedM1Adj_O_ret_ne_zero' depends on axioms: [propext, Quot.sound]
+DividingEdgeCounterexample.baseDeletedM1Adj_valid_minor_ne_zero : ∀ (att : DividingEdgeCounterexample.Attachment),
+  DividingEdgeCounterexample.IsValidAttachment att →
+    DividingEdgeCounterexample.baseDeletedM1Adj att.src1 0 * DividingEdgeCounterexample.baseDeletedM1Adj att.src2 4 -
+        DividingEdgeCounterexample.baseDeletedM1Adj att.src2 0 *
+          DividingEdgeCounterexample.baseDeletedM1Adj att.src1 4 ≠
+      0
+'DividingEdgeCounterexample.baseDeletedM1Adj_valid_minor_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DividingEdgeCounterexample.baseDeletedM1_eq_charPoly_eval : DividingEdgeCounterexample.baseDeletedM1.map
+    ⇑(Int.castRingHom ℚ) =
+  (DividingEdgeCounterexample.charPolyMatrix
+        (DividingEdgeCounterexample.deletedMatrix Fin.elim0 DividingEdgeCounterexample.baseDeletedPoint)).map
+    ⇑(Polynomial.evalRingHom (-1))
+'DividingEdgeCounterexample.baseDeletedM1_eq_charPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.det_blockUpper_last : ∀ {m : ℕ} {S : Type u_1} [inst : CommRing S]
+  (B : Matrix (Fin (m + 1)) (Fin (m + 1)) S),
+  (∀ (j : Fin m), B (Fin.last m) j.castSucc = 0) →
+    B.det = B (Fin.last m) (Fin.last m) * (B.submatrix Fin.castSucc Fin.castSucc).det
+'DividingEdgeCounterexample.det_blockUpper_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.adjugate_blockUpper_last_castSucc_castSucc : ∀ {m : ℕ} {S : Type u_1} [inst : CommRing S]
+  (B : Matrix (Fin (m + 1)) (Fin (m + 1)) S),
+  (∀ (j : Fin m), B (Fin.last m) j.castSucc = 0) →
+    ∀ (i j : Fin m),
+      B.adjugate i.castSucc j.castSucc =
+        B (Fin.last m) (Fin.last m) * (B.submatrix Fin.castSucc Fin.castSucc).adjugate i j
+'DividingEdgeCounterexample.adjugate_blockUpper_last_castSucc_castSucc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DividingEdgeCounterexample.adjugate_blockUpper_last_last_castSucc : ∀ {m : ℕ} {S : Type u_1} [inst : CommRing S]
+  (B : Matrix (Fin (m + 1)) (Fin (m + 1)) S),
+  (∀ (j : Fin m), B (Fin.last m) j.castSucc = 0) → ∀ (j : Fin m), B.adjugate (Fin.last m) j.castSucc = 0
+'DividingEdgeCounterexample.adjugate_blockUpper_last_last_castSucc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DividingEdgeCounterexample.adjugate_blockUpper_last_castSucc_last : ∀ {m : ℕ} {S : Type u_1} [inst : CommRing S]
+  (B : Matrix (Fin (m + 1)) (Fin (m + 1)) S),
+  (∀ (j : Fin m), B (Fin.last m) j.castSucc = 0) →
+    ∀ (i : Fin m),
+      B.adjugate i.castSucc (Fin.last m) =
+        -∑ l, (B.submatrix Fin.castSucc Fin.castSucc).adjugate i l * B l.castSucc (Fin.last m)
+'DividingEdgeCounterexample.adjugate_blockUpper_last_castSucc_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DividingEdgeCounterexample.adjugate_blockUpper_last_last_last : ∀ {m : ℕ} {S : Type u_1} [inst : CommRing S]
+  (B : Matrix (Fin (m + 1)) (Fin (m + 1)) S),
+  B.adjugate (Fin.last m) (Fin.last m) = (B.submatrix Fin.castSucc Fin.castSucc).det
+'DividingEdgeCounterexample.adjugate_blockUpper_last_last_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DividingEdgeCounterexample.charPolyMatrix_baseOnly_eval_neg_one : ∀ {k : ℕ}
+  (atts : Fin k → DividingEdgeCounterexample.Attachment),
+  have Mk :=
+    (DividingEdgeCounterexample.charPolyMatrix
+          (DividingEdgeCounterexample.deletedMatrix atts (DividingEdgeCounterexample.baseOnlyRates k))).map
+      ⇑(Polynomial.evalRingHom (-1));
+  Mk.det = (-1) ^ k * -604752 ∧
+    ∀ (a b : Fin 6),
+      Mk.adjugate (DividingEdgeCounterexample.liftBase k a) (DividingEdgeCounterexample.liftBase k b) =
+        (-1) ^ k * ↑(DividingEdgeCounterexample.baseDeletedM1Adj a b)
+'DividingEdgeCounterexample.charPolyMatrix_baseOnly_eval_neg_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DividingEdgeCounterexample.synthDivMat_det : ∀ (d : ℕ) {R : Type u_1} [inst : CommRing R] (ρ : R),
+  (DividingEdgeCounterexample.synthDivMat d ρ).det = (-1) ^ d
+'DividingEdgeCounterexample.synthDivMat_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.poly_eval_eq_sum_fin : ∀ {R : Type u_1} [inst : CommRing R] {m : ℕ} (p : Polynomial R)
+  (x : R), (∀ (n : ℕ), m ≤ n → p.coeff n = 0) → Polynomial.eval x p = ∑ j, x ^ ↑j * p.coeff ↑j
+'DividingEdgeCounterexample.poly_eval_eq_sum_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.synthDivMat_mulVec_last : ∀ (d : ℕ) {R : Type u_1} [inst : CommRing R] (ρ : R)
+  (p : Polynomial R),
+  (∀ (n : ℕ), d + 1 ≤ n → p.coeff n = 0) →
+    (DividingEdgeCounterexample.synthDivMat d ρ).mulVec (fun j => p.coeff ↑j) (Fin.last d) = Polynomial.eval (-ρ) p
+'DividingEdgeCounterexample.synthDivMat_mulVec_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.synthDivMat_mulVec_castSucc_mul : ∀ (d : ℕ) {R : Type u_1} [inst : CommRing R] (ρ : R)
+  (q : Polynomial R),
+  (∀ (n : ℕ), d ≤ n → q.coeff n = 0) →
+    ∀ (i : Fin d),
+      (DividingEdgeCounterexample.synthDivMat d ρ).mulVec (fun j => ((Polynomial.X + Polynomial.C ρ) * q).coeff ↑j)
+          i.castSucc =
+        q.coeff ↑i
+'DividingEdgeCounterexample.synthDivMat_mulVec_castSucc_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.synthDivMat_mulVec_last_mul : ∀ (d : ℕ) {R : Type u_1} [inst : CommRing R] (ρ : R)
+  (q : Polynomial R),
+  (∀ (n : ℕ), d ≤ n → q.coeff n = 0) →
+    (DividingEdgeCounterexample.synthDivMat d ρ).mulVec (fun j => ((Polynomial.X + Polynomial.C ρ) * q).coeff ↑j)
+        (Fin.last d) =
+      0
+'DividingEdgeCounterexample.synthDivMat_mulVec_last_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.dual_adjugate_snd_identity : ∀ {m : ℕ} {S : Type u_1} [inst : CommRing S]
+  (B E : Matrix (Fin m) (Fin m) S) (i j : Fin m),
+  have Bε := B.map ⇑(TrivSqZeroExt.inlHom S S) + E.map TrivSqZeroExt.inr;
+  B.det * TrivSqZeroExt.snd (Bε.adjugate i j) - TrivSqZeroExt.snd Bε.det * B.adjugate i j =
+    -(B.adjugate * E * B.adjugate) i j
+'DividingEdgeCounterexample.dual_adjugate_snd_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.det_quotient_3x3 : ∀ {R : Type u_1} [inst : CommRing R] (D NU NV aD aU aV bD bU bV : R),
+  D ^ 2 * !![aD, bD, D; aU, bU, NU; aV, bV, NV].det =
+    D * ((D * aU - aD * NU) * (D * bV - bD * NV) - (D * bU - bD * NU) * (D * aV - aD * NV))
+'DividingEdgeCounterexample.det_quotient_3x3' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.rowTransform_det_isUnit : ∀ (k : ℕ) {R : Type u_1} [inst : CommRing R] (ρ : R),
+  IsUnit
+    ((DividingEdgeCounterexample.rowTransform k ρ).submatrix (⇑(DividingEdgeCounterexample.coeffSlotSplit k)) id).det
+'DividingEdgeCounterexample.rowTransform_det_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.pderivDualHom_fst_snd : ∀ {σ : Type u_1} [inst : DecidableEq σ] {R : Type u_2}
+  [inst_1 : CommRing R] (φ : MvPolynomial σ ℚ →+* R) (p : σ) (f : MvPolynomial σ ℚ),
+  TrivSqZeroExt.fst ((DividingEdgeCounterexample.pderivDualHom φ p) f) = φ f ∧
+    TrivSqZeroExt.snd ((DividingEdgeCounterexample.pderivDualHom φ p) f) = φ ((MvPolynomial.pderiv p) f)
+'DividingEdgeCounterexample.pderivDualHom_fst_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.parentCoeff_pderiv_high_zero : ∀ {k : ℕ} {R : Type u_1} [inst : CommRing R]
+  (atts : Fin (k + 1) → DividingEdgeCounterexample.Attachment),
+  (∀ (w : Fin (k + 1)), DividingEdgeCounterexample.IsValidAttachment (atts w)) →
+    ∀ (φ : MvPolynomial (DividingEdgeCounterexample.ParentParam (k + 1)) ℚ →+* R)
+      (p : DividingEdgeCounterexample.ParentParam (k + 1)),
+      have Aε :=
+        (DividingEdgeCounterexample.parentMatrix atts MvPolynomial.X).map
+          ⇑(DividingEdgeCounterexample.pderivDualHom φ p);
+      (∀ (d : ℕ), 6 + k + 1 ≤ d → TrivSqZeroExt.snd ((DividingEdgeCounterexample.denomPoly Aε).coeff d) = 0) ∧
+        (∀ (d : ℕ),
+            4 + k + 1 ≤ d →
+              TrivSqZeroExt.snd
+                  ((DividingEdgeCounterexample.numerPoly Aε (DividingEdgeCounterexample.liftBase (k + 1) 2)
+                        (DividingEdgeCounterexample.liftBase (k + 1) 0)).coeff
+                    d) =
+                0) ∧
+          ∀ (d : ℕ),
+            4 + k + 1 ≤ d →
+              TrivSqZeroExt.snd
+                  ((DividingEdgeCounterexample.numerPoly Aε (DividingEdgeCounterexample.liftBase (k + 1) 2)
+                        (DividingEdgeCounterexample.liftBase (k + 1) 4)).coeff
+                    d) =
+                0
+'DividingEdgeCounterexample.parentCoeff_pderiv_high_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.sndPoly_coeff : ∀ {R : Type u_1} [inst : CommRing R] (f : Polynomial (DualNumber R))
+  (n : ℕ), (DividingEdgeCounterexample.sndPoly f).coeff n = TrivSqZeroExt.snd (f.coeff n)
+'DividingEdgeCounterexample.sndPoly_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.sndPoly_eval : ∀ {R : Type u_1} [inst : CommRing R] (f : Polynomial (DualNumber R)) (x : R),
+  Polynomial.eval x (DividingEdgeCounterexample.sndPoly f) = (Polynomial.eval (TrivSqZeroExt.inl x) f).snd
+'DividingEdgeCounterexample.sndPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.parentMatrix_succ_zeroAB : ∀ {k : ℕ} {R : Type u_1} [inst : CommRing R]
+  (atts : Fin (k + 1) → DividingEdgeCounterexample.Attachment)
+  (rates : DividingEdgeCounterexample.ParentParam (k + 1) → R),
+  rates (Sum.inr (Fin.last k, 0)) = 0 →
+    rates (Sum.inr (Fin.last k, 1)) = 0 →
+      have atts' := fun w => atts w.castSucc;
+      have rates' := fun p => rates ((DividingEdgeCounterexample.parentParamSplit k).symm (Sum.inl p));
+      have ρ := rates (Sum.inr (Fin.last k, 2));
+      have v := DividingEdgeCounterexample.liftBase k (DividingEdgeCounterexample.retVertex (atts (Fin.last k)).retIsV);
+      (∀ (i j : Fin (6 + k)),
+          DividingEdgeCounterexample.parentMatrix atts rates i.castSucc j.castSucc =
+            DividingEdgeCounterexample.parentMatrix atts' rates' i j) ∧
+        (∀ (i : Fin (6 + k)),
+            DividingEdgeCounterexample.parentMatrix atts rates i.castSucc (Fin.last (6 + k)) = if i = v then ρ else 0) ∧
+          (∀ (j : Fin (6 + k)), DividingEdgeCounterexample.parentMatrix atts rates (Fin.last (6 + k)) j.castSucc = 0) ∧
+            DividingEdgeCounterexample.parentMatrix atts rates (Fin.last (6 + k)) (Fin.last (6 + k)) = -ρ
+'DividingEdgeCounterexample.parentMatrix_succ_zeroAB' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.parentMatrix_succ_rank1_dual : ∀ {k : ℕ} {R : Type u_1} [inst : CommRing R]
+  (atts : Fin (k + 1) → DividingEdgeCounterexample.Attachment)
+  (rates : DividingEdgeCounterexample.ParentParam (k + 1) → R),
+  rates (Sum.inr (Fin.last k, 0)) = 0 →
+    rates (Sum.inr (Fin.last k, 1)) = 0 →
+      ∀ (isBeta : Bool),
+        have src :=
+          DividingEdgeCounterexample.liftBase k
+            (if isBeta = true then (atts (Fin.last k)).src2 else (atts (Fin.last k)).src1);
+        have pNew := Sum.inr (Fin.last k, if isBeta = true then 1 else 0);
+        have ratesε := fun q => TrivSqZeroExt.inl (rates q) + if q = pNew then TrivSqZeroExt.inr 1 else 0;
+        have E := fun i j =>
+          if j = src.castSucc then if i = src.castSucc then 1 else if i = Fin.last (6 + k) then -1 else 0 else 0;
+        DividingEdgeCounterexample.charPolyMatrix (DividingEdgeCounterexample.parentMatrix atts ratesε) =
+          (DividingEdgeCounterexample.charPolyMatrix (DividingEdgeCounterexample.parentMatrix atts rates)).map
+              ⇑(Polynomial.mapRingHom (TrivSqZeroExt.inlHom R R)) +
+            Matrix.of fun i j => Polynomial.C (TrivSqZeroExt.inr (E i j))
+'DividingEdgeCounterexample.parentMatrix_succ_rank1_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.inductive_block_factorization : ∀ {k : ℕ}
+  (atts : Fin (k + 1) → DividingEdgeCounterexample.Attachment),
+  (∀ (w : Fin (k + 1)), DividingEdgeCounterexample.IsValidAttachment (atts w)) →
+    have atts' := fun w => atts w.castSucc;
+    let R := MvPolynomial (DividingEdgeCounterexample.ParentParam k ⊕ Unit) ℚ;
+    have ρ := MvPolynomial.X (Sum.inr ());
+    have emb := (MvPolynomial.rename Sum.inl).toRingHom;
+    have P :=
+      DividingEdgeCounterexample.rowTransform k ρ *
+        ((DividingEdgeCounterexample.parentJacobian atts).map ⇑(DividingEdgeCounterexample.specAB k)).submatrix id
+          ⇑(DividingEdgeCounterexample.parentParamSplit k).symm;
+    (∀ (s : DividingEdgeCounterexample.CoeffSlot k) (p : DividingEdgeCounterexample.ParentParam k),
+        P (Sum.inl s) (Sum.inl p) = emb (DividingEdgeCounterexample.parentJacobian atts' s p)) ∧
+      (∀ (r : Fin 3) (p : DividingEdgeCounterexample.ParentParam k), P (Sum.inr r) (Sum.inl p) = 0) ∧
+        have Q := fun r c => P (Sum.inr r) (Sum.inr c);
+        MvPolynomial.eval₂ MvPolynomial.C
+            (fun x =>
+              match x with
+              | Sum.inl (Sum.inl j) => if h : ↑j < 13 then MvPolynomial.X (Sum.inl (Sum.inl ⟨↑j, h⟩)) else 0
+              | Sum.inl (Sum.inr y) => MvPolynomial.X (Sum.inl (Sum.inr y))
+              | Sum.inr PUnit.unit => MvPolynomial.X (Sum.inr ()))
+            Q.det ≠
+          0
+'DividingEdgeCounterexample.inductive_block_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.deletedJacobian_eq_evalZeroT_parentJacobian : ∀ {k : ℕ}
+  (atts : Fin k → DividingEdgeCounterexample.Attachment) (s : DividingEdgeCounterexample.CoeffSlot k)
+  (p : DividingEdgeCounterexample.DeletedParam k),
+  DividingEdgeCounterexample.deletedJacobian atts s p =
+    (DividingEdgeCounterexample.evalZeroT k)
+      (DividingEdgeCounterexample.parentJacobian atts s (DividingEdgeCounterexample.embedDeletedParam k p))
+'DividingEdgeCounterexample.deletedJacobian_eq_evalZeroT_parentJacobian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DividingEdgeCounterexample.algebraic_induction_all_k : ∀ {k : ℕ}
+  (atts : Fin k → DividingEdgeCounterexample.Attachment),
+  (∀ (w : Fin k), DividingEdgeCounterexample.IsValidAttachment (atts w)) →
+    DividingEdgeCounterexample.parentJacobianDet atts ≠ 0 ∧
+      ¬MvPolynomial.X (Sum.inl 13) ^ 2 ∣ DividingEdgeCounterexample.parentJacobianDet atts ∧
+        DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.deletedJacobian atts) = 3 * (6 + k) - 5
+'DividingEdgeCounterexample.algebraic_induction_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.counterexample_family_all_n_ge_6 : ∀ {k : ℕ}
+  (atts : Fin k → DividingEdgeCounterexample.Attachment),
+  (∀ (w : Fin k), DividingEdgeCounterexample.IsValidAttachment (atts w)) →
+    have n := 6 + k;
+    have tVar := MvPolynomial.X (Sum.inl 13);
+    DividingEdgeCounterexample.parentJacobianDet atts ≠ 0 ∧
+      (∀ (s : DividingEdgeCounterexample.CoeffSlot k),
+          DividingEdgeCounterexample.IsNonconstant (DividingEdgeCounterexample.parentCoeffMap atts s)) ∧
+        DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.parentJacobian atts) = 3 * n - 4 ∧
+          tVar ∣ DividingEdgeCounterexample.parentJacobianDet atts ∧
+            ¬tVar ^ 2 ∣ DividingEdgeCounterexample.parentJacobianDet atts ∧
+              DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.deletedJacobian atts) = 3 * n - 5 ∧
+                (∀ (S : Finset (DividingEdgeCounterexample.CoeffSlot k)),
+                    (∀ (s : DividingEdgeCounterexample.CoeffSlot k),
+                        DividingEdgeCounterexample.IsNonconstant (DividingEdgeCounterexample.deletedCoeffMap atts s) →
+                          s ∈ S) →
+                      DividingEdgeCounterexample.genRank
+                          ((DividingEdgeCounterexample.deletedJacobian atts).submatrix (fun i => ↑i) id) =
+                        3 * n - 5) ∧
+                  (∃ Z_par,
+                      IsClosed Z_par ∧
+                        MeasureTheory.volume Z_par = 0 ∧
+                          Dense Z_parᶜ ∧
+                            DividingEdgeCounterexample.PosOrthant (DividingEdgeCounterexample.ParentParam k) ⊆
+                                closure
+                                  (DividingEdgeCounterexample.PosOrthant (DividingEdgeCounterexample.ParentParam k) ∩
+                                    Z_parᶜ) ∧
+                              ∀ x ∈ Z_parᶜ,
+                                DividingEdgeCounterexample.IsLocallyInjectiveAt
+                                  (DividingEdgeCounterexample.evalPolyMap
+                                    (DividingEdgeCounterexample.parentCoeffMap atts))
+                                  x) ∧
+                    ∃ Z_del,
+                      IsClosed Z_del ∧
+                        MeasureTheory.volume Z_del = 0 ∧
+                          Dense Z_delᶜ ∧
+                            DividingEdgeCounterexample.PosOrthant (DividingEdgeCounterexample.DeletedParam k) ⊆
+                                closure
+                                  (DividingEdgeCounterexample.PosOrthant (DividingEdgeCounterexample.DeletedParam k) ∩
+                                    Z_delᶜ) ∧
+                              ∀ x ∈ Z_delᶜ,
+                                DividingEdgeCounterexample.IsLocallyInjectiveAt
+                                  (DividingEdgeCounterexample.evalPolyMap
+                                    (DividingEdgeCounterexample.deletedCoeffMap atts))
+                                  x
+'DividingEdgeCounterexample.counterexample_family_all_n_ge_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.pderiv_aeval_eq_sum : ∀ {m n : ℕ} {K : Type u_1} [inst : CommRing K]
+  (H : Fin m → MvPolynomial (Fin n) K) (P : MvPolynomial (Fin m) K) (j : Fin n),
+  (MvPolynomial.pderiv j) ((MvPolynomial.aeval H) P) =
+    ∑ i, (MvPolynomial.aeval H) ((MvPolynomial.pderiv i) P) * (MvPolynomial.pderiv j) (H i)
+'DividingEdgeCounterexample.pderiv_aeval_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.pderiv_eq_zero_imp_totalDegree_zero : ∀ {m : ℕ} (P : MvPolynomial (Fin m) ℂ),
+  (∀ (i : Fin m), (MvPolynomial.pderiv i) P = 0) → P.totalDegree = 0
+'DividingEdgeCounterexample.pderiv_eq_zero_imp_totalDegree_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DividingEdgeCounterexample.pderiv_totalDegree_lt : ∀ {m : ℕ} (P : MvPolynomial (Fin m) ℂ) (i : Fin m),
+  (MvPolynomial.pderiv i) P ≠ 0 → ((MvPolynomial.pderiv i) P).totalDegree < P.totalDegree
+'DividingEdgeCounterexample.pderiv_totalDegree_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.algIndependent_of_jacobian_det_ne_zero : ∀ {m : ℕ} (H : Fin m → MvPolynomial (Fin m) ℂ),
+  (Matrix.of fun i j => (MvPolynomial.pderiv j) (H i)).det ≠ 0 → Function.Injective ⇑(MvPolynomial.aeval H)
+'DividingEdgeCounterexample.algIndependent_of_jacobian_det_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DividingEdgeCounterexample.exists_nonzero_poly_relation : ∀ {m : ℕ} (H : Fin (m + 1) → MvPolynomial (Fin m) ℂ),
+  ∃ P, P ≠ 0 ∧ (MvPolynomial.aeval H) P = 0
+'DividingEdgeCounterexample.exists_nonzero_poly_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.isAlgebraic_over_generatedSubfield : ∀ {m : ℕ} (H : Fin m → MvPolynomial (Fin m) ℂ),
+  (Matrix.of fun i j => (MvPolynomial.pderiv j) (H i)).det ≠ 0 →
+    ∀ (f : MvPolynomial (Fin m) ℂ),
+      IsAlgebraic (↥(DividingEdgeCounterexample.generatedSubfield H))
+        ((algebraMap (MvPolynomial (Fin m) ℂ) (DividingEdgeCounterexample.RatFuncField (Fin m) ℂ)) f)
+'DividingEdgeCounterexample.isAlgebraic_over_generatedSubfield' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DividingEdgeCounterexample.finite_ratFunc_over_generatedSubfield : ∀ {m : ℕ} (H : Fin m → MvPolynomial (Fin m) ℂ),
+  (Matrix.of fun i j => (MvPolynomial.pderiv j) (H i)).det ≠ 0 →
+    Module.Finite (↥(DividingEdgeCounterexample.generatedSubfield H))
+      (DividingEdgeCounterexample.RatFuncField (Fin m) ℂ)
+'DividingEdgeCounterexample.finite_ratFunc_over_generatedSubfield' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DividingEdgeCounterexample.toPolyT_injective : ∀ {q : ℕ}, Function.Injective ⇑DividingEdgeCounterexample.toPolyT
+'DividingEdgeCounterexample.toPolyT_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.toPolyT_X_none : ∀ {q : ℕ},
+  DividingEdgeCounterexample.toPolyT (MvPolynomial.X none) = Polynomial.X
+'DividingEdgeCounterexample.toPolyT_X_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.toPolyT_X_some : ∀ {q : ℕ} (j : Fin q),
+  DividingEdgeCounterexample.toPolyT (MvPolynomial.X (some j)) =
+    Polynomial.C
+      ((algebraMap (MvPolynomial (Fin q) ℂ) (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ)) (MvPolynomial.X j))
+'DividingEdgeCounterexample.toPolyT_X_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.specializeZero_add : ∀ {q : ℕ} (f g : MvPolynomial (Option (Fin q)) ℂ),
+  DividingEdgeCounterexample.specializeZero (f + g) =
+    DividingEdgeCounterexample.specializeZero f + DividingEdgeCounterexample.specializeZero g
+'DividingEdgeCounterexample.specializeZero_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.specializeZero_mul : ∀ {q : ℕ} (f g : MvPolynomial (Option (Fin q)) ℂ),
+  DividingEdgeCounterexample.specializeZero (f * g) =
+    DividingEdgeCounterexample.specializeZero f * DividingEdgeCounterexample.specializeZero g
+'DividingEdgeCounterexample.specializeZero_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.specializeZero_pow : ∀ {q : ℕ} (f : MvPolynomial (Option (Fin q)) ℂ) (k : ℕ),
+  DividingEdgeCounterexample.specializeZero (f ^ k) = DividingEdgeCounterexample.specializeZero f ^ k
+'DividingEdgeCounterexample.specializeZero_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.toPolyT_coeff_zero : ∀ {q : ℕ} (f : MvPolynomial (Option (Fin q)) ℂ),
+  (DividingEdgeCounterexample.toPolyT f).coeff 0 =
+    (algebraMap (MvPolynomial (Fin q) ℂ) (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ))
+      (DividingEdgeCounterexample.specializeZero f)
+'DividingEdgeCounterexample.toPolyT_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordPoly_one : ∀ {q : ℕ}, DividingEdgeCounterexample.ordPoly 1 = 0
+'DividingEdgeCounterexample.ordPoly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordPoly_neg_one : ∀ {q : ℕ}, DividingEdgeCounterexample.ordPoly (-1) = 0
+'DividingEdgeCounterexample.ordPoly_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.pow_X_dvd_iff_le_ordPoly : ∀ {q : ℕ}
+  {p : Polynomial (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ)},
+  p ≠ 0 → ∀ (k : ℕ), Polynomial.X ^ k ∣ p ↔ k ≤ DividingEdgeCounterexample.ordPoly p
+'DividingEdgeCounterexample.pow_X_dvd_iff_le_ordPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordPoly_mul : ∀ {q : ℕ}
+  {p1 p2 : Polynomial (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ)},
+  p1 ≠ 0 →
+    p2 ≠ 0 →
+      DividingEdgeCounterexample.ordPoly (p1 * p2) =
+        DividingEdgeCounterexample.ordPoly p1 + DividingEdgeCounterexample.ordPoly p2
+'DividingEdgeCounterexample.ordPoly_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordPoly_eq_zero_iff : ∀ {q : ℕ}
+  {p : Polynomial (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ)},
+  p ≠ 0 → (DividingEdgeCounterexample.ordPoly p = 0 ↔ p.coeff 0 ≠ 0)
+'DividingEdgeCounterexample.ordPoly_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordPoly_add_ge_min : ∀ {q : ℕ}
+  {p1 p2 : Polynomial (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ)},
+  p1 ≠ 0 →
+    p2 ≠ 0 →
+      p1 + p2 ≠ 0 →
+        min (DividingEdgeCounterexample.ordPoly p1) (DividingEdgeCounterexample.ordPoly p2) ≤
+          DividingEdgeCounterexample.ordPoly (p1 + p2)
+'DividingEdgeCounterexample.ordPoly_add_ge_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordPoly_add_eq_of_lt : ∀ {q : ℕ}
+  {p1 p2 : Polynomial (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ)},
+  p1 ≠ 0 →
+    p2 ≠ 0 →
+      DividingEdgeCounterexample.ordPoly p1 < DividingEdgeCounterexample.ordPoly p2 →
+        p1 + p2 ≠ 0 ∧ DividingEdgeCounterexample.ordPoly (p1 + p2) = DividingEdgeCounterexample.ordPoly p1
+'DividingEdgeCounterexample.ordPoly_add_eq_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.divXPow_coeff : ∀ {q : ℕ}
+  (p : Polynomial (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ)) (k n : ℕ),
+  (DividingEdgeCounterexample.divXPow p k).coeff n = p.coeff (n + k)
+'DividingEdgeCounterexample.divXPow_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.X_pow_mul_divXPow : ∀ {q : ℕ}
+  {p : Polynomial (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ)} {k : ℕ},
+  Polynomial.X ^ k ∣ p → Polynomial.X ^ k * DividingEdgeCounterexample.divXPow p k = p
+'DividingEdgeCounterexample.X_pow_mul_divXPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordT_div : ∀ {q : ℕ} {f g : MvPolynomial (Option (Fin q)) ℂ},
+  f ≠ 0 →
+    g ≠ 0 →
+      have ι :=
+        algebraMap (MvPolynomial (Option (Fin q)) ℂ) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ);
+      DividingEdgeCounterexample.ordT (ι f / ι g) =
+        ↑(DividingEdgeCounterexample.ordPoly (DividingEdgeCounterexample.toPolyT f)) -
+          ↑(DividingEdgeCounterexample.ordPoly (DividingEdgeCounterexample.toPolyT g))
+'DividingEdgeCounterexample.ordT_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordT_algebraMap : ∀ {q : ℕ} {f : MvPolynomial (Option (Fin q)) ℂ},
+  f ≠ 0 →
+    DividingEdgeCounterexample.ordT
+        ((algebraMap (MvPolynomial (Option (Fin q)) ℂ) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ))
+          f) =
+      ↑(DividingEdgeCounterexample.ordPoly (DividingEdgeCounterexample.toPolyT f))
+'DividingEdgeCounterexample.ordT_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordT_mul : ∀ {q : ℕ} {u v : DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ},
+  u ≠ 0 →
+    v ≠ 0 →
+      DividingEdgeCounterexample.ordT (u * v) = DividingEdgeCounterexample.ordT u + DividingEdgeCounterexample.ordT v
+'DividingEdgeCounterexample.ordT_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordT_inv : ∀ {q : ℕ} {u : DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ},
+  u ≠ 0 → DividingEdgeCounterexample.ordT u⁻¹ = -DividingEdgeCounterexample.ordT u
+'DividingEdgeCounterexample.ordT_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordT_zpow : ∀ {q : ℕ} {u : DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ},
+  u ≠ 0 → ∀ (n : ℤ), DividingEdgeCounterexample.ordT (u ^ n) = n * DividingEdgeCounterexample.ordT u
+'DividingEdgeCounterexample.ordT_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordT_add_ge_min : ∀ {q : ℕ}
+  {u v : DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ},
+  u ≠ 0 →
+    v ≠ 0 →
+      u + v ≠ 0 →
+        min (DividingEdgeCounterexample.ordT u) (DividingEdgeCounterexample.ordT v) ≤
+          DividingEdgeCounterexample.ordT (u + v)
+'DividingEdgeCounterexample.ordT_add_ge_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordT_add_eq_of_lt : ∀ {q : ℕ}
+  {u v : DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ},
+  u ≠ 0 →
+    v ≠ 0 →
+      DividingEdgeCounterexample.ordT u < DividingEdgeCounterexample.ordT v →
+        u + v ≠ 0 ∧ DividingEdgeCounterexample.ordT (u + v) = DividingEdgeCounterexample.ordT u
+'DividingEdgeCounterexample.ordT_add_eq_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.eval0_div : ∀ {q : ℕ} {f g : MvPolynomial (Option (Fin q)) ℂ},
+  g ≠ 0 →
+    f = 0 ∨
+        DividingEdgeCounterexample.ordPoly (DividingEdgeCounterexample.toPolyT g) ≤
+          DividingEdgeCounterexample.ordPoly (DividingEdgeCounterexample.toPolyT f) →
+      have ι :=
+        algebraMap (MvPolynomial (Option (Fin q)) ℂ) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ);
+      DividingEdgeCounterexample.eval0 (ι f / ι g) =
+        (DividingEdgeCounterexample.divXPow (DividingEdgeCounterexample.toPolyT f)
+                (DividingEdgeCounterexample.ordPoly (DividingEdgeCounterexample.toPolyT g))).coeff
+            0 /
+          (DividingEdgeCounterexample.divXPow (DividingEdgeCounterexample.toPolyT g)
+                (DividingEdgeCounterexample.ordPoly (DividingEdgeCounterexample.toPolyT g))).coeff
+            0
+'DividingEdgeCounterexample.eval0_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.eval0_algebraMap : ∀ {q : ℕ} (f : MvPolynomial (Option (Fin q)) ℂ),
+  DividingEdgeCounterexample.eval0
+      ((algebraMap (MvPolynomial (Option (Fin q)) ℂ) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ)) f) =
+    (algebraMap (MvPolynomial (Fin q) ℂ) (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ))
+      (DividingEdgeCounterexample.specializeZero f)
+'DividingEdgeCounterexample.eval0_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.eval0_eq_zero_iff : ∀ {q : ℕ}
+  {u : DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ},
+  u ≠ 0 →
+    0 ≤ DividingEdgeCounterexample.ordT u →
+      (DividingEdgeCounterexample.eval0 u = 0 ↔ 0 < DividingEdgeCounterexample.ordT u)
+'DividingEdgeCounterexample.eval0_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.eval0_add : ∀ {q : ℕ} {u v : DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ},
+  u = 0 ∨ 0 ≤ DividingEdgeCounterexample.ordT u →
+    v = 0 ∨ 0 ≤ DividingEdgeCounterexample.ordT v →
+      DividingEdgeCounterexample.eval0 (u + v) = DividingEdgeCounterexample.eval0 u + DividingEdgeCounterexample.eval0 v
+'DividingEdgeCounterexample.eval0_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.eval0_mul : ∀ {q : ℕ} {u v : DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ},
+  u = 0 ∨ 0 ≤ DividingEdgeCounterexample.ordT u →
+    v = 0 ∨ 0 ≤ DividingEdgeCounterexample.ordT v →
+      DividingEdgeCounterexample.eval0 (u * v) = DividingEdgeCounterexample.eval0 u * DividingEdgeCounterexample.eval0 v
+'DividingEdgeCounterexample.eval0_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.eval0_sum : ∀ {q : ℕ} {ι : Type u_1} (s : Finset ι)
+  (f : ι → DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ),
+  (∀ i ∈ s, f i = 0 ∨ 0 ≤ DividingEdgeCounterexample.ordT (f i)) →
+    DividingEdgeCounterexample.eval0 (∑ i ∈ s, f i) = ∑ i ∈ s, DividingEdgeCounterexample.eval0 (f i)
+'DividingEdgeCounterexample.eval0_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.pderivKxt_div : ∀ {q : ℕ} (v : Option (Fin q)) {f g : MvPolynomial (Option (Fin q)) ℂ},
+  g ≠ 0 →
+    have ι := algebraMap (MvPolynomial (Option (Fin q)) ℂ) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ);
+    DividingEdgeCounterexample.pderivKxt v (ι f / ι g) =
+      (ι ((MvPolynomial.pderiv v) f) * ι g - ι f * ι ((MvPolynomial.pderiv v) g)) / ι g ^ 2
+'DividingEdgeCounterexample.pderivKxt_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.pderivKxt_algebraMap : ∀ {q : ℕ} (v : Option (Fin q)) (f : MvPolynomial (Option (Fin q)) ℂ),
+  DividingEdgeCounterexample.pderivKxt v
+      ((algebraMap (MvPolynomial (Option (Fin q)) ℂ) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ)) f) =
+    (algebraMap (MvPolynomial (Option (Fin q)) ℂ) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ))
+      ((MvPolynomial.pderiv v) f)
+'DividingEdgeCounterexample.pderivKxt_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.pderivKxt_add : ∀ {q : ℕ} (v : Option (Fin q))
+  (u w : DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ),
+  DividingEdgeCounterexample.pderivKxt v (u + w) =
+    DividingEdgeCounterexample.pderivKxt v u + DividingEdgeCounterexample.pderivKxt v w
+'DividingEdgeCounterexample.pderivKxt_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.pderivKxt_mul : ∀ {q : ℕ} (v : Option (Fin q))
+  (u w : DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ),
+  DividingEdgeCounterexample.pderivKxt v (u * w) =
+    DividingEdgeCounterexample.pderivKxt v u * w + u * DividingEdgeCounterexample.pderivKxt v w
+'DividingEdgeCounterexample.pderivKxt_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.pderivKxt_div_rule : ∀ {q : ℕ} (v : Option (Fin q))
+  (u w : DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ),
+  w ≠ 0 →
+    DividingEdgeCounterexample.pderivKxt v (u / w) =
+      (DividingEdgeCounterexample.pderivKxt v u * w - u * DividingEdgeCounterexample.pderivKxt v w) / w ^ 2
+'DividingEdgeCounterexample.pderivKxt_div_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.pderivKxt_C : ∀ {q : ℕ} (v : Option (Fin q)) (c : ℂ),
+  DividingEdgeCounterexample.pderivKxt v
+      ((algebraMap ℂ (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ)) c) =
+    0
+'DividingEdgeCounterexample.pderivKxt_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.pderivKxt_pow : ∀ {q : ℕ} (v : Option (Fin q))
+  (u : DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ) (n : ℕ),
+  DividingEdgeCounterexample.pderivKxt v (u ^ n) = ↑n * u ^ (n - 1) * DividingEdgeCounterexample.pderivKxt v u
+'DividingEdgeCounterexample.pderivKxt_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.pderivKxt_sum : ∀ {q : ℕ} {ι : Type u_1} (v : Option (Fin q)) (s : Finset ι)
+  (f : ι → DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ),
+  DividingEdgeCounterexample.pderivKxt v (∑ i ∈ s, f i) = ∑ i ∈ s, DividingEdgeCounterexample.pderivKxt v (f i)
+'DividingEdgeCounterexample.pderivKxt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.toPolyT_pderiv_some_coeff : ∀ {q : ℕ} (j : Fin q) (p : MvPolynomial (Option (Fin q)) ℂ)
+  (n : ℕ),
+  (DividingEdgeCounterexample.toPolyT ((MvPolynomial.pderiv (some j)) p)).coeff n =
+    (algebraMap (MvPolynomial (Fin q) ℂ) (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ))
+      ((MvPolynomial.pderiv j) (((MvPolynomial.optionEquivLeft ℂ (Fin q)) p).coeff n))
+'DividingEdgeCounterexample.toPolyT_pderiv_some_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.toPolyT_pderiv_none : ∀ {q : ℕ} (p : MvPolynomial (Option (Fin q)) ℂ),
+  DividingEdgeCounterexample.toPolyT ((MvPolynomial.pderiv none) p) =
+    Polynomial.derivative (DividingEdgeCounterexample.toPolyT p)
+'DividingEdgeCounterexample.toPolyT_pderiv_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordT_pderiv_some_ge_clean : ∀ {q : ℕ} (j : Fin q)
+  {u : DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ},
+  u ≠ 0 →
+    DividingEdgeCounterexample.pderivKxt (some j) u ≠ 0 →
+      DividingEdgeCounterexample.ordT u ≤
+        DividingEdgeCounterexample.ordT (DividingEdgeCounterexample.pderivKxt (some j) u)
+'DividingEdgeCounterexample.ordT_pderiv_some_ge_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.ordT_pderiv_none_of_pos : ∀ {q : ℕ}
+  {u : DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ},
+  u ≠ 0 →
+    0 < DividingEdgeCounterexample.ordT u →
+      DividingEdgeCounterexample.pderivKxt none u ≠ 0 ∧
+        DividingEdgeCounterexample.ordT (DividingEdgeCounterexample.pderivKxt none u) =
+          DividingEdgeCounterexample.ordT u - 1
+'DividingEdgeCounterexample.ordT_pderiv_none_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.embX_algebraMap : ∀ {q : ℕ} (f : MvPolynomial (Fin q) ℂ),
+  DividingEdgeCounterexample.embX
+      ((algebraMap (MvPolynomial (Fin q) ℂ) (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ)) f) =
+    (algebraMap (MvPolynomial (Option (Fin q)) ℂ) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ))
+      ((MvPolynomial.rename some) f)
+'DividingEdgeCounterexample.embX_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.embX_ordT : ∀ {q : ℕ} {h : DividingEdgeCounterexample.RatFuncField (Fin q) ℂ},
+  h ≠ 0 →
+    DividingEdgeCounterexample.ordT (DividingEdgeCounterexample.embX h) = 0 ∧
+      DividingEdgeCounterexample.eval0 (DividingEdgeCounterexample.embX h) = h
+'DividingEdgeCounterexample.embX_ordT' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DividingEdgeCounterexample.field_degree_bound_core : ∀ {q : ℕ} (F : Fin (q + 1) → MvPolynomial (Option (Fin q)) ℂ)
+  (r : ℕ),
+  DividingEdgeCounterexample.polyJacobianDet F ≠ 0 →
+    MvPolynomial.X none ^ r ∣ DividingEdgeCounterexample.polyJacobianDet F →
+      DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.deletedPolyJacobian F) = q →
+        have KF := DividingEdgeCounterexample.generatedSubfield F;
+        have KG :=
+          DividingEdgeCounterexample.generatedSubfield fun i => DividingEdgeCounterexample.specializeZero (F i);
+        Module.Finite (↥KF) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ) ∧
+          Module.Finite (↥KG) (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ) ∧
+            (r + 1) * Module.finrank (↥KG) (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ) ≤
+              Module.finrank (↥KF) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ)
+'DividingEdgeCounterexample.field_degree_bound_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+DividingEdgeCounterexample.dividing_edge_field_degree_bound : (∀ {q : ℕ}
+    (F : Fin (q + 1) → MvPolynomial (Option (Fin q)) ℂ) (r : ℕ),
+    DividingEdgeCounterexample.polyJacobianDet F ≠ 0 →
+      MvPolynomial.X none ^ r ∣ DividingEdgeCounterexample.polyJacobianDet F →
+        DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.deletedPolyJacobian F) = q →
+          have KF := DividingEdgeCounterexample.generatedSubfield F;
+          have KG :=
+            DividingEdgeCounterexample.generatedSubfield fun i => DividingEdgeCounterexample.specializeZero (F i);
+          Module.Finite (↥KF) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ) ∧
+            Module.Finite (↥KG) (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ) ∧
+              (r + 1) * Module.finrank (↥KG) (DividingEdgeCounterexample.RatFuncField (Fin q) ℂ) ≤
+                Module.finrank (↥KF) (DividingEdgeCounterexample.RatFuncField (Option (Fin q)) ℂ)) ∧
+  (∀ {q : ℕ} (F : Fin (q + 1) → MvPolynomial (Option (Fin q)) ℂ),
+      DividingEdgeCounterexample.polyJacobianDet F ≠ 0 →
+        MvPolynomial.X none ∣ DividingEdgeCounterexample.polyJacobianDet F →
+          DividingEdgeCounterexample.generatedSubfield F = ⊤ →
+            DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.deletedPolyJacobian F) < q) ∧
+    ∀ {q m : ℕ} (G : Fin m → MvPolynomial (Fin q) ℝ),
+      DividingEdgeCounterexample.genRank (DividingEdgeCounterexample.realPolyJacobian G) < q →
+        ∃ Z,
+          IsClosed Z ∧
+            MeasureTheory.volume Z = 0 ∧
+              Dense Zᶜ ∧
+                DividingEdgeCounterexample.PosOrthant (Fin q) ⊆
+                    closure (DividingEdgeCounterexample.PosOrthant (Fin q) ∩ Zᶜ) ∧
+                  ∀ x ∈ Zᶜ,
+                    {y |
+                          DividingEdgeCounterexample.realPolyMap G y =
+                            DividingEdgeCounterexample.realPolyMap G x}.Infinite ∧
+                      ¬DividingEdgeCounterexample.IsLocallyInjectiveAt (DividingEdgeCounterexample.realPolyMap G) x
+'DividingEdgeCounterexample.dividing_edge_field_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

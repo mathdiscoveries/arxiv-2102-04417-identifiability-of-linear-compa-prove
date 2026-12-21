@@ -1,0 +1,447 @@
+module
+
+public import DividingEdgeCounterexample
+
+/-!
+# Kernel Verification Manifest for `DividingEdgeCounterexample`
+
+Checks and prints axioms for all 218 public theorems and lemmas in
+`DividingEdgeCounterexample` (including all 5 compared core theorems `C1`–`C5`).
+-/
+
+#check @DividingEdgeCounterexample.continuous_mvPoly_eval
+#print axioms DividingEdgeCounterexample.continuous_mvPoly_eval
+#check @DividingEdgeCounterexample.isClosed_mvPoly_zeroSet
+#print axioms DividingEdgeCounterexample.isClosed_mvPoly_zeroSet
+#check @DividingEdgeCounterexample.volume_mvPoly_zeroSet_fin
+#print axioms DividingEdgeCounterexample.volume_mvPoly_zeroSet_fin
+#check @DividingEdgeCounterexample.volume_mvPoly_zeroSet
+#print axioms DividingEdgeCounterexample.volume_mvPoly_zeroSet
+#check @DividingEdgeCounterexample.subset_closure_inter_compl_of_volume_zero
+#print axioms DividingEdgeCounterexample.subset_closure_inter_compl_of_volume_zero
+#check @DividingEdgeCounterexample.isOpen_posOrthant
+#print axioms DividingEdgeCounterexample.isOpen_posOrthant
+#check @DividingEdgeCounterexample.mvPoly_zeroSet_properties
+#print axioms DividingEdgeCounterexample.mvPoly_zeroSet_properties
+#check @DividingEdgeCounterexample.hasStrictFDerivAt_mvPoly_eval
+#print axioms DividingEdgeCounterexample.hasStrictFDerivAt_mvPoly_eval
+#check @DividingEdgeCounterexample.matrixToCLM_apply
+#print axioms DividingEdgeCounterexample.matrixToCLM_apply
+#check @DividingEdgeCounterexample.hasStrictFDerivAt_squarePolyMap
+#print axioms DividingEdgeCounterexample.hasStrictFDerivAt_squarePolyMap
+#check @DividingEdgeCounterexample.matrixToCLE_toCLM
+#print axioms DividingEdgeCounterexample.matrixToCLE_toCLM
+#check @DividingEdgeCounterexample.isLocallyInjectiveAt_of_square_minor_ne_zero
+#print axioms DividingEdgeCounterexample.isLocallyInjectiveAt_of_square_minor_ne_zero
+#check @DividingEdgeCounterexample.exists_max_nonsingular_minor
+#print axioms DividingEdgeCounterexample.exists_max_nonsingular_minor
+#check @DividingEdgeCounterexample.realPolyMap_rank_deficient_unidentifiable
+#print axioms DividingEdgeCounterexample.realPolyMap_rank_deficient_unidentifiable
+#check @DividingEdgeCounterexample.baseSparseMat_det
+#print axioms DividingEdgeCounterexample.baseSparseMat_det
+#check @DividingEdgeCounterexample.baseSparseMat_adj_2_0
+#print axioms DividingEdgeCounterexample.baseSparseMat_adj_2_0
+#check @DividingEdgeCounterexample.baseSparseMat_adj_2_4
+#print axioms DividingEdgeCounterexample.baseSparseMat_adj_2_4
+#check @DividingEdgeCounterexample.parentEdgeRate_base_table
+#print axioms DividingEdgeCounterexample.parentEdgeRate_base_table
+#check @DividingEdgeCounterexample.charPolyMatrix_base_eq
+#print axioms DividingEdgeCounterexample.charPolyMatrix_base_eq
+#check @DividingEdgeCounterexample.denomPoly_base_eq
+#print axioms DividingEdgeCounterexample.denomPoly_base_eq
+#check @DividingEdgeCounterexample.numerPoly_U_base_eq
+#print axioms DividingEdgeCounterexample.numerPoly_U_base_eq
+#check @DividingEdgeCounterexample.numerPoly_V_base_eq
+#print axioms DividingEdgeCounterexample.numerPoly_V_base_eq
+#check @DividingEdgeCounterexample.dualEvalHom_fst_snd
+#print axioms DividingEdgeCounterexample.dualEvalHom_fst_snd
+#check @DividingEdgeCounterexample.DualInt.toDualQ_zero
+#print axioms DividingEdgeCounterexample.DualInt.toDualQ_zero
+#check @DividingEdgeCounterexample.DualInt.toDualQ_add
+#print axioms DividingEdgeCounterexample.DualInt.toDualQ_add
+#check @DividingEdgeCounterexample.DualInt.toDualQ_neg
+#print axioms DividingEdgeCounterexample.DualInt.toDualQ_neg
+#check @DividingEdgeCounterexample.DualInt.toDualQ_sub
+#print axioms DividingEdgeCounterexample.DualInt.toDualQ_sub
+#check @DividingEdgeCounterexample.DualInt.toDualQ_mul
+#print axioms DividingEdgeCounterexample.DualInt.toDualQ_mul
+#check @DividingEdgeCounterexample.Poly7.coeff_toPoly
+#print axioms DividingEdgeCounterexample.Poly7.coeff_toPoly
+#check @DividingEdgeCounterexample.Poly7.toPoly_const
+#print axioms DividingEdgeCounterexample.Poly7.toPoly_const
+#check @DividingEdgeCounterexample.Poly7.toPoly_add
+#print axioms DividingEdgeCounterexample.Poly7.toPoly_add
+#check @DividingEdgeCounterexample.Poly7.toPoly_sub
+#print axioms DividingEdgeCounterexample.Poly7.toPoly_sub
+#check @DividingEdgeCounterexample.Poly7.toPoly_scale
+#print axioms DividingEdgeCounterexample.Poly7.toPoly_scale
+#check @DividingEdgeCounterexample.Poly7.toPoly_mulLin
+#print axioms DividingEdgeCounterexample.Poly7.toPoly_mulLin
+#check @DividingEdgeCounterexample.Poly7.degLe_const
+#print axioms DividingEdgeCounterexample.Poly7.degLe_const
+#check @DividingEdgeCounterexample.Poly7.degLe_mono
+#print axioms DividingEdgeCounterexample.Poly7.degLe_mono
+#check @DividingEdgeCounterexample.Poly7.degLe_add
+#print axioms DividingEdgeCounterexample.Poly7.degLe_add
+#check @DividingEdgeCounterexample.Poly7.degLe_sub
+#print axioms DividingEdgeCounterexample.Poly7.degLe_sub
+#check @DividingEdgeCounterexample.Poly7.degLe_scale
+#print axioms DividingEdgeCounterexample.Poly7.degLe_scale
+#check @DividingEdgeCounterexample.Poly7.degLe_mulLin
+#print axioms DividingEdgeCounterexample.Poly7.degLe_mulLin
+#check @DividingEdgeCounterexample.closedBaseDComp_toPoly
+#print axioms DividingEdgeCounterexample.closedBaseDComp_toPoly
+#check @DividingEdgeCounterexample.closedBaseNUComp_toPoly
+#print axioms DividingEdgeCounterexample.closedBaseNUComp_toPoly
+#check @DividingEdgeCounterexample.closedBaseNVComp_toPoly
+#print axioms DividingEdgeCounterexample.closedBaseNVComp_toPoly
+#check @DividingEdgeCounterexample.slotEquivParam_zero_symm
+#print axioms DividingEdgeCounterexample.slotEquivParam_zero_symm
+#check @DividingEdgeCounterexample.eval_parentJacobian_basePoint
+#print axioms DividingEdgeCounterexample.eval_parentJacobian_basePoint
+#check @DividingEdgeCounterexample.dualDegLe_zero_const
+#print axioms DividingEdgeCounterexample.dualDegLe_zero_const
+#check @DividingEdgeCounterexample.dualDegLe_one_const
+#print axioms DividingEdgeCounterexample.dualDegLe_one_const
+#check @DividingEdgeCounterexample.polyDualDegLe_X
+#print axioms DividingEdgeCounterexample.polyDualDegLe_X
+#check @DividingEdgeCounterexample.polyDualDegLe_mono
+#print axioms DividingEdgeCounterexample.polyDualDegLe_mono
+#check @DividingEdgeCounterexample.polyDualDegLe_add
+#print axioms DividingEdgeCounterexample.polyDualDegLe_add
+#check @DividingEdgeCounterexample.polyDualDegLe_neg
+#print axioms DividingEdgeCounterexample.polyDualDegLe_neg
+#check @DividingEdgeCounterexample.polyDualDegLe_sub
+#print axioms DividingEdgeCounterexample.polyDualDegLe_sub
+#check @DividingEdgeCounterexample.dualDegLe_mul
+#print axioms DividingEdgeCounterexample.dualDegLe_mul
+#check @DividingEdgeCounterexample.polyDualDegLe_mul
+#print axioms DividingEdgeCounterexample.polyDualDegLe_mul
+#check @DividingEdgeCounterexample.aeval_basePolyPoint_pderiv_natDegree_le_one
+#print axioms DividingEdgeCounterexample.aeval_basePolyPoint_pderiv_natDegree_le_one
+#check @DividingEdgeCounterexample.poly_eq_linear_of_natDegree_le_one
+#print axioms DividingEdgeCounterexample.poly_eq_linear_of_natDegree_le_one
+#check @DividingEdgeCounterexample.eval_aeval_basePolyPoint
+#print axioms DividingEdgeCounterexample.eval_aeval_basePolyPoint
+#check @DividingEdgeCounterexample.det_coeff_one_of_zero_row_col
+#print axioms DividingEdgeCounterexample.det_coeff_one_of_zero_row_col
+#check @DividingEdgeCounterexample.forall_fin2_of_all
+#print axioms DividingEdgeCounterexample.forall_fin2_of_all
+#check @DividingEdgeCounterexample.baseJComp_zero_eq
+#print axioms DividingEdgeCounterexample.baseJComp_zero_eq
+#check @DividingEdgeCounterexample.baseJComp_one_eq
+#print axioms DividingEdgeCounterexample.baseJComp_one_eq
+#check @DividingEdgeCounterexample.l1_trans_upperTri
+#print axioms DividingEdgeCounterexample.l1_trans_upperTri
+#check @DividingEdgeCounterexample.u1_upperTri
+#print axioms DividingEdgeCounterexample.u1_upperTri
+#check @DividingEdgeCounterexample.l1_mul_j1_eq_u1
+#print axioms DividingEdgeCounterexample.l1_mul_j1_eq_u1
+#check @DividingEdgeCounterexample.ld_trans_upperTri
+#print axioms DividingEdgeCounterexample.ld_trans_upperTri
+#check @DividingEdgeCounterexample.ud_upperTri
+#print axioms DividingEdgeCounterexample.ud_upperTri
+#check @DividingEdgeCounterexample.ld_mul_jd_eq_ud
+#print axioms DividingEdgeCounterexample.ld_mul_jd_eq_ud
+#check @DividingEdgeCounterexample.j0_mul_vRight
+#print axioms DividingEdgeCounterexample.j0_mul_vRight
+#check @DividingEdgeCounterexample.wLeft_mul_j0
+#print axioms DividingEdgeCounterexample.wLeft_mul_j0
+#check @DividingEdgeCounterexample.bilin_cert_eq
+#print axioms DividingEdgeCounterexample.bilin_cert_eq
+#check @DividingEdgeCounterexample.det_j1Mat
+#print axioms DividingEdgeCounterexample.det_j1Mat
+#check @DividingEdgeCounterexample.det_jdMat
+#print axioms DividingEdgeCounterexample.det_jdMat
+#check @DividingEdgeCounterexample.det_j0Mat
+#print axioms DividingEdgeCounterexample.det_j0Mat
+#check @DividingEdgeCounterexample.eval_deletedJacobian_base
+#print axioms DividingEdgeCounterexample.eval_deletedJacobian_base
+#check @DividingEdgeCounterexample.map_parentJacobianDet_base
+#print axioms DividingEdgeCounterexample.map_parentJacobianDet_base
+#check @DividingEdgeCounterexample.base_det_cast
+#print axioms DividingEdgeCounterexample.base_det_cast
+#check @DividingEdgeCounterexample.base_eval_integer
+#print axioms DividingEdgeCounterexample.base_eval_integer
+#check @DividingEdgeCounterexample.base_interpolate
+#print axioms DividingEdgeCounterexample.base_interpolate
+#check @DividingEdgeCounterexample.base_map_poly
+#print axioms DividingEdgeCounterexample.base_map_poly
+#check @DividingEdgeCounterexample.base_deleted_eval
+#print axioms DividingEdgeCounterexample.base_deleted_eval
+#check @DividingEdgeCounterexample.base_slope_identity
+#print axioms DividingEdgeCounterexample.base_slope_identity
+#check @DividingEdgeCounterexample.base_parent_at_one
+#print axioms DividingEdgeCounterexample.base_parent_at_one
+#check @DividingEdgeCounterexample.base_parent_at_zero
+#print axioms DividingEdgeCounterexample.base_parent_at_zero
+#check @DividingEdgeCounterexample.base_affine_slope
+#print axioms DividingEdgeCounterexample.base_affine_slope
+#check @DividingEdgeCounterexample.base_parent_slope
+#print axioms DividingEdgeCounterexample.base_parent_slope
+#check @DividingEdgeCounterexample.base_minor_at_zero
+#print axioms DividingEdgeCounterexample.base_minor_at_zero
+#check @DividingEdgeCounterexample.base_n6_exact_certificates
+#print axioms DividingEdgeCounterexample.base_n6_exact_certificates
+#check @DividingEdgeCounterexample.liftBase_ne_extraVertex
+#print axioms DividingEdgeCounterexample.liftBase_ne_extraVertex
+#check @DividingEdgeCounterexample.liftBase_injective
+#print axioms DividingEdgeCounterexample.liftBase_injective
+#check @DividingEdgeCounterexample.extraVertex_injective
+#print axioms DividingEdgeCounterexample.extraVertex_injective
+#check @DividingEdgeCounterexample.retVertex_ne_1
+#print axioms DividingEdgeCounterexample.retVertex_ne_1
+#check @DividingEdgeCounterexample.retVertex_ne_2
+#print axioms DividingEdgeCounterexample.retVertex_ne_2
+#check @DividingEdgeCounterexample.retVertex_ne_5
+#print axioms DividingEdgeCounterexample.retVertex_ne_5
+#check @DividingEdgeCounterexample.baseSurvivingEdge_ne
+#print axioms DividingEdgeCounterexample.baseSurvivingEdge_ne
+#check @DividingEdgeCounterexample.baseSurvivingEdge_injective
+#print axioms DividingEdgeCounterexample.baseSurvivingEdge_injective
+#check @DividingEdgeCounterexample.baseSurvivingEdge_ne_0_5
+#print axioms DividingEdgeCounterexample.baseSurvivingEdge_ne_0_5
+#check @DividingEdgeCounterexample.map_parentEdgeRate
+#print axioms DividingEdgeCounterexample.map_parentEdgeRate
+#check @DividingEdgeCounterexample.map_parentLeakRate
+#print axioms DividingEdgeCounterexample.map_parentLeakRate
+#check @DividingEdgeCounterexample.map_parentMatrix
+#print axioms DividingEdgeCounterexample.map_parentMatrix
+#check @DividingEdgeCounterexample.map_extendDeletedRates
+#print axioms DividingEdgeCounterexample.map_extendDeletedRates
+#check @DividingEdgeCounterexample.map_deletedMatrix
+#print axioms DividingEdgeCounterexample.map_deletedMatrix
+#check @DividingEdgeCounterexample.deletedEdges_subset_parentEdges
+#print axioms DividingEdgeCounterexample.deletedEdges_subset_parentEdges
+#check @DividingEdgeCounterexample.mem_deletedEdges_base
+#print axioms DividingEdgeCounterexample.mem_deletedEdges_base
+#check @DividingEdgeCounterexample.mem_deletedEdges_src1
+#print axioms DividingEdgeCounterexample.mem_deletedEdges_src1
+#check @DividingEdgeCounterexample.mem_deletedEdges_src2
+#print axioms DividingEdgeCounterexample.mem_deletedEdges_src2
+#check @DividingEdgeCounterexample.mem_deletedEdges_ret
+#print axioms DividingEdgeCounterexample.mem_deletedEdges_ret
+#check @DividingEdgeCounterexample.isLoopless_deletedEdges
+#print axioms DividingEdgeCounterexample.isLoopless_deletedEdges
+#check @DividingEdgeCounterexample.isLoopless_parentEdges
+#print axioms DividingEdgeCounterexample.isLoopless_parentEdges
+#check @DividingEdgeCounterexample.reach_O_deleted
+#print axioms DividingEdgeCounterexample.reach_O_deleted
+#check @DividingEdgeCounterexample.O_reach_deleted
+#print axioms DividingEdgeCounterexample.O_reach_deleted
+#check @DividingEdgeCounterexample.isStronglyConnected_deletedEdges
+#print axioms DividingEdgeCounterexample.isStronglyConnected_deletedEdges
+#check @DividingEdgeCounterexample.isStronglyConnected_parentEdges
+#print axioms DividingEdgeCounterexample.isStronglyConnected_parentEdges
+#check @DividingEdgeCounterexample.charPolyMatrix_eq_charmatrix
+#print axioms DividingEdgeCounterexample.charPolyMatrix_eq_charmatrix
+#check @DividingEdgeCounterexample.denomPoly_monic
+#print axioms DividingEdgeCounterexample.denomPoly_monic
+#check @DividingEdgeCounterexample.denomPoly_natDegree
+#print axioms DividingEdgeCounterexample.denomPoly_natDegree
+#check @DividingEdgeCounterexample.numerPoly_coeff_eq_zero_of_row_only
+#print axioms DividingEdgeCounterexample.numerPoly_coeff_eq_zero_of_row_only
+#check @DividingEdgeCounterexample.parentMatrix_row_O_only_B
+#print axioms DividingEdgeCounterexample.parentMatrix_row_O_only_B
+#check @DividingEdgeCounterexample.strong_connectivity_and_polynomial_degrees
+#print axioms DividingEdgeCounterexample.strong_connectivity_and_polynomial_degrees
+#check @DividingEdgeCounterexample.X_t_dvd_iff_evalZeroT_eq_zero
+#print axioms DividingEdgeCounterexample.X_t_dvd_iff_evalZeroT_eq_zero
+#check @DividingEdgeCounterexample.dualDirHom_fst_snd
+#print axioms DividingEdgeCounterexample.dualDirHom_fst_snd
+#check @DividingEdgeCounterexample.commutator_dual_stationary
+#print axioms DividingEdgeCounterexample.commutator_dual_stationary
+#check @DividingEdgeCounterexample.treeLambda_injective
+#print axioms DividingEdgeCounterexample.treeLambda_injective
+#check @DividingEdgeCounterexample.treeEigMat_O_ne_zero
+#print axioms DividingEdgeCounterexample.treeEigMat_O_ne_zero
+#check @DividingEdgeCounterexample.treeSpec_edgeRate
+#print axioms DividingEdgeCounterexample.treeSpec_edgeRate
+#check @DividingEdgeCounterexample.deletedMatrix_treeSpec
+#print axioms DividingEdgeCounterexample.deletedMatrix_treeSpec
+#check @DividingEdgeCounterexample.treeEigMat_mul_eq
+#print axioms DividingEdgeCounterexample.treeEigMat_mul_eq
+#check @DividingEdgeCounterexample.map_obsMatrix
+#print axioms DividingEdgeCounterexample.map_obsMatrix
+#check @DividingEdgeCounterexample.obsMatrix_det_ne_zero
+#print axioms DividingEdgeCounterexample.obsMatrix_det_ne_zero
+#check @DividingEdgeCounterexample.commutator_eq_zero_imp_zero
+#print axioms DividingEdgeCounterexample.commutator_eq_zero_imp_zero
+#check @DividingEdgeCounterexample.bullet1_submatrix_det_ne_zero
+#print axioms DividingEdgeCounterexample.bullet1_submatrix_det_ne_zero
+#check @DividingEdgeCounterexample.deletedMatrix_col_sum
+#print axioms DividingEdgeCounterexample.deletedMatrix_col_sum
+#check @DividingEdgeCounterexample.parentEdgeRate_base_to_base
+#print axioms DividingEdgeCounterexample.parentEdgeRate_base_to_base
+#check @DividingEdgeCounterexample.col_sum_O_follows
+#print axioms DividingEdgeCounterexample.col_sum_O_follows
+#check @DividingEdgeCounterexample.card_parentEdges
+#print axioms DividingEdgeCounterexample.card_parentEdges
+#check @DividingEdgeCounterexample.parentMatrix_recoverParentRates
+#print axioms DividingEdgeCounterexample.parentMatrix_recoverParentRates
+#check @DividingEdgeCounterexample.t_divides_parent_jacobian_det
+#print axioms DividingEdgeCounterexample.t_divides_parent_jacobian_det
+#check @DividingEdgeCounterexample.baseDeletedM1_det
+#print axioms DividingEdgeCounterexample.baseDeletedM1_det
+#check @DividingEdgeCounterexample.baseDeletedM1_mul_adj
+#print axioms DividingEdgeCounterexample.baseDeletedM1_mul_adj
+#check @DividingEdgeCounterexample.baseDeletedM1_adjugate_eq
+#print axioms DividingEdgeCounterexample.baseDeletedM1_adjugate_eq
+#check @DividingEdgeCounterexample.baseDeletedM1Adj_O_ret_ne_zero
+#print axioms DividingEdgeCounterexample.baseDeletedM1Adj_O_ret_ne_zero
+#check @DividingEdgeCounterexample.baseDeletedM1Adj_valid_minor_ne_zero
+#print axioms DividingEdgeCounterexample.baseDeletedM1Adj_valid_minor_ne_zero
+#check @DividingEdgeCounterexample.baseDeletedM1_eq_charPoly_eval
+#print axioms DividingEdgeCounterexample.baseDeletedM1_eq_charPoly_eval
+#check @DividingEdgeCounterexample.det_blockUpper_last
+#print axioms DividingEdgeCounterexample.det_blockUpper_last
+#check @DividingEdgeCounterexample.adjugate_blockUpper_last_castSucc_castSucc
+#print axioms DividingEdgeCounterexample.adjugate_blockUpper_last_castSucc_castSucc
+#check @DividingEdgeCounterexample.adjugate_blockUpper_last_last_castSucc
+#print axioms DividingEdgeCounterexample.adjugate_blockUpper_last_last_castSucc
+#check @DividingEdgeCounterexample.adjugate_blockUpper_last_castSucc_last
+#print axioms DividingEdgeCounterexample.adjugate_blockUpper_last_castSucc_last
+#check @DividingEdgeCounterexample.adjugate_blockUpper_last_last_last
+#print axioms DividingEdgeCounterexample.adjugate_blockUpper_last_last_last
+#check @DividingEdgeCounterexample.charPolyMatrix_baseOnly_eval_neg_one
+#print axioms DividingEdgeCounterexample.charPolyMatrix_baseOnly_eval_neg_one
+#check @DividingEdgeCounterexample.synthDivMat_det
+#print axioms DividingEdgeCounterexample.synthDivMat_det
+#check @DividingEdgeCounterexample.poly_eval_eq_sum_fin
+#print axioms DividingEdgeCounterexample.poly_eval_eq_sum_fin
+#check @DividingEdgeCounterexample.synthDivMat_mulVec_last
+#print axioms DividingEdgeCounterexample.synthDivMat_mulVec_last
+#check @DividingEdgeCounterexample.synthDivMat_mulVec_castSucc_mul
+#print axioms DividingEdgeCounterexample.synthDivMat_mulVec_castSucc_mul
+#check @DividingEdgeCounterexample.synthDivMat_mulVec_last_mul
+#print axioms DividingEdgeCounterexample.synthDivMat_mulVec_last_mul
+#check @DividingEdgeCounterexample.dual_adjugate_snd_identity
+#print axioms DividingEdgeCounterexample.dual_adjugate_snd_identity
+#check @DividingEdgeCounterexample.det_quotient_3x3
+#print axioms DividingEdgeCounterexample.det_quotient_3x3
+#check @DividingEdgeCounterexample.rowTransform_det_isUnit
+#print axioms DividingEdgeCounterexample.rowTransform_det_isUnit
+#check @DividingEdgeCounterexample.pderivDualHom_fst_snd
+#print axioms DividingEdgeCounterexample.pderivDualHom_fst_snd
+#check @DividingEdgeCounterexample.parentCoeff_pderiv_high_zero
+#print axioms DividingEdgeCounterexample.parentCoeff_pderiv_high_zero
+#check @DividingEdgeCounterexample.sndPoly_coeff
+#print axioms DividingEdgeCounterexample.sndPoly_coeff
+#check @DividingEdgeCounterexample.sndPoly_eval
+#print axioms DividingEdgeCounterexample.sndPoly_eval
+#check @DividingEdgeCounterexample.parentMatrix_succ_zeroAB
+#print axioms DividingEdgeCounterexample.parentMatrix_succ_zeroAB
+#check @DividingEdgeCounterexample.parentMatrix_succ_rank1_dual
+#print axioms DividingEdgeCounterexample.parentMatrix_succ_rank1_dual
+#check @DividingEdgeCounterexample.inductive_block_factorization
+#print axioms DividingEdgeCounterexample.inductive_block_factorization
+#check @DividingEdgeCounterexample.deletedJacobian_eq_evalZeroT_parentJacobian
+#print axioms DividingEdgeCounterexample.deletedJacobian_eq_evalZeroT_parentJacobian
+#check @DividingEdgeCounterexample.algebraic_induction_all_k
+#print axioms DividingEdgeCounterexample.algebraic_induction_all_k
+#check @DividingEdgeCounterexample.counterexample_family_all_n_ge_6
+#print axioms DividingEdgeCounterexample.counterexample_family_all_n_ge_6
+#check @DividingEdgeCounterexample.pderiv_aeval_eq_sum
+#print axioms DividingEdgeCounterexample.pderiv_aeval_eq_sum
+#check @DividingEdgeCounterexample.pderiv_eq_zero_imp_totalDegree_zero
+#print axioms DividingEdgeCounterexample.pderiv_eq_zero_imp_totalDegree_zero
+#check @DividingEdgeCounterexample.pderiv_totalDegree_lt
+#print axioms DividingEdgeCounterexample.pderiv_totalDegree_lt
+#check @DividingEdgeCounterexample.algIndependent_of_jacobian_det_ne_zero
+#print axioms DividingEdgeCounterexample.algIndependent_of_jacobian_det_ne_zero
+#check @DividingEdgeCounterexample.exists_nonzero_poly_relation
+#print axioms DividingEdgeCounterexample.exists_nonzero_poly_relation
+#check @DividingEdgeCounterexample.isAlgebraic_over_generatedSubfield
+#print axioms DividingEdgeCounterexample.isAlgebraic_over_generatedSubfield
+#check @DividingEdgeCounterexample.finite_ratFunc_over_generatedSubfield
+#print axioms DividingEdgeCounterexample.finite_ratFunc_over_generatedSubfield
+#check @DividingEdgeCounterexample.toPolyT_injective
+#print axioms DividingEdgeCounterexample.toPolyT_injective
+#check @DividingEdgeCounterexample.toPolyT_X_none
+#print axioms DividingEdgeCounterexample.toPolyT_X_none
+#check @DividingEdgeCounterexample.toPolyT_X_some
+#print axioms DividingEdgeCounterexample.toPolyT_X_some
+#check @DividingEdgeCounterexample.specializeZero_add
+#print axioms DividingEdgeCounterexample.specializeZero_add
+#check @DividingEdgeCounterexample.specializeZero_mul
+#print axioms DividingEdgeCounterexample.specializeZero_mul
+#check @DividingEdgeCounterexample.specializeZero_pow
+#print axioms DividingEdgeCounterexample.specializeZero_pow
+#check @DividingEdgeCounterexample.toPolyT_coeff_zero
+#print axioms DividingEdgeCounterexample.toPolyT_coeff_zero
+#check @DividingEdgeCounterexample.ordPoly_one
+#print axioms DividingEdgeCounterexample.ordPoly_one
+#check @DividingEdgeCounterexample.ordPoly_neg_one
+#print axioms DividingEdgeCounterexample.ordPoly_neg_one
+#check @DividingEdgeCounterexample.pow_X_dvd_iff_le_ordPoly
+#print axioms DividingEdgeCounterexample.pow_X_dvd_iff_le_ordPoly
+#check @DividingEdgeCounterexample.ordPoly_mul
+#print axioms DividingEdgeCounterexample.ordPoly_mul
+#check @DividingEdgeCounterexample.ordPoly_eq_zero_iff
+#print axioms DividingEdgeCounterexample.ordPoly_eq_zero_iff
+#check @DividingEdgeCounterexample.ordPoly_add_ge_min
+#print axioms DividingEdgeCounterexample.ordPoly_add_ge_min
+#check @DividingEdgeCounterexample.ordPoly_add_eq_of_lt
+#print axioms DividingEdgeCounterexample.ordPoly_add_eq_of_lt
+#check @DividingEdgeCounterexample.divXPow_coeff
+#print axioms DividingEdgeCounterexample.divXPow_coeff
+#check @DividingEdgeCounterexample.X_pow_mul_divXPow
+#print axioms DividingEdgeCounterexample.X_pow_mul_divXPow
+#check @DividingEdgeCounterexample.ordT_div
+#print axioms DividingEdgeCounterexample.ordT_div
+#check @DividingEdgeCounterexample.ordT_algebraMap
+#print axioms DividingEdgeCounterexample.ordT_algebraMap
+#check @DividingEdgeCounterexample.ordT_mul
+#print axioms DividingEdgeCounterexample.ordT_mul
+#check @DividingEdgeCounterexample.ordT_inv
+#print axioms DividingEdgeCounterexample.ordT_inv
+#check @DividingEdgeCounterexample.ordT_zpow
+#print axioms DividingEdgeCounterexample.ordT_zpow
+#check @DividingEdgeCounterexample.ordT_add_ge_min
+#print axioms DividingEdgeCounterexample.ordT_add_ge_min
+#check @DividingEdgeCounterexample.ordT_add_eq_of_lt
+#print axioms DividingEdgeCounterexample.ordT_add_eq_of_lt
+#check @DividingEdgeCounterexample.eval0_div
+#print axioms DividingEdgeCounterexample.eval0_div
+#check @DividingEdgeCounterexample.eval0_algebraMap
+#print axioms DividingEdgeCounterexample.eval0_algebraMap
+#check @DividingEdgeCounterexample.eval0_eq_zero_iff
+#print axioms DividingEdgeCounterexample.eval0_eq_zero_iff
+#check @DividingEdgeCounterexample.eval0_add
+#print axioms DividingEdgeCounterexample.eval0_add
+#check @DividingEdgeCounterexample.eval0_mul
+#print axioms DividingEdgeCounterexample.eval0_mul
+#check @DividingEdgeCounterexample.eval0_sum
+#print axioms DividingEdgeCounterexample.eval0_sum
+#check @DividingEdgeCounterexample.pderivKxt_div
+#print axioms DividingEdgeCounterexample.pderivKxt_div
+#check @DividingEdgeCounterexample.pderivKxt_algebraMap
+#print axioms DividingEdgeCounterexample.pderivKxt_algebraMap
+#check @DividingEdgeCounterexample.pderivKxt_add
+#print axioms DividingEdgeCounterexample.pderivKxt_add
+#check @DividingEdgeCounterexample.pderivKxt_mul
+#print axioms DividingEdgeCounterexample.pderivKxt_mul
+#check @DividingEdgeCounterexample.pderivKxt_div_rule
+#print axioms DividingEdgeCounterexample.pderivKxt_div_rule
+#check @DividingEdgeCounterexample.pderivKxt_C
+#print axioms DividingEdgeCounterexample.pderivKxt_C
+#check @DividingEdgeCounterexample.pderivKxt_pow
+#print axioms DividingEdgeCounterexample.pderivKxt_pow
+#check @DividingEdgeCounterexample.pderivKxt_sum
+#print axioms DividingEdgeCounterexample.pderivKxt_sum
+#check @DividingEdgeCounterexample.toPolyT_pderiv_some_coeff
+#print axioms DividingEdgeCounterexample.toPolyT_pderiv_some_coeff
+#check @DividingEdgeCounterexample.toPolyT_pderiv_none
+#print axioms DividingEdgeCounterexample.toPolyT_pderiv_none
+#check @DividingEdgeCounterexample.ordT_pderiv_some_ge_clean
+#print axioms DividingEdgeCounterexample.ordT_pderiv_some_ge_clean
+#check @DividingEdgeCounterexample.ordT_pderiv_none_of_pos
+#print axioms DividingEdgeCounterexample.ordT_pderiv_none_of_pos
+#check @DividingEdgeCounterexample.embX_algebraMap
+#print axioms DividingEdgeCounterexample.embX_algebraMap
+#check @DividingEdgeCounterexample.embX_ordT
+#print axioms DividingEdgeCounterexample.embX_ordT
+#check @DividingEdgeCounterexample.field_degree_bound_core
+#print axioms DividingEdgeCounterexample.field_degree_bound_core
+#check @DividingEdgeCounterexample.dividing_edge_field_degree_bound
+#print axioms DividingEdgeCounterexample.dividing_edge_field_degree_bound

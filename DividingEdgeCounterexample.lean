@@ -1,0 +1,8 @@
+module
+
+public import DividingEdgeCounterexample.Defs
+public import DividingEdgeCounterexample.RealGeneric
+public import DividingEdgeCounterexample.BaseCert
+public import DividingEdgeCounterexample.CommutatorDiv
+public import DividingEdgeCounterexample.AttachmentInd
+public import DividingEdgeCounterexample.DegreeBound

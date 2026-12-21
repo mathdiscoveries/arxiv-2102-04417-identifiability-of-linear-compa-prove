@@ -1,0 +1,73 @@
+{
+  "title": "Counterexamples to the Dividing-Edge Conjecture for Linear Compartmental Models (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Unconditional pure-kernel Lean 4 (v4.35.0, targeted Mathlib imports) formalization refuting Conjecture 2.20 of Chan, Johnston, Shiu, Sobieska, and Spinner (arXiv:2102.04417v2, p. 8) for every number of compartments n >= 6 and proving the complex field-degree sufficient condition [C(x, t) : C(F)] >= (r + 1)[C(x) : C(G)] together with infinite fibers and failure of local injectivity for rank-deficient real polynomial maps. All 5 compared theorems are proved with zero sorry outside Challenge.lean stubs, zero native_decide, zero external hypotheses, and Lean's standard three axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2102-04417-identifiability-of-linear-compa-prove",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "formalization",
+    "linear compartmental models",
+    "structural identifiability",
+    "singular locus",
+    "dividing edge",
+    "field extension degree"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-2102-04417-identifiability-of-linear-compa-prove",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2102.04417",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1709.10013",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2406.16132",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2507.04496",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2412.05283",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.1137/18m1204826",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.48550/arxiv.1709.10013",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1137/25m1728636",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.aam.2021.102268",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}
