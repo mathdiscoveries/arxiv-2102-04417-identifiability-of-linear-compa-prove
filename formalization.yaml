@@ -31,7 +31,7 @@ sources:
     authors:
       - "Tyler B. Hughes"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/arxiv-2102-04417-identifiability-of-linear-compa-prove"
+    location: "https://doi.org/10.5281/zenodo.25515162"
     relationship: other
     author_endorsement: participated
     note: >-
@@ -41,6 +41,8 @@ sources:
       the second theorem gives the field-degree bound [C(x, t) : C(F)] >= (r + 1)[C(x) : C(G)]
       with real rank-deficient unidentifiability. AI systems generated and
       checked this work. No human mathematician has yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/arxiv-2102-04417-identifiability-of-linear-compa-prove.
+    id: "https://doi.org/10.5281/zenodo.25515162"
   - title: "Identifiability of Linear Compartmental Models: The Impact of Removing Leaks and Edges"
     authors:
       - "Patrick Chan"
