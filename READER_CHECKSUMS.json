@@ -4,9 +4,9 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "207a2b5ea1e5d9c930bf7f022ac9008aade9a3fd293370f7119d2f6df0f5f19c",
+      "source_sha256": "6448391d6e59f463a9fc635660f594b1f5d22eb9a63d11899e93a88fa475b67a",
       "source_lines": 68,
-      "reader_sha256": "12764e16ed238014efcc8f83ce781054e27a48b8889aef8fd865232be4d5b19b",
+      "reader_sha256": "102dfaf4b2debfea609ea17b48621d809c08f088de4fe0d01ba7a6d4636d3ff7",
       "reader_lines": 73,
       "summary": "standalone reader metadata export"
     },
@@ -20,18 +20,18 @@
     },
     {
       "path": "DividingEdgeCounterexample/fidelity.json",
-      "source_sha256": "41f02ed2ff38cf239286dfdd9204b3883805bbd46818697e5fc4fe46ac562397",
+      "source_sha256": "ed6de075bbf164a44b61b0894b486ff5592631043ee761fb9da42fee86a1d1b6",
       "source_lines": 550,
-      "reader_sha256": "c5bd47288ce1c4ebca276adb92c079c2bb70a93086a2af4c1ebd73cd2ba937c7",
+      "reader_sha256": "9b53965ddd67577c1c59b7613f21ef1812ac1f315635a6cdb4c48f13f33813cc",
       "reader_lines": 525,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "DividingEdgeCounterexample/receipt.json",
-      "source_sha256": "8accb6181553ebcc6389bdc2f60ba7161640d1170e81ad687a70fed171dad096",
-      "source_lines": 3989,
-      "reader_sha256": "d2307a26a00bbaab316e96c659c0395c37f822f1fd82e874e8abe5a26d94c3bf",
-      "reader_lines": 3498,
+      "source_sha256": "c58e07a16425d70e9623fb772c74c4126b589814cd37fc3d0659ca219404a6ab",
+      "source_lines": 3992,
+      "reader_sha256": "f3f01dceb549d01ebf93df49784cfc405a0b56019bab30041737bb95b4529124",
+      "reader_lines": 3499,
       "summary": "standalone reader metadata export"
     },
     {

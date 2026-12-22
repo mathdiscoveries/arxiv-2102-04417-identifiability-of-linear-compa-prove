@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "DividingEdgeCounterexample/Verify.lean",
-  "declarations_verified": 218,
-  "axioms_stdout_sha256": "0cec3328377e59bd5194d4d0b6ce874b71e9b3871831a5ea8987f6031f6c23e6",
+  "print_axioms_statements": 218,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -78,6 +77,1063 @@
     },
     "errors": []
   },
+  "target": "DividingEdgeCounterexample",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "DividingEdgeCounterexample/Sanity.lean",
+  "source_files": 9,
+  "sources_sha256": "c77c4fa7f4abc470d73e8adcd1d75cf80369b008ca534fb7ab63ed88e62a562b",
+  "per_file_sha256": {
+    "DividingEdgeCounterexample.lean": "6ac6a25f603a042a71bb95d9c55d33bbbd3dea0eed60d854fb25d083ff52aa2b",
+    "DividingEdgeCounterexample/AttachmentInd.lean": "65c080520f469db48a2b3cf8a6f3d46e9bd903b08b206f0f0a0877e7b20f7194",
+    "DividingEdgeCounterexample/BaseCert.lean": "ed2cab3d17ac6a370218980e213f298d972bd288c8f5a27902145f18564d5f8c",
+    "DividingEdgeCounterexample/CommutatorDiv.lean": "d19557813513933a42f64dec150eb6313ff2c7237d9ba6bad512a1a18472372b",
+    "DividingEdgeCounterexample/Defs.lean": "4ce12b768bcf4120b5d81f821e6a3944d9be6c2ba56dedc66207e310edcca91b",
+    "DividingEdgeCounterexample/DegreeBound.lean": "e478c43648e57a5bec91f11d534d32faa51ca804c8eeaec3dd270fb1f834a817",
+    "DividingEdgeCounterexample/RealGeneric.lean": "7de59b1d68c9716cf2b899bd6951938120806a808110ecae31c8a575931a357d",
+    "DividingEdgeCounterexample/Sanity.lean": "e5d0179c512625166122f1108e7530ba41c007caf7085909cebccc32adda7480",
+    "DividingEdgeCounterexample/Verify.lean": "0af6ca5f8843a87342dcef8046fc8d586ed66a26d99ac9c0766d80b655c13025"
+  },
+  "inputs_sha256": {
+    "DividingEdgeCounterexample/Verify.lean": "0af6ca5f8843a87342dcef8046fc8d586ed66a26d99ac9c0766d80b655c13025",
+    "DividingEdgeCounterexample.lean": "6ac6a25f603a042a71bb95d9c55d33bbbd3dea0eed60d854fb25d083ff52aa2b",
+    "DividingEdgeCounterexample/AttachmentInd.lean": "65c080520f469db48a2b3cf8a6f3d46e9bd903b08b206f0f0a0877e7b20f7194",
+    "DividingEdgeCounterexample/BaseCert.lean": "ed2cab3d17ac6a370218980e213f298d972bd288c8f5a27902145f18564d5f8c",
+    "DividingEdgeCounterexample/CommutatorDiv.lean": "d19557813513933a42f64dec150eb6313ff2c7237d9ba6bad512a1a18472372b",
+    "DividingEdgeCounterexample/Defs.lean": "4ce12b768bcf4120b5d81f821e6a3944d9be6c2ba56dedc66207e310edcca91b",
+    "DividingEdgeCounterexample/DegreeBound.lean": "e478c43648e57a5bec91f11d534d32faa51ca804c8eeaec3dd270fb1f834a817",
+    "DividingEdgeCounterexample/RealGeneric.lean": "7de59b1d68c9716cf2b899bd6951938120806a808110ecae31c8a575931a357d",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "a233c8493912f8d967a7c7bc86ac425d6b35f575dfcd200d398c8cfb622004a8"
+  },
+  "per_file_code_signatures": {
+    "DividingEdgeCounterexample.lean": {
+      "code_sha256": "e1614b3a41185b348f9a5908ca7144c79e2025bf8116d6171e9c6420070a8d85",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DividingEdgeCounterexample/AttachmentInd.lean": {
+      "code_sha256": "b3443a67c2247541d7e81307fc2533cbb42469b38eab400f4a0185a4678fe5fc",
+      "code_lines": 2912,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "mod_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          448,
+          false,
+          "mod_doc"
+        ],
+        [
+          448,
+          false,
+          "decl_doc"
+        ],
+        [
+          564,
+          false,
+          "mod_doc"
+        ],
+        [
+          564,
+          false,
+          "decl_doc"
+        ],
+        [
+          608,
+          false,
+          "decl_doc"
+        ],
+        [
+          617,
+          false,
+          "mod_doc"
+        ],
+        [
+          617,
+          false,
+          "decl_doc"
+        ],
+        [
+          635,
+          false,
+          "decl_doc"
+        ],
+        [
+          653,
+          false,
+          "decl_doc"
+        ],
+        [
+          685,
+          false,
+          "decl_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ],
+        [
+          731,
+          false,
+          "decl_doc"
+        ],
+        [
+          738,
+          false,
+          "decl_doc"
+        ],
+        [
+          764,
+          false,
+          "decl_doc"
+        ],
+        [
+          811,
+          false,
+          "decl_doc"
+        ],
+        [
+          840,
+          false,
+          "decl_doc"
+        ],
+        [
+          1068,
+          false,
+          "decl_doc"
+        ],
+        [
+          1254,
+          false,
+          "decl_doc"
+        ],
+        [
+          2010,
+          false,
+          "mod_doc"
+        ],
+        [
+          2010,
+          false,
+          "decl_doc"
+        ],
+        [
+          2080,
+          false,
+          "decl_doc"
+        ],
+        [
+          2712,
+          false,
+          "mod_doc"
+        ],
+        [
+          2712,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DividingEdgeCounterexample/BaseCert.lean": {
+      "code_sha256": "829be0b125deefd9e938bc66862be03fb6c540540f9985f47ca76c4465122565",
+      "code_lines": 1668,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          410,
+          false,
+          "mod_doc"
+        ],
+        [
+          410,
+          false,
+          "decl_doc"
+        ],
+        [
+          437,
+          false,
+          "decl_doc"
+        ],
+        [
+          451,
+          false,
+          "decl_doc"
+        ],
+        [
+          468,
+          false,
+          "decl_doc"
+        ],
+        [
+          538,
+          false,
+          "decl_doc"
+        ],
+        [
+          574,
+          false,
+          "decl_doc"
+        ],
+        [
+          605,
+          false,
+          "decl_doc"
+        ],
+        [
+          615,
+          false,
+          "decl_doc"
+        ],
+        [
+          732,
+          false,
+          "decl_doc"
+        ],
+        [
+          734,
+          false,
+          "decl_doc"
+        ],
+        [
+          812,
+          false,
+          "mod_doc"
+        ],
+        [
+          812,
+          false,
+          "decl_doc"
+        ],
+        [
+          814,
+          false,
+          "decl_doc"
+        ],
+        [
+          1038,
+          false,
+          "mod_doc"
+        ],
+        [
+          1086,
+          false,
+          "mod_doc"
+        ],
+        [
+          1196,
+          false,
+          "decl_doc"
+        ],
+        [
+          1303,
+          false,
+          "decl_doc"
+        ],
+        [
+          1404,
+          false,
+          "mod_doc"
+        ],
+        [
+          1658,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DividingEdgeCounterexample/CommutatorDiv.lean": {
+      "code_sha256": "4741db333d7815747482aaeb550381a55b2aba885505417ff3ec357e793e8030",
+      "code_lines": 2683,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          174,
+          false,
+          "mod_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "mod_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          452,
+          false,
+          "decl_doc"
+        ],
+        [
+          594,
+          false,
+          "mod_doc"
+        ],
+        [
+          594,
+          false,
+          "decl_doc"
+        ],
+        [
+          597,
+          false,
+          "decl_doc"
+        ],
+        [
+          606,
+          false,
+          "decl_doc"
+        ],
+        [
+          651,
+          false,
+          "decl_doc"
+        ],
+        [
+          1271,
+          false,
+          "mod_doc"
+        ],
+        [
+          1271,
+          false,
+          "decl_doc"
+        ],
+        [
+          1278,
+          false,
+          "decl_doc"
+        ],
+        [
+          1587,
+          false,
+          "decl_doc"
+        ],
+        [
+          2063,
+          false,
+          "mod_doc"
+        ],
+        [
+          2122,
+          false,
+          "decl_doc"
+        ],
+        [
+          2337,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DividingEdgeCounterexample/Defs.lean": {
+      "code_sha256": "da1347a8fccd536d2e15a3619cef0e07cff2665f9fce9e2fa768f0ce51d4dd5a",
+      "code_lines": 239,
+      "doc_slots": [
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "mod_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "mod_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "mod_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          234,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DividingEdgeCounterexample/DegreeBound.lean": {
+      "code_sha256": "ea19a175e6bbef01291441f87dc5ec55e3127cffa2cfbfb21ddf25f5ca2b0149",
+      "code_lines": 2571,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ],
+        [
+          342,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "mod_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ],
+        [
+          412,
+          false,
+          "decl_doc"
+        ],
+        [
+          483,
+          false,
+          "decl_doc"
+        ],
+        [
+          504,
+          false,
+          "decl_doc"
+        ],
+        [
+          647,
+          false,
+          "decl_doc"
+        ],
+        [
+          911,
+          false,
+          "decl_doc"
+        ],
+        [
+          1018,
+          false,
+          "decl_doc"
+        ],
+        [
+          1109,
+          false,
+          "decl_doc"
+        ],
+        [
+          1225,
+          false,
+          "mod_doc"
+        ],
+        [
+          1225,
+          false,
+          "decl_doc"
+        ],
+        [
+          1270,
+          false,
+          "decl_doc"
+        ],
+        [
+          2512,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DividingEdgeCounterexample/RealGeneric.lean": {
+      "code_sha256": "3a3e8e5ebe3049f4708c4482d18eeac98e622c509a478d348d38275f3d554500",
+      "code_lines": 815,
+      "doc_slots": [
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          171,
+          false,
+          "mod_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "mod_doc"
+        ],
+        [
+          292,
+          false,
+          "mod_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DividingEdgeCounterexample/Sanity.lean": {
+      "code_sha256": "45ccfc19cf2b7730fdd930f72bd4a16668212d24f1c2d00e9ea1110c761d5062",
+      "code_lines": 576,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          478,
+          false,
+          "mod_doc"
+        ],
+        [
+          512,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DividingEdgeCounterexample/Verify.lean": {
+      "code_sha256": "9ab7750733c44457e49dc2cac00c51caaeb0912991b5effb59877f0020a18400",
+      "code_lines": 438,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "a233c8493912f8d967a7c7bc86ac425d6b35f575dfcd200d398c8cfb622004a8",
+    "lakefile.toml": "4bec1eada9d8da074edf9bfec97350a4481b1c7d27381a2139595223d4ae5027"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "DividingEdgeCounterexample.Sanity.hyp_strong_connectivity_and_polynomial_degrees",
+      "DividingEdgeCounterexample.Sanity.test_retVertex_neg_true",
+      "DividingEdgeCounterexample.Sanity.test_isStronglyConnected_pos",
+      "DividingEdgeCounterexample.Sanity.test_ratFuncField_neg",
+      "DividingEdgeCounterexample.Sanity.test_baseDeletedMinorDet_pos",
+      "DividingEdgeCounterexample.Sanity.test_posOrthant_pos",
+      "DividingEdgeCounterexample.Sanity.test_retVertex_neg",
+      "DividingEdgeCounterexample.Sanity.test_deletedCoeffMap_neg",
+      "DividingEdgeCounterexample.Sanity.test_genRank_pos",
+      "DividingEdgeCounterexample.Sanity.test_isLocallyInjectiveAt_pos",
+      "DividingEdgeCounterexample.Sanity.test_deletedEdges_pos",
+      "DividingEdgeCounterexample.Sanity.test_basePoint_neg",
+      "DividingEdgeCounterexample.Sanity.test_parentJacobian_pos",
+      "DividingEdgeCounterexample.Sanity.test_genRank_neg",
+      "DividingEdgeCounterexample.Sanity.counterexample_family_all_n_ge_6_nonvacuous",
+      "DividingEdgeCounterexample.Sanity.test_baseSurvivingEdge_neg",
+      "DividingEdgeCounterexample.Sanity.test_finOptionEquiv_neg",
+      "DividingEdgeCounterexample.Sanity.test_extraVertex_neg",
+      "DividingEdgeCounterexample.Sanity.inst_C1_n6",
+      "DividingEdgeCounterexample.Sanity.test_retVertex_pos",
+      "DividingEdgeCounterexample.Sanity.test_numerPoly_neg",
+      "DividingEdgeCounterexample.Sanity.test_deletedEdges_neg",
+      "DividingEdgeCounterexample.Sanity.test_denomPoly_pos",
+      "DividingEdgeCounterexample.Sanity.test_specializeZero_neg",
+      "DividingEdgeCounterexample.Sanity.test_polyJacobianDet_pos",
+      "DividingEdgeCounterexample.Sanity.test_deletedPolyJacobian_neg",
+      "DividingEdgeCounterexample.Sanity.test_basePolyPoint_pos",
+      "DividingEdgeCounterexample.Sanity.test_posOrthant_neg",
+      "DividingEdgeCounterexample.Sanity.test_coeffMapAt_neg",
+      "DividingEdgeCounterexample.Sanity.test_deletedCoeffMap_pos",
+      "DividingEdgeCounterexample.Sanity.strong_connectivity_and_polynomial_degrees_nonvacuous",
+      "DividingEdgeCounterexample.Sanity.test_parentEdgeRate_neg",
+      "DividingEdgeCounterexample.Sanity.test_baseDeletedPoint_neg",
+      "DividingEdgeCounterexample.Sanity.test_deletedJacobian_neg",
+      "DividingEdgeCounterexample.Sanity.test_baseSurvivingEdge_pos",
+      "DividingEdgeCounterexample.Sanity.test_denomPoly_neg",
+      "DividingEdgeCounterexample.Sanity.test_isStronglyConnected_neg",
+      "DividingEdgeCounterexample.Sanity.test_polyJacobian_pos",
+      "DividingEdgeCounterexample.Sanity.test_polyJacobian_neg",
+      "DividingEdgeCounterexample.Sanity.test_slotEquivParam_pos",
+      "DividingEdgeCounterexample.Sanity.test_parentMatrix_pos",
+      "DividingEdgeCounterexample.Sanity.test_extraVertex_pos",
+      "DividingEdgeCounterexample.Sanity.test_basePoint_pos",
+      "DividingEdgeCounterexample.Sanity.test_finOptionEquiv_pos",
+      "DividingEdgeCounterexample.Sanity.test_deletedMatrix_neg",
+      "DividingEdgeCounterexample.Sanity.test_realPolyJacobian_pos",
+      "DividingEdgeCounterexample.Sanity.test_ratFuncField_pos",
+      "DividingEdgeCounterexample.Sanity.test_isValidAttachment_neg_forb_BO",
+      "DividingEdgeCounterexample.Sanity.test_isLocallyInjectiveAt_neg",
+      "DividingEdgeCounterexample.Sanity.test_extendDeletedRates_neg",
+      "DividingEdgeCounterexample.Sanity.test_realPolyMap_neg",
+      "DividingEdgeCounterexample.Sanity.hyp_dividing_edge_field_degree_bound",
+      "DividingEdgeCounterexample.Sanity.inst_C3_n6",
+      "DividingEdgeCounterexample.Sanity.test_parentCoeffMap_neg",
+      "DividingEdgeCounterexample.Sanity.test_parentJacobian_neg",
+      "DividingEdgeCounterexample.Sanity.test_sumTripleEquiv_pos",
+      "DividingEdgeCounterexample.Sanity.test_parentParam_card_pos",
+      "DividingEdgeCounterexample.Sanity.inst_C4_n7",
+      "DividingEdgeCounterexample.Sanity.test_coeffMapAt_pos",
+      "DividingEdgeCounterexample.Sanity.test_deletedJacobian_pos",
+      "DividingEdgeCounterexample.Sanity.test_liftBase_pos",
+      "DividingEdgeCounterexample.Sanity.test_generatedSubfield_neg",
+      "DividingEdgeCounterexample.Sanity.test_isNonconstant_neg",
+      "DividingEdgeCounterexample.Sanity.test_isLooplessGraph_pos",
+      "DividingEdgeCounterexample.Sanity.test_parentJacobianDet_pos",
+      "DividingEdgeCounterexample.Sanity.test_parentMatrix_neg",
+      "DividingEdgeCounterexample.Sanity.hyp_counterexample_family_all_n_ge_6",
+      "DividingEdgeCounterexample.Sanity.test_parentEdges_pos",
+      "DividingEdgeCounterexample.Sanity.test_attachment_neg",
+      "DividingEdgeCounterexample.Sanity.test_isValidAttachment_pos",
+      "DividingEdgeCounterexample.Sanity.test_realPolyJacobian_neg",
+      "DividingEdgeCounterexample.Sanity.test_isNonconstant_pos",
+      "DividingEdgeCounterexample.Sanity.test_sumTripleEquiv_neg",
+      "DividingEdgeCounterexample.Sanity.test_polyJacobianDet_neg",
+      "DividingEdgeCounterexample.Sanity.hyp_t_divides_parent_jacobian_det",
+      "DividingEdgeCounterexample.Sanity.test_slotEquivParam_neg",
+      "DividingEdgeCounterexample.Sanity.test_coeffSlot_card_neg",
+      "DividingEdgeCounterexample.Sanity.test_liftBase_neg",
+      "DividingEdgeCounterexample.Sanity.test_charPolyMatrix_pos",
+      "DividingEdgeCounterexample.Sanity.test_compartmentMatrix_neg",
+      "DividingEdgeCounterexample.Sanity.t_divides_parent_jacobian_det_nonvacuous",
+      "DividingEdgeCounterexample.Sanity.test_numerPoly_pos",
+      "DividingEdgeCounterexample.Sanity.test_parentLeakRate_pos",
+      "DividingEdgeCounterexample.Sanity.test_parentLeakRate_neg",
+      "DividingEdgeCounterexample.Sanity.test_basePolyPoint_neg",
+      "DividingEdgeCounterexample.Sanity.test_deletedMatrix_pos",
+      "DividingEdgeCounterexample.Sanity.test_deletedParam_card_pos",
+      "DividingEdgeCounterexample.Sanity.test_evalPolyMap_neg",
+      "DividingEdgeCounterexample.Sanity.test_parentCoeffMap_pos",
+      "DividingEdgeCounterexample.Sanity.inst_C2_n6",
+      "DividingEdgeCounterexample.Sanity.test_baseDeletedPoint_pos",
+      "DividingEdgeCounterexample.Sanity.test_deletedPolyJacobian_pos",
+      "DividingEdgeCounterexample.Sanity.test_parentJacobianDet_neg",
+      "DividingEdgeCounterexample.Sanity.test_evalPolyMap_pos",
+      "DividingEdgeCounterexample.Sanity.test_deletedParam_card_neg",
+      "DividingEdgeCounterexample.Sanity.test_parentParam_card_neg",
+      "DividingEdgeCounterexample.Sanity.test_attachment_pos",
+      "DividingEdgeCounterexample.Sanity.test_parentEdges_neg",
+      "DividingEdgeCounterexample.Sanity.inst_C5_zero_map",
+      "DividingEdgeCounterexample.Sanity.test_compartmentMatrix_pos",
+      "DividingEdgeCounterexample.Sanity.test_isValidAttachment_neg_forb_ST",
+      "DividingEdgeCounterexample.Sanity.test_baseDeletedMinorDet_neg",
+      "DividingEdgeCounterexample.Sanity.test_isLooplessGraph_neg",
+      "DividingEdgeCounterexample.Sanity.test_parentEdgeRate_pos",
+      "DividingEdgeCounterexample.Sanity.test_generatedSubfield_pos",
+      "DividingEdgeCounterexample.Sanity.test_extendDeletedRates_pos",
+      "DividingEdgeCounterexample.Sanity.test_charPolyMatrix_neg",
+      "DividingEdgeCounterexample.Sanity.test_realPolyMap_pos",
+      "DividingEdgeCounterexample.Sanity.test_coeffSlot_card_pos",
+      "DividingEdgeCounterexample.Sanity.test_specializeZero_pos"
+    ],
+    "nonvacuous_witnesses": 3,
+    "positive_tests": 52,
+    "negative_tests": 45,
+    "errors": []
+  },
+  "declarations_verified": 218,
+  "axioms_stdout_sha256": "0cec3328377e59bd5194d4d0b6ce874b71e9b3871831a5ea8987f6031f6c23e6",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -2439,1060 +3495,5 @@
         "DividingEdgeCounterexample.Sanity.test_sumTripleEquiv_neg"
       ]
     }
-  },
-  "target": "DividingEdgeCounterexample",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "DividingEdgeCounterexample/Sanity.lean",
-  "source_files": 9,
-  "sources_sha256": "c77c4fa7f4abc470d73e8adcd1d75cf80369b008ca534fb7ab63ed88e62a562b",
-  "per_file_sha256": {
-    "DividingEdgeCounterexample.lean": "6ac6a25f603a042a71bb95d9c55d33bbbd3dea0eed60d854fb25d083ff52aa2b",
-    "DividingEdgeCounterexample/AttachmentInd.lean": "65c080520f469db48a2b3cf8a6f3d46e9bd903b08b206f0f0a0877e7b20f7194",
-    "DividingEdgeCounterexample/BaseCert.lean": "ed2cab3d17ac6a370218980e213f298d972bd288c8f5a27902145f18564d5f8c",
-    "DividingEdgeCounterexample/CommutatorDiv.lean": "d19557813513933a42f64dec150eb6313ff2c7237d9ba6bad512a1a18472372b",
-    "DividingEdgeCounterexample/Defs.lean": "4ce12b768bcf4120b5d81f821e6a3944d9be6c2ba56dedc66207e310edcca91b",
-    "DividingEdgeCounterexample/DegreeBound.lean": "e478c43648e57a5bec91f11d534d32faa51ca804c8eeaec3dd270fb1f834a817",
-    "DividingEdgeCounterexample/RealGeneric.lean": "7de59b1d68c9716cf2b899bd6951938120806a808110ecae31c8a575931a357d",
-    "DividingEdgeCounterexample/Sanity.lean": "e5d0179c512625166122f1108e7530ba41c007caf7085909cebccc32adda7480",
-    "DividingEdgeCounterexample/Verify.lean": "0af6ca5f8843a87342dcef8046fc8d586ed66a26d99ac9c0766d80b655c13025"
-  },
-  "inputs_sha256": {
-    "DividingEdgeCounterexample/Verify.lean": "0af6ca5f8843a87342dcef8046fc8d586ed66a26d99ac9c0766d80b655c13025",
-    "DividingEdgeCounterexample.lean": "6ac6a25f603a042a71bb95d9c55d33bbbd3dea0eed60d854fb25d083ff52aa2b",
-    "DividingEdgeCounterexample/AttachmentInd.lean": "65c080520f469db48a2b3cf8a6f3d46e9bd903b08b206f0f0a0877e7b20f7194",
-    "DividingEdgeCounterexample/BaseCert.lean": "ed2cab3d17ac6a370218980e213f298d972bd288c8f5a27902145f18564d5f8c",
-    "DividingEdgeCounterexample/CommutatorDiv.lean": "d19557813513933a42f64dec150eb6313ff2c7237d9ba6bad512a1a18472372b",
-    "DividingEdgeCounterexample/Defs.lean": "4ce12b768bcf4120b5d81f821e6a3944d9be6c2ba56dedc66207e310edcca91b",
-    "DividingEdgeCounterexample/DegreeBound.lean": "e478c43648e57a5bec91f11d534d32faa51ca804c8eeaec3dd270fb1f834a817",
-    "DividingEdgeCounterexample/RealGeneric.lean": "7de59b1d68c9716cf2b899bd6951938120806a808110ecae31c8a575931a357d",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "a233c8493912f8d967a7c7bc86ac425d6b35f575dfcd200d398c8cfb622004a8"
-  },
-  "per_file_code_signatures": {
-    "DividingEdgeCounterexample.lean": {
-      "code_sha256": "e1614b3a41185b348f9a5908ca7144c79e2025bf8116d6171e9c6420070a8d85",
-      "code_lines": 7,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DividingEdgeCounterexample/AttachmentInd.lean": {
-      "code_sha256": "b3443a67c2247541d7e81307fc2533cbb42469b38eab400f4a0185a4678fe5fc",
-      "code_lines": 2912,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          92,
-          false,
-          "mod_doc"
-        ],
-        [
-          251,
-          false,
-          "decl_doc"
-        ],
-        [
-          448,
-          false,
-          "mod_doc"
-        ],
-        [
-          448,
-          false,
-          "decl_doc"
-        ],
-        [
-          564,
-          false,
-          "mod_doc"
-        ],
-        [
-          564,
-          false,
-          "decl_doc"
-        ],
-        [
-          608,
-          false,
-          "decl_doc"
-        ],
-        [
-          617,
-          false,
-          "mod_doc"
-        ],
-        [
-          617,
-          false,
-          "decl_doc"
-        ],
-        [
-          635,
-          false,
-          "decl_doc"
-        ],
-        [
-          653,
-          false,
-          "decl_doc"
-        ],
-        [
-          685,
-          false,
-          "decl_doc"
-        ],
-        [
-          724,
-          false,
-          "decl_doc"
-        ],
-        [
-          731,
-          false,
-          "decl_doc"
-        ],
-        [
-          738,
-          false,
-          "decl_doc"
-        ],
-        [
-          764,
-          false,
-          "decl_doc"
-        ],
-        [
-          811,
-          false,
-          "decl_doc"
-        ],
-        [
-          840,
-          false,
-          "decl_doc"
-        ],
-        [
-          1068,
-          false,
-          "decl_doc"
-        ],
-        [
-          1254,
-          false,
-          "decl_doc"
-        ],
-        [
-          2010,
-          false,
-          "mod_doc"
-        ],
-        [
-          2010,
-          false,
-          "decl_doc"
-        ],
-        [
-          2080,
-          false,
-          "decl_doc"
-        ],
-        [
-          2712,
-          false,
-          "mod_doc"
-        ],
-        [
-          2712,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DividingEdgeCounterexample/BaseCert.lean": {
-      "code_sha256": "829be0b125deefd9e938bc66862be03fb6c540540f9985f47ca76c4465122565",
-      "code_lines": 1668,
-      "doc_slots": [
-        [
-          13,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          410,
-          false,
-          "mod_doc"
-        ],
-        [
-          410,
-          false,
-          "decl_doc"
-        ],
-        [
-          437,
-          false,
-          "decl_doc"
-        ],
-        [
-          451,
-          false,
-          "decl_doc"
-        ],
-        [
-          468,
-          false,
-          "decl_doc"
-        ],
-        [
-          538,
-          false,
-          "decl_doc"
-        ],
-        [
-          574,
-          false,
-          "decl_doc"
-        ],
-        [
-          605,
-          false,
-          "decl_doc"
-        ],
-        [
-          615,
-          false,
-          "decl_doc"
-        ],
-        [
-          732,
-          false,
-          "decl_doc"
-        ],
-        [
-          734,
-          false,
-          "decl_doc"
-        ],
-        [
-          812,
-          false,
-          "mod_doc"
-        ],
-        [
-          812,
-          false,
-          "decl_doc"
-        ],
-        [
-          814,
-          false,
-          "decl_doc"
-        ],
-        [
-          1038,
-          false,
-          "mod_doc"
-        ],
-        [
-          1086,
-          false,
-          "mod_doc"
-        ],
-        [
-          1196,
-          false,
-          "decl_doc"
-        ],
-        [
-          1303,
-          false,
-          "decl_doc"
-        ],
-        [
-          1404,
-          false,
-          "mod_doc"
-        ],
-        [
-          1658,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DividingEdgeCounterexample/CommutatorDiv.lean": {
-      "code_sha256": "4741db333d7815747482aaeb550381a55b2aba885505417ff3ec357e793e8030",
-      "code_lines": 2683,
-      "doc_slots": [
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          16,
-          false,
-          "mod_doc"
-        ],
-        [
-          174,
-          false,
-          "mod_doc"
-        ],
-        [
-          189,
-          false,
-          "decl_doc"
-        ],
-        [
-          314,
-          false,
-          "decl_doc"
-        ],
-        [
-          349,
-          false,
-          "mod_doc"
-        ],
-        [
-          349,
-          false,
-          "decl_doc"
-        ],
-        [
-          372,
-          false,
-          "decl_doc"
-        ],
-        [
-          405,
-          false,
-          "decl_doc"
-        ],
-        [
-          452,
-          false,
-          "decl_doc"
-        ],
-        [
-          594,
-          false,
-          "mod_doc"
-        ],
-        [
-          594,
-          false,
-          "decl_doc"
-        ],
-        [
-          597,
-          false,
-          "decl_doc"
-        ],
-        [
-          606,
-          false,
-          "decl_doc"
-        ],
-        [
-          651,
-          false,
-          "decl_doc"
-        ],
-        [
-          1271,
-          false,
-          "mod_doc"
-        ],
-        [
-          1271,
-          false,
-          "decl_doc"
-        ],
-        [
-          1278,
-          false,
-          "decl_doc"
-        ],
-        [
-          1587,
-          false,
-          "decl_doc"
-        ],
-        [
-          2063,
-          false,
-          "mod_doc"
-        ],
-        [
-          2122,
-          false,
-          "decl_doc"
-        ],
-        [
-          2337,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DividingEdgeCounterexample/Defs.lean": {
-      "code_sha256": "da1347a8fccd536d2e15a3619cef0e07cff2665f9fce9e2fa768f0ce51d4dd5a",
-      "code_lines": 239,
-      "doc_slots": [
-        [
-          18,
-          false,
-          "mod_doc"
-        ],
-        [
-          20,
-          false,
-          "mod_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "mod_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          76,
-          false,
-          "decl_doc"
-        ],
-        [
-          79,
-          false,
-          "decl_doc"
-        ],
-        [
-          80,
-          false,
-          "decl_doc"
-        ],
-        [
-          81,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          126,
-          false,
-          "decl_doc"
-        ],
-        [
-          138,
-          false,
-          "decl_doc"
-        ],
-        [
-          141,
-          false,
-          "decl_doc"
-        ],
-        [
-          145,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          153,
-          false,
-          "decl_doc"
-        ],
-        [
-          158,
-          false,
-          "decl_doc"
-        ],
-        [
-          161,
-          false,
-          "decl_doc"
-        ],
-        [
-          164,
-          false,
-          "decl_doc"
-        ],
-        [
-          167,
-          false,
-          "decl_doc"
-        ],
-        [
-          170,
-          false,
-          "decl_doc"
-        ],
-        [
-          173,
-          false,
-          "decl_doc"
-        ],
-        [
-          175,
-          false,
-          "decl_doc"
-        ],
-        [
-          178,
-          false,
-          "mod_doc"
-        ],
-        [
-          178,
-          false,
-          "decl_doc"
-        ],
-        [
-          181,
-          false,
-          "decl_doc"
-        ],
-        [
-          184,
-          false,
-          "decl_doc"
-        ],
-        [
-          187,
-          false,
-          "decl_doc"
-        ],
-        [
-          191,
-          false,
-          "decl_doc"
-        ],
-        [
-          193,
-          false,
-          "decl_doc"
-        ],
-        [
-          196,
-          false,
-          "decl_doc"
-        ],
-        [
-          199,
-          false,
-          "mod_doc"
-        ],
-        [
-          199,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ],
-        [
-          213,
-          false,
-          "decl_doc"
-        ],
-        [
-          217,
-          false,
-          "decl_doc"
-        ],
-        [
-          221,
-          false,
-          "decl_doc"
-        ],
-        [
-          225,
-          false,
-          "decl_doc"
-        ],
-        [
-          227,
-          false,
-          "decl_doc"
-        ],
-        [
-          231,
-          false,
-          "decl_doc"
-        ],
-        [
-          234,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DividingEdgeCounterexample/DegreeBound.lean": {
-      "code_sha256": "ea19a175e6bbef01291441f87dc5ec55e3127cffa2cfbfb21ddf25f5ca2b0149",
-      "code_lines": 2571,
-      "doc_slots": [
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          147,
-          false,
-          "decl_doc"
-        ],
-        [
-          272,
-          false,
-          "decl_doc"
-        ],
-        [
-          342,
-          false,
-          "decl_doc"
-        ],
-        [
-          373,
-          false,
-          "mod_doc"
-        ],
-        [
-          373,
-          false,
-          "decl_doc"
-        ],
-        [
-          412,
-          false,
-          "decl_doc"
-        ],
-        [
-          483,
-          false,
-          "decl_doc"
-        ],
-        [
-          504,
-          false,
-          "decl_doc"
-        ],
-        [
-          647,
-          false,
-          "decl_doc"
-        ],
-        [
-          911,
-          false,
-          "decl_doc"
-        ],
-        [
-          1018,
-          false,
-          "decl_doc"
-        ],
-        [
-          1109,
-          false,
-          "decl_doc"
-        ],
-        [
-          1225,
-          false,
-          "mod_doc"
-        ],
-        [
-          1225,
-          false,
-          "decl_doc"
-        ],
-        [
-          1270,
-          false,
-          "decl_doc"
-        ],
-        [
-          2512,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DividingEdgeCounterexample/RealGeneric.lean": {
-      "code_sha256": "3a3e8e5ebe3049f4708c4482d18eeac98e622c509a478d348d38275f3d554500",
-      "code_lines": 815,
-      "doc_slots": [
-        [
-          19,
-          false,
-          "mod_doc"
-        ],
-        [
-          21,
-          false,
-          "mod_doc"
-        ],
-        [
-          171,
-          false,
-          "mod_doc"
-        ],
-        [
-          225,
-          false,
-          "decl_doc"
-        ],
-        [
-          249,
-          false,
-          "decl_doc"
-        ],
-        [
-          262,
-          false,
-          "mod_doc"
-        ],
-        [
-          292,
-          false,
-          "mod_doc"
-        ],
-        [
-          292,
-          false,
-          "decl_doc"
-        ],
-        [
-          433,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DividingEdgeCounterexample/Sanity.lean": {
-      "code_sha256": "45ccfc19cf2b7730fdd930f72bd4a16668212d24f1c2d00e9ea1110c761d5062",
-      "code_lines": 576,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          478,
-          false,
-          "mod_doc"
-        ],
-        [
-          512,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DividingEdgeCounterexample/Verify.lean": {
-      "code_sha256": "9ab7750733c44457e49dc2cac00c51caaeb0912991b5effb59877f0020a18400",
-      "code_lines": 438,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "a233c8493912f8d967a7c7bc86ac425d6b35f575dfcd200d398c8cfb622004a8",
-    "lakefile.toml": "4bec1eada9d8da074edf9bfec97350a4481b1c7d27381a2139595223d4ae5027"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "DividingEdgeCounterexample.Sanity.hyp_strong_connectivity_and_polynomial_degrees",
-      "DividingEdgeCounterexample.Sanity.test_retVertex_neg_true",
-      "DividingEdgeCounterexample.Sanity.test_isStronglyConnected_pos",
-      "DividingEdgeCounterexample.Sanity.test_ratFuncField_neg",
-      "DividingEdgeCounterexample.Sanity.test_baseDeletedMinorDet_pos",
-      "DividingEdgeCounterexample.Sanity.test_posOrthant_pos",
-      "DividingEdgeCounterexample.Sanity.test_retVertex_neg",
-      "DividingEdgeCounterexample.Sanity.test_deletedCoeffMap_neg",
-      "DividingEdgeCounterexample.Sanity.test_genRank_pos",
-      "DividingEdgeCounterexample.Sanity.test_isLocallyInjectiveAt_pos",
-      "DividingEdgeCounterexample.Sanity.test_deletedEdges_pos",
-      "DividingEdgeCounterexample.Sanity.test_basePoint_neg",
-      "DividingEdgeCounterexample.Sanity.test_parentJacobian_pos",
-      "DividingEdgeCounterexample.Sanity.test_genRank_neg",
-      "DividingEdgeCounterexample.Sanity.counterexample_family_all_n_ge_6_nonvacuous",
-      "DividingEdgeCounterexample.Sanity.test_baseSurvivingEdge_neg",
-      "DividingEdgeCounterexample.Sanity.test_finOptionEquiv_neg",
-      "DividingEdgeCounterexample.Sanity.test_extraVertex_neg",
-      "DividingEdgeCounterexample.Sanity.inst_C1_n6",
-      "DividingEdgeCounterexample.Sanity.test_retVertex_pos",
-      "DividingEdgeCounterexample.Sanity.test_numerPoly_neg",
-      "DividingEdgeCounterexample.Sanity.test_deletedEdges_neg",
-      "DividingEdgeCounterexample.Sanity.test_denomPoly_pos",
-      "DividingEdgeCounterexample.Sanity.test_specializeZero_neg",
-      "DividingEdgeCounterexample.Sanity.test_polyJacobianDet_pos",
-      "DividingEdgeCounterexample.Sanity.test_deletedPolyJacobian_neg",
-      "DividingEdgeCounterexample.Sanity.test_basePolyPoint_pos",
-      "DividingEdgeCounterexample.Sanity.test_posOrthant_neg",
-      "DividingEdgeCounterexample.Sanity.test_coeffMapAt_neg",
-      "DividingEdgeCounterexample.Sanity.test_deletedCoeffMap_pos",
-      "DividingEdgeCounterexample.Sanity.strong_connectivity_and_polynomial_degrees_nonvacuous",
-      "DividingEdgeCounterexample.Sanity.test_parentEdgeRate_neg",
-      "DividingEdgeCounterexample.Sanity.test_baseDeletedPoint_neg",
-      "DividingEdgeCounterexample.Sanity.test_deletedJacobian_neg",
-      "DividingEdgeCounterexample.Sanity.test_baseSurvivingEdge_pos",
-      "DividingEdgeCounterexample.Sanity.test_denomPoly_neg",
-      "DividingEdgeCounterexample.Sanity.test_isStronglyConnected_neg",
-      "DividingEdgeCounterexample.Sanity.test_polyJacobian_pos",
-      "DividingEdgeCounterexample.Sanity.test_polyJacobian_neg",
-      "DividingEdgeCounterexample.Sanity.test_slotEquivParam_pos",
-      "DividingEdgeCounterexample.Sanity.test_parentMatrix_pos",
-      "DividingEdgeCounterexample.Sanity.test_extraVertex_pos",
-      "DividingEdgeCounterexample.Sanity.test_basePoint_pos",
-      "DividingEdgeCounterexample.Sanity.test_finOptionEquiv_pos",
-      "DividingEdgeCounterexample.Sanity.test_deletedMatrix_neg",
-      "DividingEdgeCounterexample.Sanity.test_realPolyJacobian_pos",
-      "DividingEdgeCounterexample.Sanity.test_ratFuncField_pos",
-      "DividingEdgeCounterexample.Sanity.test_isValidAttachment_neg_forb_BO",
-      "DividingEdgeCounterexample.Sanity.test_isLocallyInjectiveAt_neg",
-      "DividingEdgeCounterexample.Sanity.test_extendDeletedRates_neg",
-      "DividingEdgeCounterexample.Sanity.test_realPolyMap_neg",
-      "DividingEdgeCounterexample.Sanity.hyp_dividing_edge_field_degree_bound",
-      "DividingEdgeCounterexample.Sanity.inst_C3_n6",
-      "DividingEdgeCounterexample.Sanity.test_parentCoeffMap_neg",
-      "DividingEdgeCounterexample.Sanity.test_parentJacobian_neg",
-      "DividingEdgeCounterexample.Sanity.test_sumTripleEquiv_pos",
-      "DividingEdgeCounterexample.Sanity.test_parentParam_card_pos",
-      "DividingEdgeCounterexample.Sanity.inst_C4_n7",
-      "DividingEdgeCounterexample.Sanity.test_coeffMapAt_pos",
-      "DividingEdgeCounterexample.Sanity.test_deletedJacobian_pos",
-      "DividingEdgeCounterexample.Sanity.test_liftBase_pos",
-      "DividingEdgeCounterexample.Sanity.test_generatedSubfield_neg",
-      "DividingEdgeCounterexample.Sanity.test_isNonconstant_neg",
-      "DividingEdgeCounterexample.Sanity.test_isLooplessGraph_pos",
-      "DividingEdgeCounterexample.Sanity.test_parentJacobianDet_pos",
-      "DividingEdgeCounterexample.Sanity.test_parentMatrix_neg",
-      "DividingEdgeCounterexample.Sanity.hyp_counterexample_family_all_n_ge_6",
-      "DividingEdgeCounterexample.Sanity.test_parentEdges_pos",
-      "DividingEdgeCounterexample.Sanity.test_attachment_neg",
-      "DividingEdgeCounterexample.Sanity.test_isValidAttachment_pos",
-      "DividingEdgeCounterexample.Sanity.test_realPolyJacobian_neg",
-      "DividingEdgeCounterexample.Sanity.test_isNonconstant_pos",
-      "DividingEdgeCounterexample.Sanity.test_sumTripleEquiv_neg",
-      "DividingEdgeCounterexample.Sanity.test_polyJacobianDet_neg",
-      "DividingEdgeCounterexample.Sanity.hyp_t_divides_parent_jacobian_det",
-      "DividingEdgeCounterexample.Sanity.test_slotEquivParam_neg",
-      "DividingEdgeCounterexample.Sanity.test_coeffSlot_card_neg",
-      "DividingEdgeCounterexample.Sanity.test_liftBase_neg",
-      "DividingEdgeCounterexample.Sanity.test_charPolyMatrix_pos",
-      "DividingEdgeCounterexample.Sanity.test_compartmentMatrix_neg",
-      "DividingEdgeCounterexample.Sanity.t_divides_parent_jacobian_det_nonvacuous",
-      "DividingEdgeCounterexample.Sanity.test_numerPoly_pos",
-      "DividingEdgeCounterexample.Sanity.test_parentLeakRate_pos",
-      "DividingEdgeCounterexample.Sanity.test_parentLeakRate_neg",
-      "DividingEdgeCounterexample.Sanity.test_basePolyPoint_neg",
-      "DividingEdgeCounterexample.Sanity.test_deletedMatrix_pos",
-      "DividingEdgeCounterexample.Sanity.test_deletedParam_card_pos",
-      "DividingEdgeCounterexample.Sanity.test_evalPolyMap_neg",
-      "DividingEdgeCounterexample.Sanity.test_parentCoeffMap_pos",
-      "DividingEdgeCounterexample.Sanity.inst_C2_n6",
-      "DividingEdgeCounterexample.Sanity.test_baseDeletedPoint_pos",
-      "DividingEdgeCounterexample.Sanity.test_deletedPolyJacobian_pos",
-      "DividingEdgeCounterexample.Sanity.test_parentJacobianDet_neg",
-      "DividingEdgeCounterexample.Sanity.test_evalPolyMap_pos",
-      "DividingEdgeCounterexample.Sanity.test_deletedParam_card_neg",
-      "DividingEdgeCounterexample.Sanity.test_parentParam_card_neg",
-      "DividingEdgeCounterexample.Sanity.test_attachment_pos",
-      "DividingEdgeCounterexample.Sanity.test_parentEdges_neg",
-      "DividingEdgeCounterexample.Sanity.inst_C5_zero_map",
-      "DividingEdgeCounterexample.Sanity.test_compartmentMatrix_pos",
-      "DividingEdgeCounterexample.Sanity.test_isValidAttachment_neg_forb_ST",
-      "DividingEdgeCounterexample.Sanity.test_baseDeletedMinorDet_neg",
-      "DividingEdgeCounterexample.Sanity.test_isLooplessGraph_neg",
-      "DividingEdgeCounterexample.Sanity.test_parentEdgeRate_pos",
-      "DividingEdgeCounterexample.Sanity.test_generatedSubfield_pos",
-      "DividingEdgeCounterexample.Sanity.test_extendDeletedRates_pos",
-      "DividingEdgeCounterexample.Sanity.test_charPolyMatrix_neg",
-      "DividingEdgeCounterexample.Sanity.test_realPolyMap_pos",
-      "DividingEdgeCounterexample.Sanity.test_coeffSlot_card_pos",
-      "DividingEdgeCounterexample.Sanity.test_specializeZero_pos"
-    ],
-    "nonvacuous_witnesses": 3,
-    "positive_tests": 52,
-    "negative_tests": 45,
-    "errors": []
   }
 }

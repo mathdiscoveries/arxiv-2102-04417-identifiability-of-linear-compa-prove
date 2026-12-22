@@ -3,11 +3,11 @@
   "sources_sha256": "c77c4fa7f4abc470d73e8adcd1d75cf80369b008ca534fb7ab63ed88e62a562b",
   "discipline": "math-bio",
   "scope": {
-    "axiom_reports": 207,
+    "axiom_reports": 218,
     "specification_definitions": 48,
     "compared_theorems": 5,
-    "supporting": 202,
-    "note": "axiom_reports counts standalone #print axioms queries in DividingEdgeCounterexample/Verify.lean (5 compared theorems plus 202 supporting theorems and lemmas), not all public non-theorem definitions across the library."
+    "supporting": 213,
+    "note": "axiom_reports counts standalone #print axioms queries in DividingEdgeCounterexample/Verify.lean (5 compared theorems plus 213 supporting theorems and lemmas), not all public non-theorem definitions across the library."
   },
   "claims": [
     {
@@ -15,7 +15,7 @@
       "informal_statement": "For every `k : ℕ` (`n = 6 + k ≥ 6`) and every valid sequence of attachments `atts : Fin k → Attachment` (each selecting an unordered pair `{p, q}` of distinct base vertices other than `{B, O}` and `{S, T}`, and a return vertex `v ∈ {U, V}`), both the parent graph (`parentEdges atts`) and the `U → T`-deleted graph (`deletedEdges atts`) are loopless and strongly connected; there are exactly `3n - 4` parent parameters, `3n - 4` coefficient slots, and `3n - 5` deleted parameters; and over `MvPolynomial (ParentParam k) ℚ`, `D(s) = det(sI - A)` is monic of degree `n` while both input numerators `N_U(s)` and `N_V(s)` have degree at most `n - 3`, so `parentCoeffMap atts` captures all potentially nonconstant coefficients of `D, N_U, N_V`.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "is_main": false,
       "lean_theorem": "DividingEdgeCounterexample.strong_connectivity_and_polynomial_degrees",
       "lean_statement_sha256": "61e3b5823a79171d15bd2c9ef7f68d2b7d259a3477069f42c30002e7907577cb",
       "witness_coverage": "required",
@@ -26,7 +26,7 @@
       "informal_statement": "For every `k : ℕ` (`n = 6 + k ≥ 6`) and every valid attachment sequence `atts : Fin k → Attachment`, the rate `t = X (Sum.inl 13)` of the edge `U → T` divides the parent coefficient-map Jacobian determinant `parentJacobianDet atts` in `MvPolynomial (ParentParam k) ℚ` (so `U → T` is a dividing edge of the parent model).",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "is_main": false,
       "lean_theorem": "DividingEdgeCounterexample.t_divides_parent_jacobian_det",
       "lean_statement_sha256": "6d2f98b2aba6137ea9f5f699c26cc1bbd2b2759e7a2518a5db3cfec10c029ce8",
       "witness_coverage": "required",
@@ -37,7 +37,7 @@
       "informal_statement": "For the `n = 6` base model (`k = 0`) with the first thirteen surviving rates specialized to `(a, b, c, d, e, f₁, g, h, i, j, k, l, m) = (1, 2, ..., 13)`: the parent Jacobian determinant satisfies `det J(1) = 3294539184163110864814080`, `det J(0) = 0`, linear coefficient `[t] det J(t) = 1049771711452209337073664`, and the `13 × 13` deleted Jacobian minor obtained by removing the constant-term row of `D` and the last column `t` equals `68174022364970876928`.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "is_main": false,
       "lean_theorem": "DividingEdgeCounterexample.base_n6_exact_certificates",
       "lean_statement_sha256": "a931f7c207ea825d7027b04a5453c950d2dba5e3040693d2b3f0d51f9644c77d",
       "witness_coverage": "inapplicable",
