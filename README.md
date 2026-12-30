@@ -1,4 +1,4 @@
-# Counterexamples to the Dividing-Edge Conjecture for Every Size from Six Compartments Onward (Lean 4)
+# Deleting a dividing edge can preserve identifiability (Lean 4)
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 

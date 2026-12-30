@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Counterexamples to the Dividing-Edge Conjecture for Linear Compartmental Models (Lean 4 Formalization)"
+title: "Deleting a dividing edge can preserve identifiability"
 message: "If you use this Lean 4 formalization, please cite it using the metadata in this file."
 type: software
 authors:

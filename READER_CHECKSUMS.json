@@ -4,17 +4,17 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "6448391d6e59f463a9fc635660f594b1f5d22eb9a63d11899e93a88fa475b67a",
+      "source_sha256": "ab4d243774f6a5bbffb3fbf63d970760dd3db12d4e7734ad41c8a2bf4c32f9cb",
       "source_lines": 68,
-      "reader_sha256": "fc48bbfdf368bfd612483164b2aaa83b9c83e1fd1a5fcf748ef1c0a5abe14469",
+      "reader_sha256": "c4ab044fc0789b6e7b11400a4e104fe932c9a9e10772f09176e633c60c220bc7",
       "reader_lines": 78,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "CITATION.cff",
-      "source_sha256": "7ae1884a975206d133cd3f1282fcab7b728838873dcd131e7310e9c51597a3cb",
+      "source_sha256": "0097a5a5bb6e23d13915e44c42a9195ce4df7e26bdc240514d73182c1b5324fc",
       "source_lines": 11,
-      "reader_sha256": "4607f8e812b325e50c349d017081a13e4d733d80cbb3bdbc4372ceafb522b2c9",
+      "reader_sha256": "61a4c90d6124907411be219f9a65b1ca02a400faa4a116fd86b33321bcd82c7f",
       "reader_lines": 11,
       "summary": "standalone reader metadata export"
     },
@@ -36,17 +36,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "f365c14b18c5c008224a7056dd7224bbbe54cf0dc704c72f2eda6e30633181d7",
+      "source_sha256": "f5b25f2a996c274dd8a1cfe9f2e8e415812a34c85cbc8263268600cdc2cbf985",
       "source_lines": 86,
-      "reader_sha256": "6c5cc199f137c177ff1b5a4cbe4227f4238615748f41eb013632185a1deb123f",
+      "reader_sha256": "abc4d0c65919a78aa9803b39e12ba46884fd49219422f3174a4efde503cb91be",
       "reader_lines": 88,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "5f65491423e4a244cc8382b05345f38231969c396672a5d5a98685715f3bbd2b",
+      "source_sha256": "2f14e80b6cd3bb894ef194ff109a37da0eaeee3cd1f8d4deefc5efbb92c6379d",
       "source_lines": 210,
-      "reader_sha256": "336b264443a4dc901bd6595dbf7551e4ced66f7f562d7dca2f7e7604faaad46c",
+      "reader_sha256": "47b583c543cfea7c36026501851beac8fda507b520e7b39ca14281a957764aeb",
       "reader_lines": 212,
       "summary": "standalone reader metadata export"
     }

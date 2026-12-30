@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Counterexamples to the Dividing-Edge Conjecture for Linear Compartmental Models"
+  name: "Deleting a dividing edge can preserve identifiability"
   description: >-
     Deleting a dividing edge can preserve generic local identifiability in a
     strongly connected linear compartmental model. For every n ≥ 6 we construct
@@ -27,7 +27,7 @@ classification:
   msc2020: ["93B30", "13P25", "05C20"]
 
 sources:
-  - title: "Counterexamples to the dividing-edge conjecture for every size from six compartments onward"
+  - title: "Deleting a dividing edge can preserve identifiability"
     authors:
       - "Tyler B. Hughes"
     type: original-proof
